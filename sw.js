@@ -1,6 +1,6 @@
 /* Eyes Up handheld: network first, so a new version always wins; the last copy keeps it working offline.
    The voice AI files are cached by the AI library itself. */
-const CACHE = 'eyesup-v13';
+const CACHE = 'eyesup-v14';
 const CORE = ['./eyes-up-handheld.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
