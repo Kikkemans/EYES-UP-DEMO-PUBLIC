@@ -1890,7 +1890,7 @@ html.hh-app{padding:0!important}
 body.hh-app::before{display:none}
 body.hh-app .side-switch,body.hh-app .page>:not(.device){display:none!important}
 body.hh-app .page{display:block;padding:0;margin:0;max-width:none}
-body.hh-app .device{display:block!important;position:fixed;inset:0;z-index:200;margin:0;background:linear-gradient(var(--lagoon) 50%,var(--surface) 50%)}
+body.hh-app .device{display:block!important;position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100%);bottom:auto;z-index:200;margin:0;background:linear-gradient(var(--lagoon) 50%,var(--surface) 50%)}
 body.hh-app .phone-wrap{position:absolute;inset:0}
 body.hh-app .phone{position:absolute;left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px);top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);width:auto;height:auto;max-width:none;min-height:0;max-height:none;border:0;border-radius:0;box-shadow:none}
 body.hh-app .hh-only{display:grid!important}
@@ -4368,7 +4368,7 @@ const WINES=[
  ['champagne_rose','Champagne rosé','bubbles',null,85.00,'champagne rose|rose champagne']];
 const HOUSEB={verdejo:'bottle of white|bottles of white|fles wit|fles witte|fles witte wijn|bouteille de blanc|flasche weisswein',tempranillo:'bottle of red|bottles of red|fles rood|fles rode|fles rode wijn|bouteille de rouge|flasche rotwein',house_rose:'bottle of rose|fles rose|bouteille de rose',cava:'bottle of bubbles|fles bubbels'};
 /* Sound-alikes (26 Nov): how speech-to-text tends to mishear menu words. Extra aliases, the menu itself is unchanged. */
-const SOUND={"peroni": "baroni|peronie|perony|pironi|beroni", "san_miguel": "sun miguel|san migel|san michel|san mikel|san miquel", "desperados": "desperatos|desperado s|the speratos", "erdinger": "erding er|ardinger|erdingger|airdinger|erdinga", "tripel": "tripple|trippel|chico tripple", "leliebel": "lelie bell|lily bell|lilybel|lelibel|lily belle", "mannenliefde": "man liefde|mannenlief|mannen lieve", "funky_falcon": "funky falkon|funky falcons|funky falken", "yankee_yoga": "yanky yoga|yankie yoga", "cidre": "sider|seider|cidre rose|cider rosé", "aperol": "aperol sprits|aperol spritzer|apperol|aparol|aperoll|aperol spritsje", "hugo": "hugo sprits|you go spritz|hugo spritzer", "limoncello": "lemon cello|limon cello|lemoncello|limonchello|limoncelo", "bellini": "belini|bellinni|peach belini", "tinto": "tinto the verano|tinto di verano|tinto verrano|tinto de verrano", "pina": "pinya colada|pinja colada|peena colada|pina collada", "mojito": "mohito|mojitto|mojeto|mo hito|mohitos", "virgin_mojito": "virgin mohito|virgin mojitto", "moscow_mule": "moscow mewl|moskou mule|moscow mule s|moscow mules", "margarita": "margherita|margarida|margaretha", "espresso_martini": "expresso martini|espresso martiny|expresso martinis", "gin_tonic": "jin tonic|gin en tonic|gintonic|gin-tonic|gin tonnic", "cola": "kola|colaatje|coca colas", "sprite": "spride|spright", "tonic": "fevertree|fever three", "ginger_beer": "ginger bier|gemberbier|jinja beer", "chocomel": "choco mel|chocomelk|sjokomel", "cappuccino": "capuccino|cappucino|cappuchino|kapucino|capucino|cappuccinos", "latte": "latte machiato|latte makiato|latte macchiatto|latte", "verkeerd": "koffie verkeert|kofie verkeerd|cafe verkeerd|coffee verkeerd", "cortado": "cortada|kortado", "americano": "americanos|amerikano", "chai": "chai|tsjai latte|chai lattes", "matcha": "macha latte|matsja latte|matcha|macha", "babyccino": "babycino|baby chino|baby cino|babyccinos", "irish_coffee": "irish koffie|irisch coffee", "bitterballen": "bitter ballen|bitterbal|bitter balls|bitterballs", "kaasstengels": "kaas stengels|kaasstengel|cheese sticks", "calamaris": "calamari|kalamaris|calamares|kalamari", "gyoza": "giyoza|jyoza|geoza|gioza|kyoza|goyza|gyosa|gyozza|jiaoza", "edamame": "edamami|eda mame|edemame|edamamy", "nachos": "natchos|nacho", "arancini": "arancine|arrancini|aranchini|arancinis|truffle aranchini", "rendang_krok": "randang croquettes|rendang kroketten|rendang kroketjes|rendang croquets", "reypenaer": "raypenaar|reipenaar|reypenaar|reypenaer cheese|raypenaer", "croissant": "crossant|croisant|kwasong|croissants", "club": "club sandwhich|clubsandwich|club sanwich", "tosti_hk": "tostie ham kaas|tosti ham kaas|toastie ham cheese|tosti ham en kaas", "tosti_k": "tostie kaas|tosti kaas|toastie cheese", "burrata": "burata|bourrata|barata|burrata verde|burratta|bur rata", "steak_tartare": "steak tartaar|steak tartar|steak tatare|steak tartaartje", "tuna_tartare": "tuna tartaar|tuna tartar|tonijn tartaar|toena tartaar", "salmon_roll": "spicy salmon role|salmon role|spicy samon roll", "goat": "whip goat cheese|wiped goat cheese|whipped goats cheese|geitenkaas", "soup": "lentil soup|linzensoep|lentils soup|lental soup|yellow lentils", "bavette": "bavet|bavete|baffet|bavetje|bavette steak|ba vet|havette|bavettes", "tuna_steak": "tuna stake|toena steak|tonijn steak", "butter_chicken": "butter chick|botter chicken|bata chicken|butterchicken|buttered chicken|butter chickens", "mussels": "curry muscles|curry mosselen|mosselen|muscles", "caesar": "milanese cesar|milanese seizer|milanese caesar salad|ceasar|milanesa", "buddha": "budha bowl|booda bowl|buddy bowl|boeddha bowl|buda bowl", "corn_burger": "mexican korn burger|corn burger|mexican burger", "panang": "penang curry|panang|penang|panang curry", "pasta": "pasta tartufo|pasta al tartuffo|truffle pasta|pasta tartuffo", "cauliflower": "bloemkool|cauli flower|roasted cauli", "sweet_fries": "sweet potato|zoete aardappel friet|sweet potatoe fries", "tiramisu": "tirami su|teramisu|tiramisoe|tiramisue", "dame_blanche": "dame blans|dam blanche|dame blansj|dame blanch", "sorbet": "sorbe|sorbetto|sorbets", "tartelette": "pistache tart|pistachio tart|pistachio tartlet|tartelet", "carrot_cake": "carrot cake|carot cake|worteltaart", "verdejo": "verdeho|ferdejo|verde ho|verdecho|verdejjo", "pinot_grigio": "pino grigio|pinot grijs|pinot gridgio|pino gridjo|pinot gridjo|pino grigo|pinot grigo", "chardonnay": "shardonay|chardonnai|shardonee", "gruner": "gruener veltliner|gruener|groner veltliner|gruner feltliner|gruner felt liner|green veltliner|gruner veld liner|grooner veltliner|groene veltliner", "sauvignon": "sovinjon|sauvinon|so vignon|sauvignon blank|savignon|sovignon", "chablis": "shabli|chabli|sjablie|shablee|shablis", "tempranillo": "tempranilo|tempra nillo|tempernillo|tempranijo", "merlot": "merlo|merlow|murlo|merlott", "pinot_noir": "pino noir|pinot nwar|pinot noar|pino nwa|pinot noire", "malbec": "malbek|mal bec|melbeck|malbeck", "primitivo": "primitiva|primativo|primitivos", "rioja": "rioha|riocha|ri oha|rioja reserve", "chianti": "kianti|chianty|kjanti|chiante", "amarone": "amaroni|amarona|amaronne", "provence": "provance|provence rose|provencal rose", "rosado": "rosato|rosada|navara", "whispering": "whisper angel|whispering angels|whispering angle", "cava": "kava|carva|cavas", "prosecco": "prosseco|prosecho|proseco|prosecco s", "champagne": "sjampanje|champagner|champanje|shampain"};
+const SOUND={"peroni": "baroni|peronie|perony|pironi|beroni", "san_miguel": "sun miguel|san migel|san michel|san mikel|san miquel", "desperados": "desperatos|desperado s|the speratos", "erdinger": "erding er|ardinger|erdingger|airdinger|erdinga", "tripel": "tripple|trippel|chico tripple", "leliebel": "lelie bell|lily bell|lilybel|lelibel|lily belle", "mannenliefde": "man liefde|mannenlief|mannen lieve", "funky_falcon": "funky falkon|funky falcons|funky falken", "yankee_yoga": "yanky yoga|yankie yoga", "cidre": "sider|seider|cidre rose|cider rosé", "aperol": "aperol sprits|aperol spritzer|apperol|aparol|aperoll|aperol spritsje", "hugo": "hugo sprits|you go spritz|hugo spritzer", "limoncello": "lemon cello|limon cello|lemoncello|limonchello|limoncelo", "bellini": "belini|bellinni|peach belini", "tinto": "tinto the verano|tinto di verano|tinto verrano|tinto de verrano", "pina": "pinya colada|pinja colada|peena colada|pina collada", "mojito": "mohito|mojitto|mojeto|mo hito|mohitos", "virgin_mojito": "virgin mohito|virgin mojitto", "moscow_mule": "moscow mewl|moskou mule|moscow mule s|moscow mules", "margarita": "margherita|margarida|margaretha", "espresso_martini": "expresso martini|espresso martiny|expresso martinis", "gin_tonic": "jin tonic|gin en tonic|gintonic|gin-tonic|gin tonnic", "cola": "kola|colaatje|coca colas|coax|coaks|cokes|coats", "sprite": "spride|spright", "tonic": "fevertree|fever three", "ginger_beer": "ginger bier|gemberbier|jinja beer", "chocomel": "choco mel|chocomelk|sjokomel", "cappuccino": "capuccino|cappucino|cappuchino|kapucino|capucino|cappuccinos", "latte": "latte machiato|latte makiato|latte macchiatto|latte", "verkeerd": "koffie verkeert|kofie verkeerd|cafe verkeerd|coffee verkeerd", "cortado": "cortada|kortado", "americano": "americanos|amerikano", "chai": "chai|tsjai latte|chai lattes", "matcha": "macha latte|matsja latte|matcha|macha", "babyccino": "babycino|baby chino|baby cino|babyccinos", "irish_coffee": "irish koffie|irisch coffee", "bitterballen": "bitter ballen|bitterbal|bitter balls|bitterballs|bitaballen|biterballen|bitter bollen", "kaasstengels": "kaas stengels|kaasstengel|cheese sticks", "calamaris": "calamari|kalamaris|calamares|kalamari", "gyoza": "giyoza|jyoza|geoza|gioza|kyoza|goyza|gyosa|gyozza|jiaoza", "edamame": "edamami|eda mame|edemame|edamamy", "nachos": "natchos|nacho", "arancini": "arancine|arrancini|aranchini|arancinis|truffle aranchini", "rendang_krok": "randang croquettes|rendang kroketten|rendang kroketjes|rendang croquets", "reypenaer": "raypenaar|reipenaar|reypenaar|reypenaer cheese|raypenaer", "croissant": "crossant|croisant|kwasong|croissants", "club": "club sandwhich|clubsandwich|club sanwich", "tosti_hk": "tostie ham kaas|tosti ham kaas|toastie ham cheese|tosti ham en kaas", "tosti_k": "tostie kaas|tosti kaas|toastie cheese", "burrata": "burata|bourrata|barata|burrata verde|burratta|bur rata", "steak_tartare": "steak tartaar|steak tartar|steak tatare|steak tartaartje", "tuna_tartare": "tuna tartaar|tuna tartar|tonijn tartaar|toena tartaar", "salmon_roll": "spicy salmon role|salmon role|spicy samon roll", "goat": "whip goat cheese|wiped goat cheese|whipped goats cheese|geitenkaas", "soup": "lentil soup|linzensoep|lentils soup|lental soup|yellow lentils", "bavette": "bavet|bavete|baffet|bavetje|bavette steak|ba vet|havette|bavettes", "tuna_steak": "tuna stake|toena steak|tonijn steak", "butter_chicken": "butter chick|botter chicken|bata chicken|butterchicken|buttered chicken|butter chickens", "mussels": "curry muscles|curry mosselen|mosselen|muscles", "caesar": "milanese cesar|milanese seizer|milanese caesar salad|ceasar|milanesa", "buddha": "budha bowl|booda bowl|buddy bowl|boeddha bowl|buda bowl", "corn_burger": "mexican korn burger|corn burger|mexican burger", "panang": "penang curry|panang|penang|panang curry", "pasta": "pasta tartufo|pasta al tartuffo|truffle pasta|pasta tartuffo", "cauliflower": "bloemkool|cauli flower|roasted cauli", "sweet_fries": "sweet potato|zoete aardappel friet|sweet potatoe fries", "tiramisu": "tirami su|teramisu|tiramisoe|tiramisue", "dame_blanche": "dame blans|dam blanche|dame blansj|dame blanch", "sorbet": "sorbe|sorbetto|sorbets", "tartelette": "pistache tart|pistachio tart|pistachio tartlet|tartelet", "carrot_cake": "carrot cake|carot cake|worteltaart", "verdejo": "verdeho|ferdejo|verde ho|verdecho|verdejjo", "pinot_grigio": "pino grigio|pinot grijs|pinot gridgio|pino gridjo|pinot gridjo|pino grigo|pinot grigo", "chardonnay": "shardonay|chardonnai|shardonee", "gruner": "gruener veltliner|gruener|groner veltliner|gruner feltliner|gruner felt liner|green veltliner|gruner veld liner|grooner veltliner|groene veltliner", "sauvignon": "sovinjon|sauvinon|so vignon|sauvignon blank|savignon|sovignon", "chablis": "shabli|chabli|sjablie|shablee|shablis", "tempranillo": "tempranilo|tempra nillo|tempernillo|tempranijo", "merlot": "merlo|merlow|murlo|merlott", "pinot_noir": "pino noir|pinot nwar|pinot noar|pino nwa|pinot noire", "malbec": "malbek|mal bec|melbeck|malbeck", "primitivo": "primitiva|primativo|primitivos", "rioja": "rioha|riocha|ri oha|rioja reserve", "chianti": "kianti|chianty|kjanti|chiante", "amarone": "amaroni|amarona|amaronne", "provence": "provance|provence rose|provencal rose", "rosado": "rosato|rosada|navara", "whispering": "whisper angel|whispering angels|whispering angle", "cava": "kava|carva|cavas", "prosecco": "prosseco|prosecho|proseco|prosecco s", "champagne": "sjampanje|champagner|champanje|shampain"};
 for(const w of WINES){if(SOUND[w[0]])w[5]+='|'+SOUND[w[0]];}
 const MENU=[];const BYID={};
 function addItem(cat,sub,[id,n,p,grp,a,x]){const it=Object.assign({id,n,p,grp,cat,sub:sub||null,a:a?a.split('|'):[],opts:[],has:[],w:[],x:[]},x||{});MENU.push(it);BYID[id]=it;return it;}
@@ -6376,6 +6376,7 @@ function renderDemo(){
   else if(state.engine==='ai'){
     const a=V.ai;
     if(a.st==='idle')status=`<b>On-device AI.</b> Expects Dutch and English most, and also hears French and German, without choosing a language. Downloads ${MODELS[state.model].size} the first time, then nothing leaves the laptop.`;
+    else if(a.st==='crashed')status=`<b>Voice AI switched off.</b> ${esc(a.err)} Try Cloud Whisper, or press Try again.`;
     else if(a.st==='loading'){status=`<b>Downloading voice AI…</b> ${a.pct?Math.round(a.pct)+'%':'starting'}. You can already talk: it catches up when ready.`;pct=a.pct||2;}
     else if(a.st==='ready')status=`<b>Voice AI ready · ${esc(MODELS[a.model||state.model].label)}</b> (${esc(a.device==='webgpu'?'graphics chip':'processor')}). ${state.lang==='en'?'Listening in English only.':'Auto language: NL and EN first, FR and DE too.'}`;
     else status=`<b>Voice AI could not load.</b> ${esc(a.err||'')} ${SR?'Until it loads, the mic uses browser speech.':''} It needs an internet connection the first time.`;
@@ -6386,7 +6387,7 @@ function renderDemo(){
    ${state.engine==='cloud'?`<div class="demo-row"><span>Cloud Whisper</span><div class="seg-ctl">${Object.entries(STT).map(([k,p])=>`<button type="button" data-act="stt-prov" data-v="${k}" aria-pressed="${(sttCfg().prov||'groq')===k}">${esc(p.name)}</button>`).join('')}</div><div class="stt-key"><input id="sttKey" type="password" autocomplete="off" spellcheck="false" placeholder="${sttCfg().key?'Key saved · paste to replace':'Paste API key'}" aria-label="API key"><button type="button" class="btn-s" data-act="stt-save">Save</button>${sttCfg().key?'<button type="button" class="btn-s" data-act="stt-clear">Remove</button>':''}</div>${sttCfg().key?'<small class="demo-note ok">Key saved on this device.</small>':`<small class="demo-note">Free key: console.groq.com › API keys. The key never leaves this device except to ${esc(STT[sttCfg().prov||'groq'].host)}.</small>`}</div>`:''}
    <div class="demo-row"${state.engine==='ai'?'':' hidden'}><span>Voice AI model</span><div class="seg-ctl">${modelList().map(([k,m])=>`<button type="button" data-act="model" data-v="${k}" aria-pressed="${state.model===k}">${m.label} · ${m.size.replace('about ','~')}</button>`).join('')}</div>${state.engine!=='ai'?'<small class="demo-note">Used when the voice engine is On-device AI.</small>':inFrame?'<small class="demo-note">Inside this preview the download can be blocked. It always works in the downloaded file opened in Chrome or Edge on the laptop.</small>':''}</div>
    <p class="engine-status">${status}</p>${pct!=null?`<div class="progress"><i style="width:${Math.min(100,pct)}%"></i></div>`:''}
-   <div class="hh-test"><h4>Listening test (30 recordings)</h4><p>Recording 1 → table 101, recording 2 → table 102, and so on. Play the recording, wait until it stops, do not confirm. When you are done, copy everything in one go and paste it in the test doc.</p><button type="button" class="btn-s" data-act="test-log">Copy test log (tables 101 and up)</button></div><div class="demo-actions"><button type="button" class="btn-s" data-act="fill-floor">Fill the floor with example tables</button>${state.engine==='ai'&&V.ai.st==='idle'?'<button type="button" class="btn-s" data-act="ai-load">Download voice AI now</button>':''}${state.engine==='ai'&&V.ai.st==='error'?'<button type="button" class="btn-s" data-act="ai-retry">Try again</button>':''}${ui.resetArm?'<button type="button" class="btn-s danger" data-act="reset-yes">Yes, start the demo again</button><button type="button" class="btn-s" data-act="reset-no">Keep</button>':'<button type="button" class="btn-s" data-act="reset">Reset the whole demo</button>'}</div>`;
+   <div class="hh-test"><h4>Listening test (30 recordings)</h4><p>Recording 1 → table 101, recording 2 → table 102, and so on. Play the recording, wait until it stops, do not confirm. When you are done, copy everything in one go and paste it in the test doc.</p><button type="button" class="btn-s" data-act="test-log">Copy test log (tables 101 and up)</button></div><div class="demo-actions"><button type="button" class="btn-s" data-act="fill-floor">Fill the floor with example tables</button>${state.engine==='ai'&&V.ai.st==='idle'?'<button type="button" class="btn-s" data-act="ai-load">Download voice AI now</button>':''}${state.engine==='ai'&&(V.ai.st==='error'||V.ai.st==='crashed')?'<button type="button" class="btn-s" data-act="ai-retry">Try again</button>':''}${ui.resetArm?'<button type="button" class="btn-s danger" data-act="reset-yes">Yes, start the demo again</button><button type="button" class="btn-s" data-act="reset-no">Keep</button>':'<button type="button" class="btn-s" data-act="reset">Reset the whole demo</button>'}</div>`;
 }
 
 /* listening test: one table per recording (101 = recording 1). Copies what was heard and what ended on the receipt. */
@@ -6440,30 +6441,35 @@ const WORKER_SRC=ENGINE_SRC+"\nconst post=(m)=>self.postMessage(m);self.onmessag
 const MAIN_SRC=ENGINE_SRC+"\nlet post=()=>{};export function setPost(f){post=f;}export {handle};\n";
 function onEngineMsg(m){const a=V.ai;
   if(m.type==='progress'){a.pct=m.pct;renderDemo();setHint();}
-  else if(m.type==='ready'){a.st='ready';a.device=m.device;renderDemo();setHint();pump();}
-  else if(m.type==='error'){if(a.where==='worker'&&!a.triedMain){a.triedMain=true;startMainEngine();}else aiFailed(m.error);}
+  else if(m.type==='ready'){aiMark(false);a.st='ready';a.device=m.device;renderDemo();setHint();pump();}
+  else if(m.type==='error'){if(a.where==='worker'&&!a.triedMain&&!onPhone){a.triedMain=true;startMainEngine();}else aiFailed(m.error);}
   else if(m.type==='result')onAIResult(m);}
 async function startMainEngine(){
   const a=V.ai;a.where='main';a.worker=null;
   try{const mod=await import(URL.createObjectURL(new Blob([MAIN_SRC],{type:'text/javascript'})));mod.setPost(onEngineMsg);a.send=(msg)=>{mod.handle(msg);};a.send({type:'load',url:TJS_URL,model:MODELS[state.model].id,device:a.devicePref});}
   catch(err){aiFailed(String(err&&err.message||err));}
 }
+/* if the tab dies while the model loads (Safari: "A problem repeatedly occurred"), the mark is still there on the next visit */
+function aiMark(on){try{if(on)localStorage.setItem('eu-ai-loading',JSON.stringify({t:Date.now(),m:state.model}));else localStorage.removeItem('eu-ai-loading');}catch(e){}}
+function aiCrashed(){try{const x=JSON.parse(localStorage.getItem('eu-ai-loading')||'null');return x&&Date.now()-x.t<6*3600e3?x:null;}catch(e){return null;}}
 async function ensureAI(){
   const a=V.ai;if(a.st==='loading'||a.st==='ready')return;
+  if(a.st==='crashed')return;
   if(V.mock){a.st='ready';a.device='mock';renderDemo();setHint();return;}
   a.st='loading';a.pct=0;a.err=null;a.triedMain=false;a.model=state.model;renderDemo();setHint();
-  let device='wasm';try{if(navigator.gpu){const ad=await navigator.gpu.requestAdapter();if(ad)device='webgpu';}}catch(e){}
+  let device='wasm';try{if(navigator.gpu&&!onPhone){const ad=await navigator.gpu.requestAdapter();if(ad)device='webgpu';}}catch(e){}
+  aiMark(true);
   a.devicePref=device;
   try{
     const url=URL.createObjectURL(new Blob([WORKER_SRC],{type:'text/javascript'}));
     const w=new Worker(url,{type:'module'});a.worker=w;a.where='worker';
     a.send=(msg,tr)=>w.postMessage(msg,tr||[]);
     w.onmessage=e=>onEngineMsg(e.data);
-    w.onerror=e=>{e.preventDefault&&e.preventDefault();if(!a.triedMain){a.triedMain=true;startMainEngine();}else aiFailed(e.message||'the voice AI could not start');};
+    w.onerror=e=>{e.preventDefault&&e.preventDefault();if(!a.triedMain&&!onPhone){a.triedMain=true;startMainEngine();}else aiFailed(e.message||'the voice AI could not start');};
     a.send({type:'load',url:TJS_URL,model:MODELS[state.model].id,device});
-  }catch(err){a.triedMain=true;startMainEngine();}
+  }catch(err){a.triedMain=true;if(onPhone)aiFailed('the voice AI could not start');else startMainEngine();}
 }
-function aiFailed(msg){const a=V.ai;a.st='error';a.err=/fetch|import|network|load/i.test(String(msg))?'The AI files could not be downloaded.':String(msg).slice(0,140);a.busy=false;
+function aiFailed(msg){aiMark(false);const a=V.ai;a.st='error';a.err=/fetch|import|network|load/i.test(String(msg))?'The AI files could not be downloaded.':String(msg).slice(0,140);a.busy=false;
   const n=a.queue.length;a.queue=[];ui.pending=[];renderDemo();setHint();if(T()&&state.screen==='table')renderTranscript();
   if(n||V.listening)toast('Voice AI could not load'+(n?'. '+pl(n,'recording was','recordings were')+' lost':'')+(SR?'. The mic now uses browser speech.':'.'));
 }
@@ -6603,14 +6609,14 @@ function setHint(){
   if(state.engine==='cloud'){const c=sttCfg();el.innerHTML=c.key?'Hold to talk · cloud Whisper · tap once to keep listening':'Cloud Whisper needs a key · Demo page › Demo controls';return;}
   if(state.engine==='browser'&&SR){el.innerHTML='Hold to talk · tap once to keep listening';return;}
   if(state.engine==='ai'){const a=V.ai;
-    el.innerHTML=a.st==='loading'?`Loading voice AI · ${Math.round(a.pct||0)}%`:a.st==='ready'?(state.lang==='en'?'Hold to talk · English':'Hold to talk · NL · EN · FR · DE'):a.st==='error'?(SR?'Hold to talk · browser speech (voice AI did not load)':'Voice AI unavailable · type or tap'):'Hold to talk · voice AI downloads on first use';return;}
+    el.innerHTML=a.st==='loading'?`Loading voice AI · ${Math.round(a.pct||0)}%`:a.st==='ready'?(state.lang==='en'?'Hold to talk · English':'Hold to talk · NL · EN · FR · DE'):a.st==='error'||a.st==='crashed'?(SR?'Hold to talk · Safari speech (voice AI is off)':'Voice AI unavailable · type or tap'):'Hold to talk · voice AI downloads on first use';return;}
   el.innerHTML=SR?'Hold to talk · browser speech':'No speech recognition in this browser · type or tap';
 }
 async function micStart(){
   if(V.listening)return;
   let mode=state.engine;
   if(mode==='cloud'&&!sttCfg().key){micMsg('nokey');return;}
-  if(mode==='ai'&&V.ai.st==='error')mode=SR?'browser':null;
+  if(mode==='ai'&&(V.ai.st==='error'||V.ai.st==='crashed'))mode=SR?'browser':null;
   if(mode==='browser'&&!SR){micMsg('nosr');return;}
   if(!mode){micMsg('nosr');return;}
   V.mode=mode;
@@ -6866,11 +6872,12 @@ document.addEventListener('click',e=>{
     case 'engine':state.engine=v;state.engineSet=true;hintMsg=null;render();break;
     case 'model':{if(state.model===v)break;state.model=v;const a=V.ai;
       /* a different model: drop the loaded one and load the new one */
+      state.modelSet=true;aiMark(false);if(a.st==='crashed'){a.st='idle';a.err=null;}
       if(a.st!=='idle'&&!V.mock){const was=a.st;try{if(a.worker)a.worker.terminate();}catch(_){}a.worker=null;a.send=null;if(a.busy&&a.queue.length){const j=a.queue.shift();ui.pending=ui.pending.filter(p=>p.id!==j.id);}a.busy=false;a.st='idle';a.pct=0;a.err=null;
         ui.pending.forEach(p=>{if(p.st==='working')p.st='wait';});if(was==='loading'||was==='ready')ensureAI();}
       render();break;}
     case 'ai-load':ensureAI();break;
-    case 'ai-retry':V.ai.st='idle';V.ai.err=null;ensureAI();break;
+    case 'ai-retry':aiMark(false);V.ai.st='idle';V.ai.err=null;ensureAI();break;
     case 'reset':ui.resetArm=true;renderDemo();break;
     case 'reset-no':ui.resetArm=false;renderDemo();break;
     case 'reset-yes':{/* the whole demo starts again: tables, bookings, roster, hours and sign-ins */
@@ -7917,6 +7924,8 @@ function setSide(side,tab,noScroll){
 /* inside a preview frame the browser's own speech starts first; the on-device AI can still be chosen in Demo controls */
 if(inFrame&&!state.engineSet)state.engine='browser';
 if(onPhone&&state.model==='small')state.model='base';
+if(onPhone&&!state.modelSet&&state.model!=='tiny')state.model='base';
+{const cr=aiCrashed();if(cr){aiMark(false);if(onPhone&&cr.m==='tiny'){V.ai.st='crashed';V.ai.err='The voice AI crashed this phone while loading. The mic uses Safari speech now.';}else if(onPhone){state.model='tiny';}}}
 if(!['ai','cloud','browser'].includes(state.engine))state.engine='ai';
 /* phone width: the handheld fills the screen (app mode); "Demo page" shows codes, kitchen and the rest (page mode) */
 const mqMob=window.matchMedia?window.matchMedia('(max-width:820px)'):{matches:false};
@@ -7930,6 +7939,16 @@ function hhMode(m){
   renderOpt();
 }
 hhMode('app');
+/* iPhone keyboard: Safari slides the page up and sometimes leaves it there ("the screen jumps away").
+   The handheld follows the visible area while the keyboard is open and snaps back when it closes. */
+function hhFit(){const vv=window.visualViewport;const r=document.documentElement;
+  if(vv){r.style.setProperty('--vvh',Math.round(vv.height)+'px');r.style.setProperty('--vvt',Math.round(vv.offsetTop)+'px');}
+  if(document.body.classList.contains('hh-app')&&(window.scrollY||window.scrollX)&&!(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)))window.scrollTo(0,0);}
+if(window.visualViewport){visualViewport.addEventListener('resize',hhFit);visualViewport.addEventListener('scroll',hhFit);}
+window.addEventListener('scroll',hhFit,{passive:true});
+document.addEventListener('focusout',()=>setTimeout(hhFit,80));
+window.addEventListener('orientationchange',()=>setTimeout(hhFit,300));
+hhFit();
 if(mqMob.addEventListener)mqMob.addEventListener('change',()=>hhMode(ui.hh));else if(mqMob.addListener)mqMob.addListener(()=>hhMode(ui.hh));
 /* installed on the home screen it works like an app; the page also keeps working offline */
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!inFrame){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
