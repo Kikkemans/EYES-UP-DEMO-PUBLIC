@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Eyes Up"><meta name="theme-color" content="#221D47"><meta name="format-detection" content="telephone=no"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Eyes Up Handheld</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%20120%20120%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2228.1%22%20fill%3D%22%23D2321E%22/%3E%3Cg%20transform%3D%22translate%2820%2036%29%22%3E%3Cpath%20d%3D%22M2%2016%20C10%204%2C%2030%204%2C%2038%2016%22%20transform%3D%22scale%282%29%22%20fill%3D%22none%22%20stroke%3D%22%23F2EEE6%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2229%22%20r%3D%2210.8%22%20fill%3D%22%23141312%22/%3E%3Cpath%20d%3D%22M20%201.5%20V5.5%20M12.2%203.6%20L14%207.3%20M27.8%203.6%20L26%207.3%22%20transform%3D%22scale%282%29%22%20fill%3D%22none%22%20stroke%3D%22%23F2EEE6%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E" type="image/svg+xml">
@@ -1875,8 +1875,38 @@ body[data-side="bo"][data-auth="1"] #boLogin,body[data-side="bo"]:not([data-auth
 #sideSwitch,#clockSec,#resSec,#staffSec,#boLogin,#boApp,.bo{display:none!important}
 .hh-test{margin-top:14px;padding:14px;border:1.5px dashed var(--ink-3);border-radius:14px}
 .hh-test h4{margin:0 0 6px;font-size:15px}.hh-test p{margin:0 0 10px;font-size:13.5px;color:var(--ink-2)}
+/* ===================== v13 · iPhone: the handheld is the app ===================== */
+/* no double-tap zoom anywhere (table 11, PIN 1111, steppers): taps stay taps */
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,input,label,select,textarea,[data-act]{touch-action:manipulation}
+.phone,.phone *{-webkit-tap-highlight-color:transparent}
+.phone .key,.phone .tile,.phone .tab,.phone button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.phone .tx-scroll,.phone .rc-scroll,.phone .grid-scroll,.phone .full-body,.phone .paper-wrap,.phone .sheet,.phone .cats{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media (max-width:820px){input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important}}
+.hh-only,.hh-back{display:none!important}
+/* app mode: the handheld is the whole screen; nothing behind it scrolls */
+html.hh-app,html.hh-app body{overflow:hidden!important;height:100%;overscroll-behavior:none;background:var(--lagoon)}
+html.hh-app{padding:0!important}
+body.hh-app::before{display:none}
+body.hh-app .side-switch,body.hh-app .page>:not(.device){display:none!important}
+body.hh-app .page{display:block;padding:0;margin:0;max-width:none}
+body.hh-app .device{display:block!important;position:fixed;inset:0;z-index:200;margin:0;background:linear-gradient(var(--lagoon) 50%,var(--surface) 50%)}
+body.hh-app .phone-wrap{position:absolute;inset:0}
+body.hh-app .phone{position:absolute;left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px);top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);width:auto;height:auto;max-width:none;min-height:0;max-height:none;border:0;border-radius:0;box-shadow:none}
+body.hh-app .hh-only{display:grid!important}
+body.hh-app .hh-only.hh-link{display:inline-flex!important}
+.hh-link{align-items:center;gap:6px;margin-top:2px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:13.5px;font-weight:700}
+/* page mode: an ordinary page to read; one button back into the handheld */
+body.hh-page .device{display:none!important}
+body.hh-page .hh-back{display:inline-flex!important;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:120;align-items:center;gap:8px;height:52px;padding:0 22px;border-radius:999px;background:var(--lagoon);color:var(--on-lagoon);font:800 15px var(--f-ui);box-shadow:0 14px 34px -12px rgba(20,16,50,.6);white-space:nowrap}
+body.hh-page .page{padding-bottom:96px}
+/* demo controls: cloud speech key */
+.stt-key{display:flex;gap:6px;min-width:0}
+.stt-key input{flex:1;min-width:0;height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:600 13px var(--f-ui)}
+.demo-note.ok{color:var(--mint-ink);font-weight:700}
 </style>
 
+<button type="button" class="hh-back" data-act="hh-enter" aria-label="Back to the handheld"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Back to the handheld</button>
 <nav class="side-switch" id="sideSwitch" aria-label="Part of the system">
   <div class="ss-in">
     <span class="ss-brand"><svg class="eu-crest" width="34" height="20.4" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 16 C10 4, 30 4, 38 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="14.5" r="5" fill="#D2321E"/><path d="M20 1.5 V5.5 M12.2 3.6 L14 7.3 M27.8 3.6 L26 7.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="eu-word">Eyes <i>Up</i></span></span>
@@ -1944,6 +1974,7 @@ body[data-side="bo"][data-auth="1"] #boLogin,body[data-side="bo"]:not([data-auth
             <div class="pin-dots" id="pinDots" aria-live="polite"></div>
             <div class="keypad" id="pinPad"></div>
           </div>
+          <button type="button" class="hh-link hh-only" data-act="hh-exit">Staff codes, kitchen screen &amp; demo info <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
         </div>
       </section>
 
@@ -1953,6 +1984,7 @@ body[data-side="bo"][data-auth="1"] #boLogin,body[data-side="bo"]:not([data-auth
           <button class="icon-btn" type="button" data-act="logout" aria-label="Log out"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></button>
           <div class="bar-title who-btn"><small id="waiterSince">Logged in</small><strong id="waiterName">Kik</strong></div>
           <span class="spacer"></span>
+          <button class="icon-btn hh-only" type="button" data-act="hh-exit" aria-label="Demo page: staff codes and kitchen screen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button>
           <button class="icon-btn ov-btn" type="button" data-act="overview" aria-label="All open tables"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
         </header>
         <div class="dial-body">
@@ -5213,8 +5245,8 @@ function login(){
     if(!s){ui.pin='';ui.pinErr='Unknown code';renderLogin();shakePin();return;}
     const ER=window.EURoster,rp=ER&&ER.db()&&ER.db().staff.find(x=>x.code===ui.pin);
     ui.pinErr='';state.user={code:ui.pin,name:s.name,role:rp?ER.POS[rp.pos[0]].n:s.role};ui.pin='';state.screen='tables';
-    render();return;}
-  state.user={code:ui.pin,name:staffName(ui.pin)};ui.pin='';state.screen='tables';render();
+    render();hhPrime();return;}
+  state.user={code:ui.pin,name:staffName(ui.pin)};ui.pin='';state.screen='tables';render();hhPrime();
 }
 const durHM=min=>{min=Math.max(0,Math.floor(min));return Math.floor(min/60)+'h '+String(min%60).padStart(2,'0')+'m';};
 function openTable(idArg){
@@ -5224,7 +5256,7 @@ function openTable(idArg){
   if(from&&from!==id)dropIfEmpty(from);
   state.tab='receipt';touch(T());if(T().lines.some(l=>EU.station(l)==='bar'))state.cat='fav';
   render();
-  if(state.engine==='ai'&&!inFrame&&!onPhone&&V.ai.st==='idle')ensureAI();
+  if(state.engine==='ai'&&!inFrame&&V.ai.st==='idle')ensureAI();
 }
 /* one table up or down without going back to the number pad */
 function stepTable(d,ok){const t=T();if(!t)return;const n=parseFloat(t.id);if(!isFinite(n))return;const next=Math.max(1,Math.floor(n)+d);if(String(next)===t.id)return;if(!ok&&guardLeave({act:'step',d}))return;if(V.listening)micStop();openTable(next);}
@@ -5753,6 +5785,7 @@ function renderOpt(){
    ${item('opt-splitpay','Split & pay','',!hasSent)}
    ${item('opt-name','Name',t.name||'')}
    ${item('opt-history','History',pl(t.hist.length,'event','events'))}
+   ${document.body.classList.contains('hh-app')?item('hh-exit','Demo page','staff codes · kitchen screen'):''}
    <div class="who">${esc(who())} · Table ${esc(t.id)}</div></nav>`;
 }
 
@@ -6332,10 +6365,14 @@ function fillFloor(){
 }
 
 /* ===================== demo controls ===================== */
-const MODELS={base:{id:'onnx-community/whisper-base',label:'Fast',size:'about 150 MB'},small:{id:'onnx-community/whisper-small',label:'Accurate',size:'about 500 MB'}};
+const MODELS={tiny:{id:'onnx-community/whisper-tiny',label:'Light',size:'about 40 MB'},base:{id:'onnx-community/whisper-base',label:'Fast',size:'about 150 MB'},small:{id:'onnx-community/whisper-small',label:'Accurate',size:'about 500 MB'}};
+/* a phone has too little memory for the big model */
+const modelList=()=>Object.entries(MODELS).filter(([k])=>!(onPhone&&k==='small'));
 function renderDemo(){
   const el=$('#demo');let status,pct=null;
-  if(onPhone||(inFrame&&state.engine!=='ai'))status=SR?'<b>Browser speech.</b> In this preview and on phones the mic uses the browser’s own speech recognition. If the microphone is blocked, open the handheld file from an https address.':'<b>No speech recognition in this browser.</b> Type or tap instead.';
+  {const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&el.contains(ae))return;}
+  if(state.engine==='cloud'){const c=sttCfg();status=c.key?`<b>Cloud Whisper · ${esc(STT[c.prov||'groq'].label)}.</b> The most accurate option on a phone. Each spoken turn is sent to ${c.prov==='openai'?'OpenAI':'Groq'} to be written down, with the menu as a hint; nothing is kept here.`:'<b>Cloud Whisper needs a key.</b> Paste your own Groq or OpenAI API key below. It is kept on this device only.';}
+  else if(state.engine==='browser')status=SR?(onPhone?'<b>Browser speech.</b> Light and fast, but Safari may ask for permission again on every press. On-device or Cloud Whisper hears better and asks only once per visit.':'<b>Browser speech.</b> Listens in one language at a time. If the microphone is blocked, open the handheld file from an https address.'):'<b>No speech recognition in this browser.</b> Type or tap instead.';
   else if(state.engine==='ai'){
     const a=V.ai;
     if(a.st==='idle')status=`<b>On-device AI.</b> Expects Dutch and English most, and also hears French and German, without choosing a language. Downloads ${MODELS[state.model].size} the first time, then nothing leaves the laptop.`;
@@ -6345,8 +6382,9 @@ function renderDemo(){
   }else status=SR?'<b>Browser speech.</b> Listens in one language at a time and switches when it hears another. Chrome sends the audio to Google to write it down.':'<b>Browser speech is not available here.</b> Use Chrome, Edge or Safari, or switch to on-device AI.';
   el.innerHTML=`<h3>Demo controls</h3>
    <div class="demo-row"><span>Listening language</span><div class="seg-ctl"><button type="button" data-act="lang" data-v="en" aria-pressed="${state.lang==='en'}">English only</button><button type="button" data-act="lang" data-v="auto" aria-pressed="${state.lang!=='en'}">Auto · NL EN FR DE</button></div></div>
-   <div class="demo-row"><span>Voice engine</span><div class="seg-ctl"><button type="button" data-act="engine" data-v="ai" aria-pressed="${state.engine==='ai'}">On-device AI</button><button type="button" data-act="engine" data-v="browser" aria-pressed="${state.engine==='browser'}">Browser speech</button></div></div>
-   <div class="demo-row"><span>Voice AI model</span><div class="seg-ctl">${Object.entries(MODELS).map(([k,m])=>`<button type="button" data-act="model" data-v="${k}" aria-pressed="${state.model===k}">${m.label} · ${m.size.replace('about ','~')}</button>`).join('')}</div>${state.engine!=='ai'?'<small class="demo-note">Used when the voice engine is On-device AI.</small>':inFrame?'<small class="demo-note">Inside this preview the download can be blocked. It always works in the downloaded file opened in Chrome or Edge on the laptop.</small>':''}</div>
+   <div class="demo-row"><span>Voice engine</span><div class="seg-ctl"><button type="button" data-act="engine" data-v="ai" aria-pressed="${state.engine==='ai'}">On-device Whisper</button><button type="button" data-act="engine" data-v="cloud" aria-pressed="${state.engine==='cloud'}">Cloud Whisper</button><button type="button" data-act="engine" data-v="browser" aria-pressed="${state.engine==='browser'}">Browser speech</button></div></div>
+   ${state.engine==='cloud'?`<div class="demo-row"><span>Cloud Whisper</span><div class="seg-ctl">${Object.entries(STT).map(([k,p])=>`<button type="button" data-act="stt-prov" data-v="${k}" aria-pressed="${(sttCfg().prov||'groq')===k}">${esc(p.name)}</button>`).join('')}</div><div class="stt-key"><input id="sttKey" type="password" autocomplete="off" spellcheck="false" placeholder="${sttCfg().key?'Key saved · paste to replace':'Paste API key'}" aria-label="API key"><button type="button" class="btn-s" data-act="stt-save">Save</button>${sttCfg().key?'<button type="button" class="btn-s" data-act="stt-clear">Remove</button>':''}</div>${sttCfg().key?'<small class="demo-note ok">Key saved on this device.</small>':`<small class="demo-note">Free key: console.groq.com › API keys. The key never leaves this device except to ${esc(STT[sttCfg().prov||'groq'].host)}.</small>`}</div>`:''}
+   <div class="demo-row"${state.engine==='ai'?'':' hidden'}><span>Voice AI model</span><div class="seg-ctl">${modelList().map(([k,m])=>`<button type="button" data-act="model" data-v="${k}" aria-pressed="${state.model===k}">${m.label} · ${m.size.replace('about ','~')}</button>`).join('')}</div>${state.engine!=='ai'?'<small class="demo-note">Used when the voice engine is On-device AI.</small>':inFrame?'<small class="demo-note">Inside this preview the download can be blocked. It always works in the downloaded file opened in Chrome or Edge on the laptop.</small>':''}</div>
    <p class="engine-status">${status}</p>${pct!=null?`<div class="progress"><i style="width:${Math.min(100,pct)}%"></i></div>`:''}
    <div class="hh-test"><h4>Listening test (30 recordings)</h4><p>Recording 1 → table 101, recording 2 → table 102, and so on. Play the recording, wait until it stops, do not confirm. When you are done, copy everything in one go and paste it in the test doc.</p><button type="button" class="btn-s" data-act="test-log">Copy test log (tables 101 and up)</button></div><div class="demo-actions"><button type="button" class="btn-s" data-act="fill-floor">Fill the floor with example tables</button>${state.engine==='ai'&&V.ai.st==='idle'?'<button type="button" class="btn-s" data-act="ai-load">Download voice AI now</button>':''}${state.engine==='ai'&&V.ai.st==='error'?'<button type="button" class="btn-s" data-act="ai-retry">Try again</button>':''}${ui.resetArm?'<button type="button" class="btn-s danger" data-act="reset-yes">Yes, start the demo again</button><button type="button" class="btn-s" data-act="reset-no">Keep</button>':'<button type="button" class="btn-s" data-act="reset">Reset the whole demo</button>'}</div>`;
 }
@@ -6355,7 +6393,7 @@ function renderDemo(){
 function copyTestLog(){
   const ids=Object.keys(state.tables).filter(k=>+k>=101&&+k<=199&&(state.tables[k].turns||[]).length).sort((a,b)=>a-b);
   if(!ids.length){toast('No test tables yet: table 101 = recording 1, 102 = recording 2 …');return;}
-  const L=['EYES UP LISTENING TEST · '+new Date().toLocaleString('nl-NL')+' · engine: '+(state.engine==='ai'?'on-device AI ('+state.model+')':'browser speech')+' · '+(decodeURIComponent(location.pathname.split('/').pop())||'demo')];
+  const L=['EYES UP LISTENING TEST · '+new Date().toLocaleString('nl-NL')+' · engine: '+(state.engine==='ai'?'on-device AI ('+state.model+')':state.engine==='cloud'?'cloud whisper ('+(sttCfg().prov||'groq')+')':'browser speech')+' · '+(decodeURIComponent(location.pathname.split('/').pop())||'demo')];
   for(const id of ids){const t=state.tables[id];L.push('');L.push('=== Recording '+(id-100)+' (table '+id+') ===');
     L.push('Heard:');for(const u of t.turns||[])L.push('  '+u.spk+(u.recap?' [repeat]':'')+': '+(u.toks||[]).map(x=>x.r).join(' '));
     L.push('Receipt:');for(const l of t.lines){const lt=EU.labelText(l);L.push('  '+l.qty+'x '+BYID[l.mid].n+(lt?' ('+lt+')':'')+(l.alg&&l.alg.length?' [allergy: '+l.alg.join(', ')+']':'')+(l.note?' "'+l.note+'"':'')+(l.st!=='draft'?' ['+l.st+']':''));}
@@ -6430,17 +6468,19 @@ function aiFailed(msg){const a=V.ai;a.st='error';a.err=/fetch|import|network|loa
   if(n||V.listening)toast('Voice AI could not load'+(n?'. '+pl(n,'recording was','recordings were')+' lost':'')+(SR?'. The mic now uses browser speech.':'.'));
 }
 function submitSegment(audio,rms){
-  const id=V.ai.nextId++;const tableId=state.cur;
-  V.ai.queue.push({id,audio,rms,tableId,time:Date.now()});
-  ui.pending.push({id,table:tableId,st:V.ai.st==='ready'?'queued':'wait'});
+  const id=V.ai.nextId++;const tableId=state.cur;const cloud=V.mode==='cloud';
+  V.ai.queue.push({id,audio,rms,tableId,time:Date.now(),cloud});
+  ui.pending.push({id,table:tableId,st:cloud||V.ai.st==='ready'?'queued':'wait'});
   if(state.screen==='table'){renderTranscript();scrollTranscript();}
-  if(V.ai.st==='idle')ensureAI();
+  if(!cloud&&V.ai.st==='idle')ensureAI();
   pump();
 }
 function pump(){
-  const a=V.ai;if(a.busy||a.st!=='ready'||!a.queue.length)return;
-  const job=a.queue[0];a.busy=true;const p=ui.pending.find(x=>x.id===job.id);if(p)p.st='working';
+  const a=V.ai;if(a.busy||!a.queue.length)return;
+  const job=a.queue[0];if(!job.cloud&&a.st!=='ready')return;
+  a.busy=true;const p=ui.pending.find(x=>x.id===job.id);if(p)p.st='working';
   if(state.screen==='table')renderTranscript();
+  if(job.cloud){cloudRun(job).then(r=>onAIResult(Object.assign({id:job.id},r))).catch(err=>onAIResult({id:job.id,error:String(err&&err.message||err)}));return;}
   if(V.mock){Promise.resolve(V.mock(job.audio,job)).then(r=>onAIResult(Object.assign({id:job.id},r||{text:''}))).catch(err=>onAIResult({id:job.id,error:String(err)}));return;}
   const lang=state.lang==='en'?'en':'auto';
   if(a.where==='main')a.send({type:'run',id:job.id,audio:job.audio,lang});else a.send({type:'run',id:job.id,audio:job.audio,lang},[job.audio.buffer]);
@@ -6462,15 +6502,38 @@ function handleVoiceTurn(tableId,text,lang,rms,time){
   renderKitchen();renderStats();save();
 }
 /* microphone capture with pause detection: every pause of ~0.75 s ends a turn */
-async function capStart(){
-  const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
-  const AC=window.AudioContext||window.webkitAudioContext;const ctx=new AC();try{await ctx.resume();}catch(e){}
-  const src=ctx.createMediaStreamSource(stream);const node=ctx.createScriptProcessor(2048,1,1);
-  const c={stream,ctx,src,node,sr:ctx.sampleRate,noise:0.004,inSpeech:false,run:0,silence:0,seg:[],pre:[],loudSum:0,loudN:0,frames:0};
-  node.onaudioprocess=e=>onFrame(c,e.inputBuffer.getChannelData(0));
-  src.connect(node);node.connect(ctx.destination);
-  V.cap=c;
+/* The microphone is opened once (at log-in or the first press) and stays open until log-out, so the
+   browser asks for permission once per visit instead of on every press. Holding the button only opens a gate. */
+function capLive(c){return !!(c&&c.stream&&c.stream.active&&c.stream.getAudioTracks().some(t=>t.readyState==='live')&&c.ctx.state!=='closed');}
+function micOpen(){
+  const c0=V.cap;
+  if(capLive(c0)){if(c0.ctx.state!=='running'){try{c0.ctx.resume();}catch(e){}}return Promise.resolve(c0);}
+  if(V.capP)return V.capP;
+  if(c0)micRelease();
+  /* the audio context is made inside the tap, so iOS lets it run */
+  const AC=window.AudioContext||window.webkitAudioContext;const ctx=new AC();try{ctx.resume();}catch(e){}
+  V.capP=navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}}).then(stream=>{
+    const src=ctx.createMediaStreamSource(stream);const node=ctx.createScriptProcessor(2048,1,1);
+    const c={stream,ctx,src,node,sr:ctx.sampleRate,on:false,noise:0.004,inSpeech:false,run:0,silence:0,seg:[],pre:[],loudSum:0,loudN:0,frames:0};
+    node.onaudioprocess=e=>{if(c.on)onFrame(c,e.inputBuffer.getChannelData(0));};
+    src.connect(node);node.connect(ctx.destination);
+    stream.getAudioTracks().forEach(t=>t.addEventListener('ended',()=>{if(V.cap===c){if(V.listening&&V.mode!=='browser')micStop();V.cap=null;try{ctx.close();}catch(e){}}}));
+    try{ctx.resume();}catch(e){}
+    V.cap=c;V.capP=null;return c;
+  },err=>{V.capP=null;try{ctx.close();}catch(e){}throw err;});
+  return V.capP;
 }
+async function capStart(){
+  const c=await micOpen();if(c.ctx.state!=='running'){try{await c.ctx.resume();}catch(e){}}
+  Object.assign(c,{noise:0.004,inSpeech:false,run:0,silence:0,seg:[],pre:[],loudSum:0,loudN:0,frames:0});c.on=true;
+}
+function micRelease(){const c=V.cap;V.cap=null;if(!c)return;c.on=false;try{c.node.disconnect();c.src.disconnect();}catch(e){}c.stream.getTracks().forEach(tr=>tr.stop());try{c.ctx.close();}catch(e){}}
+/* after log-in: ask for the microphone now, once, and start loading the voice AI */
+function hhPrime(){
+  if(state.engine==='ai'&&!inFrame&&V.ai.st==='idle')ensureAI();
+  if(state.engine!=='browser'&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&!inFrame)micOpen().catch(()=>{});
+}
+window.addEventListener('pagehide',()=>micRelease());
 function onFrame(c,buf){
   const f=new Float32Array(buf);let s=0;for(let i=0;i<f.length;i++)s+=f[i]*f[i];const rms=Math.sqrt(s/f.length);
   const ms=f.length/c.sr*1000;c.frames++;
@@ -6488,7 +6551,29 @@ function endSegment(c){
   submitSegment(a16,rmsDb);
 }
 function resample(x,from,to){if(from===to)return x;const ratio=from/to;const n=Math.floor(x.length/ratio);const y=new Float32Array(n);for(let i=0;i<n;i++){const p=i*ratio;const i0=Math.floor(p);const fr=p-i0;y[i]=(x[i0]||0)*(1-fr)+(x[i0+1]||0)*fr;}return y;}
-function capStop(){const c=V.cap;if(!c)return;V.cap=null;endSegment(c);try{c.node.disconnect();c.src.disconnect();}catch(e){}c.stream.getTracks().forEach(tr=>tr.stop());try{c.ctx.close();}catch(e){}const mic=$('#mic');if(mic)mic.style.setProperty('--lvl','0');}
+function capStop(){const c=V.cap;if(!c)return;c.on=false;endSegment(c);const mic=$('#mic');if(mic)mic.style.setProperty('--lvl','0');}
+/* cloud Whisper (OpenAI-compatible): the speaker's own key, kept in this browser only; the menu goes along as a spelling hint */
+const STT={groq:{name:'Groq',host:'api.groq.com',url:'https://api.groq.com/openai/v1/audio/transcriptions',model:'whisper-large-v3-turbo',label:'Groq whisper-large-v3-turbo'},
+  openai:{name:'OpenAI',host:'api.openai.com',url:'https://api.openai.com/v1/audio/transcriptions',model:'whisper-1',label:'OpenAI whisper-1'}};
+function sttCfg(){try{const c=JSON.parse(localStorage.getItem('eu-stt')||'{}');return c&&typeof c==='object'?c:{};}catch(e){return {};}}
+function sttSave(c){try{localStorage.setItem('eu-stt',JSON.stringify(c));}catch(e){}}
+const LNAME={english:'en',dutch:'nl',french:'fr',german:'de',en:'en',nl:'nl',fr:'fr',de:'de'};
+let sttHint=null;
+function sttPrompt(){if(sttHint)return sttHint;const seen=new Set();const names=[];
+  for(const m of MENU){const n=String(m.n||'').trim();if(n&&!seen.has(n)){seen.add(n);names.push(n);}}
+  let s='Restaurant order at the table, Dutch or English. Menu: ';for(const n of names){if((s+n).length>700)break;s+=n+', ';}
+  return sttHint=s.replace(/, $/,'.');}
+function wav16(f32){const n=f32.length;const b=new ArrayBuffer(44+n*2);const d=new DataView(b);const w=(o,str)=>{for(let i=0;i<str.length;i++)d.setUint8(o+i,str.charCodeAt(i));};
+  w(0,'RIFF');d.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,16000,true);d.setUint32(28,32000,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,'data');d.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){const v=Math.max(-1,Math.min(1,f32[i]));d.setInt16(44+i*2,v<0?v*0x8000:v*0x7FFF,true);}return b;}
+async function cloudRun(job){
+  const c=sttCfg();const P=STT[c.prov]||STT.groq;if(!c.key)throw new Error('no API key');
+  const fd=new FormData();fd.append('file',new Blob([wav16(job.audio)],{type:'audio/wav'}),'turn.wav');fd.append('model',P.model);fd.append('response_format','verbose_json');fd.append('temperature','0');
+  if(state.lang==='en')fd.append('language','en');fd.append('prompt',sttPrompt());
+  let r;try{r=await fetch(P.url,{method:'POST',headers:{Authorization:'Bearer '+c.key},body:fd});}catch(e){throw new Error(P.name+' can’t be reached (network or blocked in this view)');}
+  if(!r.ok){let m='';try{const j=await r.json();m=(j.error&&j.error.message)||'';}catch(e){}throw new Error(r.status===401?'the API key was refused':(P.name+' error '+r.status+(m?': '+m.slice(0,80):'')));}
+  const j=await r.json();return {text:j.text||'',lang:LNAME[String(j.language||'').toLowerCase()]||null};
+}
 /* browser speech: one language at a time, switches when the text sounds like another language */
 function bsStart(){
   if(state.lang==='en')V.bsLang='en';
@@ -6506,7 +6591,7 @@ function setListening(on){V.listening=on;if(!on){V.latched=false;V.mode=null;}$(
 let hintTimer=null,hintMsg=null;
 function micMsg(code){
   const blocked=inFrame?'The microphone is blocked in this view. Open the handheld file from an https link, or type below.':'The microphone is blocked. Allow it in the browser’s site settings, or type the order.';
-  const M={frame:blocked,'not-allowed':blocked,'service-not-allowed':blocked,blocked,NotAllowedError:blocked,'audio-capture':'No microphone found on this device.',NotFoundError:'No microphone found on this device.',network:'The speech service can’t be reached. Check the connection, or type the order.',nosr:'This browser has no speech recognition. Use Chrome, Edge or Safari, or switch to on-device AI.','language-not-supported':'This language is not supported by browser speech.'};
+  const M={frame:blocked,'not-allowed':blocked,'service-not-allowed':blocked,blocked,NotAllowedError:blocked,'audio-capture':'No microphone found on this device.',NotFoundError:'No microphone found on this device.',network:'The speech service can’t be reached. Check the connection, or type the order.',nosr:'This browser has no speech recognition. Use Chrome, Edge or Safari, or switch to on-device AI.','language-not-supported':'This language is not supported by browser speech.',nokey:'Cloud Whisper needs an API key. Add it under Demo page › Demo controls, or type the order.'};
   hintMsg=M[code]||('Voice stopped ('+code+'). Try again or type the order.');setHint();clearTimeout(hintTimer);hintTimer=setTimeout(()=>{hintMsg=null;setHint();},8000);
   if(!ui.typeOpen&&code!=='network'){ui.typeOpen=true;renderDock();}
 }
@@ -6515,8 +6600,8 @@ function setHint(){
   if(hintMsg){el.innerHTML=esc(hintMsg);el.classList.add('warn');return;}
   el.classList.remove('warn');
   if(V.listening){el.innerHTML=V.latched?'<b>Listening</b> · tap the mic when the table is done':'<b>Listening</b> · let go when the table is done';return;}
-  if((onPhone||(inFrame&&state.engine!=='ai'))&&SR){el.innerHTML='Hold to talk · tap once to keep listening';return;}
-  if(onPhone){el.innerHTML='No speech recognition here · type or tap';return;}
+  if(state.engine==='cloud'){const c=sttCfg();el.innerHTML=c.key?'Hold to talk · cloud Whisper · tap once to keep listening':'Cloud Whisper needs a key · Demo page › Demo controls';return;}
+  if(state.engine==='browser'&&SR){el.innerHTML='Hold to talk · tap once to keep listening';return;}
   if(state.engine==='ai'){const a=V.ai;
     el.innerHTML=a.st==='loading'?`Loading voice AI · ${Math.round(a.pct||0)}%`:a.st==='ready'?(state.lang==='en'?'Hold to talk · English':'Hold to talk · NL · EN · FR · DE'):a.st==='error'?(SR?'Hold to talk · browser speech (voice AI did not load)':'Voice AI unavailable · type or tap'):'Hold to talk · voice AI downloads on first use';return;}
   el.innerHTML=SR?'Hold to talk · browser speech':'No speech recognition in this browser · type or tap';
@@ -6524,15 +6609,14 @@ function setHint(){
 async function micStart(){
   if(V.listening)return;
   let mode=state.engine;
-  /* on a phone or inside a preview, the browser's own speech recognition is the light, fast option */
-  if(onPhone&&SR)mode='browser';
+  if(mode==='cloud'&&!sttCfg().key){micMsg('nokey');return;}
   if(mode==='ai'&&V.ai.st==='error')mode=SR?'browser':null;
   if(mode==='browser'&&!SR){micMsg('nosr');return;}
   if(!mode){micMsg('nosr');return;}
   V.mode=mode;
-  if(mode==='ai'){
+  if(mode==='ai'||mode==='cloud'){
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){micMsg('audio-capture');V.mode=null;return;}
-    ensureAI();
+    if(mode==='ai')ensureAI();
     setListening(true);
     try{await capStart();if(!V.listening)capStop();}
     catch(err){setListening(false);micMsg(err&&err.name||'blocked');}
@@ -6543,7 +6627,7 @@ async function micStart(){
 }
 function micStop(){
   if(!V.listening)return;
-  if(V.mode==='ai'){capStop();setListening(false);}
+  if(V.mode==='ai'||V.mode==='cloud'){capStop();setListening(false);}
   else if(V.rec){try{V.rec.stop();}catch(e){setListening(false);}}
   else setListening(false);
 }
@@ -6662,7 +6746,12 @@ document.addEventListener('click',e=>{
     case 'ci-skip':closeFull();render();break;
     case 'ci-break':ui.ciBreak=Math.min(120,+v||0);renderFull();break;
     case 'ci-out':{const sh=CLOCK&&CLOCK.clockOutName(state.user.name,ui.ciBreak||0,'pos');if(V.listening)micStop();const n=state.user.name;state.user=null;state.screen='login';state.cur=null;closeFull();render();if(sh)toast(n+' clocked out · '+durHM(CLOCK.workedMin(sh))+' worked');break;}
-    case 'logout':if(V.listening)micStop();state.user=null;state.screen='login';state.cur=null;closeFull();render();break;
+    case 'hh-exit':ui.opt=false;renderOpt();hhMode('page');break;
+    case 'hh-enter':hhMode('app');break;
+    case 'stt-prov':{const c=sttCfg();c.prov=v;sttSave(c);renderDemo();setHint();break;}
+    case 'stt-save':{const i=$('#sttKey');const c=sttCfg();const k=i?i.value.trim():'';if(k)c.key=k;sttSave(c);if(i)i.blur();renderDemo();setHint();toast(k?'Key saved on this device only.':'Paste a key first.');break;}
+    case 'stt-clear':{const c=sttCfg();delete c.key;sttSave(c);renderDemo();setHint();break;}
+    case 'logout':if(V.listening)micStop();micRelease();state.user=null;state.screen='login';state.cur=null;closeFull();render();break;
     case 'to-tables':if(!guardLeave({act:'to-tables'}))doLeave({act:'to-tables'});break;
     case 'leave':leaveWith(v);break;
     case 'tbl-step':stepTable(+v);break;
@@ -7827,6 +7916,23 @@ function setSide(side,tab,noScroll){
   window.addEventListener('resize',()=>document.documentElement.style.setProperty('--ssh',(($('#sideSwitch')||{}).offsetHeight||70)+'px'));})();
 /* inside a preview frame the browser's own speech starts first; the on-device AI can still be chosen in Demo controls */
 if(inFrame&&!state.engineSet)state.engine='browser';
+if(onPhone&&state.model==='small')state.model='base';
+if(!['ai','cloud','browser'].includes(state.engine))state.engine='ai';
+/* phone width: the handheld fills the screen (app mode); "Demo page" shows codes, kitchen and the rest (page mode) */
+const mqMob=window.matchMedia?window.matchMedia('(max-width:820px)'):{matches:false};
+function hhMode(m){
+  const mob=mqMob.matches&&!document.body.classList.contains('app-only');ui.hh=m==='page'?'page':'app';
+  const app=mob&&ui.hh==='app';
+  document.documentElement.classList.toggle('hh-app',app);document.body.classList.toggle('hh-app',app);document.body.classList.toggle('hh-page',mob&&!app);
+  if(app&&document.body.dataset.side==='bo')setSide('foh',null,true);
+  if(mob&&!app&&V.listening)micStop();
+  if(mob)window.scrollTo(0,0);
+  renderOpt();
+}
+hhMode('app');
+if(mqMob.addEventListener)mqMob.addEventListener('change',()=>hhMode(ui.hh));else if(mqMob.addListener)mqMob.addListener(()=>hhMode(ui.hh));
+/* installed on the home screen it works like an app; the page also keeps working offline */
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!inFrame){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
 /* the clock-in tablet or back office changed something: show it here too */
 if(CLOCK)CLOCK.onChange(()=>{if(window.EU_SYNC_CODES)EU_SYNC_CODES();renderCodes();if(state.user&&state.screen==='tables'&&!ui.view)renderTables();if(ui.dash.view==='labour'||!ui.dash.view)renderDash();boRefresh();});
 if(R&&R.listeners)R.listeners.push(()=>{boRefresh();renderCodes();});
