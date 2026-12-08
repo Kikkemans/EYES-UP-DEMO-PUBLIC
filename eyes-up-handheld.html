@@ -6157,8 +6157,8 @@ function allDay(list){const m=new Map();
   return [...m.values()].sort((a,b)=>b.q-a.q||a.n.localeCompare(b.n));}
 function allDayHTML(title,rows,empty){return `<section class="kx-ad"><h4>${title}</h4>${rows.length?rows.map(r=>`<div class="kx-adr"><b class="tnum">${r.q}</b><div><span>${esc(r.n)}</span>${[...r.a].map(([k,q])=>`<em class="alg">${q}× ${esc(k)}</em>`).join('')}${[...r.x].map(([k,q])=>`<em>${q}× ${esc(k)}</em>`).join('')}</div></div>`).join(''):`<p class="kx-empty">${empty}</p>`}</section>`;}
 function kxLine(l,tk,act){const it=BYID[l.mid];const isNew=tk.first&&l.sentAt>tk.first+1500;
-  const conf=EU.conflicts(l,tk.t);const dishAlg=l.alg.filter(a=>!conf.some(c=>c.a===a));
-  const chips=kxMods(l).map(m=>`<span class="kx-m">${esc(m)}</span>`).join('')+(dishAlg.length?`<span class="kx-m alg">No ${esc(dishAlg.map(a=>A_LABEL[a].toLowerCase()).join(', '))}</span>`:'')+(conf.length?`<span class="kx-m alg">⚠ contains ${esc(conf.map(c=>A_LABEL[c.a].toLowerCase()).join(', '))}${l.ack?' · kept':''}</span>`:'');
+  const conf=EU.conflicts(l,tk.t).filter(c=>!l.alg.includes(c.a));const dishAlg=l.alg;
+  const chips=kxMods(l).map(m=>`<span class="kx-m">${esc(m)}</span>`).join('')+(dishAlg.length?`<span class="kx-m alg">No ${esc(dishAlg.map(a=>A_LABEL[a].toLowerCase()).join(', '))}</span>`:'')+(conf.length?`<span class="kx-m alg">⚠ contains ${esc(EU.uniq(conf.map(c=>A_LABEL[c.a].toLowerCase())).join(', '))}${l.ack?' · kept':''}</span>`:'');
   const badge=(isNew?'<span class="kx-b">NEW</span>':'')+(l.editedAt?'<span class="kx-b ed">EDITED</span>':'');
   const inner=`<span class="kx-q tnum">${l.qty}</span><span class="kx-n"><span class="kx-name">${esc(it.n)}${badge}</span>${chips?`<span class="kx-ms">${chips}</span>`:''}${l.note?`<span class="kx-note">“${esc(l.note)}”</span>`:''}</span>`;
   if(!act)return `<li class="kx-l plain">${inner}</li>`;
