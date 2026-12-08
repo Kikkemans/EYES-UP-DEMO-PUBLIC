@@ -31,6 +31,15 @@ mark.w-item{border-radius:7px;padding:0 4px}
 #confirmBtn.wait-ticks{opacity:.7}
 .ln-name{font-size:16px}
 .stepper output{font-size:17px;font-weight:800}
+
+.heard{flex:none;padding:8px 12px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
+.hd-h{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}.hd-h b{font-size:12px;letter-spacing:.08em;text-transform:uppercase}.hd-h span{font-size:11.5px;color:var(--ink-3)}
+.hd-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.hd-row::-webkit-scrollbar{display:none}
+.hd-tile{flex:none;min-width:112px;max-width:150px;text-align:left;padding:8px 10px;border-radius:12px;display:flex;flex-direction:column;gap:1px;border:0;border-left:6px solid;line-height:1.2}
+.hd-tile.ok{background:#E3F4E6;border-color:#2E8B47;color:#14532A}
+.hd-tile.chg,.hd-tile.need{background:#FFF3D6;border-color:#E0A100;color:#5C3D00}
+.hd-tile.alg{background:#FDE3DF;border-color:#D93025;color:#8C1D18}
+.hd-q{font-size:19px;font-weight:900}.hd-n{font-size:13.5px;font-weight:800}.hd-tile small{font-size:11px;font-weight:600;opacity:.85}.hd-tile .hd-w{font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:10px}
 </style></head><body>
 <title>Eyes Up Handheld</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2048,6 +2057,7 @@ body.hh-page .page{padding-bottom:96px}
         </nav>
         <div class="panels">
           <section class="panel" id="panel-transcript" role="tabpanel" aria-labelledby="tab-transcript">
+            <div class="heard" id="heardTiles" hidden></div>
             <div class="tx-scroll" id="txScroll"><div id="txList"></div></div>
             <div class="dock">
               <div class="microw">
@@ -5470,7 +5480,7 @@ function turnHTML(tu,opts){
   return `<article class="turn ${tu.spk}${opts.cls?' '+opts.cls:''}" id="turn-${tu.id}"><div class="turn-meta">${spk}${tu.lang?`<span class="lang-tag">${tu.lang.toUpperCase()}</span>`:''}${opts.scenario&&!opts.showTime?'':`<time>${hm(tu.time)}</time>`}${src?`<span class="src">${src}</span>`:''}</div><div><p class="turn-text">${tokHTML(tu.toks,tu.id,opts)}</p>${resHTML(tu,opts)}${go}</div></article>`;
 }
 function renderTranscript(){
-  const t=T();const list=$('#txList');
+  const t=T();const list=$('#txList');renderHeard(t);
   let h=t.turns.map(tu=>turnHTML(tu)).join('');
   const pend=ui.pending.filter(p=>p.table===t.id);
   for(const p of pend)h+=`<article class="turn pending"><div class="turn-meta"><span class="spk">…</span></div><div><p class="turn-text"><span class="dots">${p.st==='working'?'Writing down what was said':p.st==='wait'?'Waiting for the voice AI to load':'Heard something, queued'}</span></p></div></article>`;
@@ -5505,6 +5515,10 @@ function trackTurn(t,fn){if(!t)return fn();const before=lineSnap(t);const copy=J
     const nt=t.turns.slice(nT);const byWaiter=nt.some(tu=>tu.spk==='W');
     if(byWaiter||ch.some(c=>c.k!=='add'))ui.rbChange={table:t.id,ch,snap:copy,time:Date.now(),wait:byWaiter};}
   return res;}
+function renderHeard(t){const el=$('#heardTiles');if(!el)return;const ds=drafts(t);if(!ds.length){el.hidden=true;el.innerHTML='';return;}el.hidden=false;
+  el.innerHTML=`<div class="hd-h"><b>Heard</b><span>tap a tile to change it</span></div><div class="hd-row">${ds.map(l=>{const it=BYID[l.mid];const conf=EU.conflicts(l,t).length&&!l.ack;const need=EU.issuesOf(l,t).some(x=>x.type==='need');const ch=isChanged(t,l);
+    const cls=conf?'alg':need?'need':ch?'chg':'ok';const lab=EU.labelText(l);
+    return `<button type="button" class="hd-tile ${cls}" data-act="tile-go" data-id="${l.id}"><span class="hd-q tnum">${l.qty}×</span><span class="hd-n">${esc(it.short||it.n)}</span>${lab?`<small>${esc(lab)}</small>`:''}${conf?'<small class="hd-w">allergy!</small>':need?'<small class="hd-w">choose</small>':ch?'<small class="hd-w">changed</small>':''}</button>`;}).join('')}</div>`;}
 function rbBanner(t){const c=ui.rbChange;if(!c||c.table!==t.id||Date.now()-c.time>10*60e3)return '';
   return `<div class="rb-change"><div><b>${c.wait?'The read-back changed the order':'The order changed'}</b><p>${c.ch.map(x=>`<span class="rc-${x.k}">${esc(x.x)}</span>`).join('')}</p></div><div class="rb-btns"><button type="button" data-act="rb-undo">Undo</button><button type="button" class="ok" data-act="rb-ok">OK</button></div></div>`;}
 function isChanged(t,l){return ui.changed&&ui.changed.table===t.id&&ui.changed.ids.includes(l.id)&&Date.now()-ui.changed.time<10*60e3;}
@@ -6960,6 +6974,7 @@ document.addEventListener('click',e=>{
     case 'check-mode':{state.checkMode=v==='item'?'item':'all';save();renderReceipt();renderFooter();break;}
     case 'rb-undo':{const c=ui.rbChange;if(c&&c.table===t.id){t.lines=c.snap.concat(t.lines.filter(l=>l.st!=='draft'&&!c.snap.some(x=>x.id===l.id)));hist(t,'Undid the last change');touch(t);ui.rbChange=null;ui.changed=null;render();save();toast('Change undone');}break;}
     case 'rb-ok':{ui.rbChange=null;renderReceipt();break;}
+    case 'tile-go':{state.tab='receipt';ui.flashLine=id;render();break;}
     case 'menu-hint':{state.menuHint=v!=='off';save();renderDemo();break;}
     case 'next':doNextCourse();break;
     case 'cat':state.cat=v;state.sub=null;state.grp=null;ui.search='';$('#search').value='';renderOrder();$('#gridScroll').scrollTop=0;save();break;
