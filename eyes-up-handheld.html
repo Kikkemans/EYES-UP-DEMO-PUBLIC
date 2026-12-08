@@ -1,4 +1,37 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Eyes Up"><meta name="theme-color" content="#221D47"><meta name="format-detection" content="telephone=no"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Eyes Up"><meta name="theme-color" content="#221D47"><meta name="format-detection" content="telephone=no"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* ===== R3 · layout after desirability round 1 (Tiles + Hands-free won; calmer screen; show what changed) ===== */
+.turn-meta .lang-tag,.turn-meta .src{display:none}
+.turn-meta time{font-size:10px;opacity:.75}
+.res{gap:6px;margin-top:8px}
+.res li{font-size:13.5px;font-weight:700;padding:7px 11px 7px 10px;border-radius:10px;border-left:5px solid currentColor;box-shadow:none}
+.res .r-add,.res .r-ok{background:#E3F4E6;color:#1E6B34;box-shadow:none}
+.res .r-set,.res .r-opt,.res .r-need,.res .r-maybe,.res .r-unk,.res .r-offer{background:#FFF3D6;color:#8A5A00;box-shadow:none}
+.res .r-alg,.res .r-warn,.res .r-swap,.res .r-rm,.res .r-gone{background:#FDE3DF;color:#B3261E}
+.res .r-done{background:var(--surface-2);color:var(--ink-3);border-left-color:var(--line)}
+mark.w-item{border-radius:7px;padding:0 4px}
+.rb-change{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px;padding:12px 12px 12px 14px;border-radius:14px;background:#FFF3D6;border:1.5px solid #F0C463;color:#5C3D00;animation:rbIn .35s ease both}
+.rb-change b{font-size:14px;display:block}
+.rb-change p{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.rb-change p span{font-size:13px;font-weight:800;padding:3px 8px;border-radius:7px;background:#fff}
+.rb-change .rc-add{color:#1E6B34}.rb-change .rc-rm{color:#B3261E;text-decoration:line-through}.rb-change .rc-qty,.rb-change .rc-lab{color:#8A5A00}
+.rb-btns{display:flex;flex-direction:column;gap:6px;flex:none}
+.rb-btns button{height:34px;padding:0 14px;border-radius:9px;font-weight:800;font-size:13px;background:#fff;border:1px solid #E2C27A;color:#5C3D00}
+.rb-btns button.ok{background:#5C3D00;color:#fff;border-color:#5C3D00}
+@keyframes rbIn{from{opacity:0;transform:translateY(-6px)}}
+.line.changed{background:#FFF8E6;box-shadow:inset 5px 0 0 #F0B429!important}
+.line.changed .ln-name::after{content:"changed";margin-left:8px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8A5A00;background:#FFE7A8;padding:2px 6px;border-radius:5px;vertical-align:2px}
+.line.has-tick{grid-template-columns:auto minmax(0,1fr) auto}
+.line .tick{width:34px;height:34px;border-radius:50%;border:2px solid var(--line-2,#C9C5BC);background:#fff;color:#fff;font-weight:900;font-size:17px;display:grid;place-items:center;align-self:center}
+.line .tick.on{background:#1E8E3E;border-color:#1E8E3E}
+.line.ticked .ln-main{opacity:.7}
+.ck-mode{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-3);font-weight:700}
+.ck-mode span{margin-right:2px;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
+.ck-mode button{height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.ck-mode button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+#confirmBtn.wait-ticks{opacity:.7}
+.ln-name{font-size:16px}
+.stepper output{font-size:17px;font-weight:800}
+</style></head><body>
 <title>Eyes Up Handheld</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%20120%20120%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2228.1%22%20fill%3D%22%23D2321E%22/%3E%3Cg%20transform%3D%22translate%2820%2036%29%22%3E%3Cpath%20d%3D%22M2%2016%20C10%204%2C%2030%204%2C%2038%2016%22%20transform%3D%22scale%282%29%22%20fill%3D%22none%22%20stroke%3D%22%23F2EEE6%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2229%22%20r%3D%2210.8%22%20fill%3D%22%23141312%22/%3E%3Cpath%20d%3D%22M20%201.5%20V5.5%20M12.2%203.6%20L14%207.3%20M27.8%203.6%20L26%207.3%22%20transform%3D%22scale%282%29%22%20fill%3D%22none%22%20stroke%3D%22%23F2EEE6%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E" type="image/svg+xml">
@@ -1926,7 +1959,7 @@ body.hh-page .page{padding-bottom:96px}
 <div class="page">
   <section class="intro foh" aria-labelledby="introTitle">
     <div class="lede-block">
-      <p class="eyebrow">Eyes Up listening handheld · working prototype · Kik Blom</p>
+      <p class="eyebrow">Eyes Up listening handheld · working prototype R3 · Kik Blom</p>
       <h1 id="introTitle" class="intro-logo"><svg class="eu-crest" width="74" height="44.4" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 16 C10 4, 30 4, 38 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="20" cy="14.5" r="5" fill="#D2321E"/><path d="M20 1.5 V5.5 M12.2 3.6 L14 7.3 M27.8 3.6 L26 7.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="eu-word">Eyes <i>Up</i></span></h1>
       <p class="lede">Let the waiter talk, and the app listens. The waiter checks what it heard, confirms with one tap, and a clear ticket goes to the kitchen.</p>
     </div>
@@ -1934,7 +1967,7 @@ body.hh-page .page{padding-bottom:96px}
       <h2><span class="sec-no">1</span>The handheld and the kitchen</h2>
       <ol class="steps">
         <li><span><b>Log in</b> with your staff code: 1111 is Lucia, 2222 is Mats (all codes are under Staff codes).</span></li>
-        <li><span>Type a table number. <b>Hold the red mic</b> and let the table talk, or tap items on Order. <b>Nothing goes to the kitchen or bar until you press Confirm.</b></span></li>
+        <li><span>Type a table number. <b>Tap the red mic once</b>, let the table talk, tap again to stop, or tap items on Order. <b>Nothing goes to the kitchen or bar until you press Confirm.</b></span></li>
         <li><span>The <b>kitchen and bar screen</b> beside it gets one ticket per course. Tap a dish when it is done: the handheld goes from <b>In progress</b> to <b>Done ✓</b>.</span></li>
         <li><span><b>Allergies</b> show as a small note above the receipt and on every kitchen ticket.</span></li>
         <li><span>When the waiter <b>repeats the order</b> (“okay, so that’s two cokes…”), the repeat leads: it fixes quantities and adds what was missed, without ordering everything twice.</span></li>
@@ -2019,7 +2052,7 @@ body.hh-page .page{padding-bottom:96px}
             <div class="dock">
               <div class="microw">
                 <div class="auto-lang" aria-label="Listening language"><small id="langLabel">Auto language</small><div id="langChips"></div></div>
-                <button class="mic" id="mic" type="button" aria-label="Hold to talk"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button>
+                <button class="mic" id="mic" type="button" aria-label="Tap to listen"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button>
                 <button class="kbd-btn" id="kbdBtn" type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>Type</button>
               </div>
               <p class="mic-hint" id="micHint"></p>
@@ -4369,6 +4402,45 @@ const WINES=[
 const HOUSEB={verdejo:'bottle of white|bottles of white|fles wit|fles witte|fles witte wijn|bouteille de blanc|flasche weisswein',tempranillo:'bottle of red|bottles of red|fles rood|fles rode|fles rode wijn|bouteille de rouge|flasche rotwein',house_rose:'bottle of rose|fles rose|bouteille de rose',cava:'bottle of bubbles|fles bubbels'};
 /* Sound-alikes (26 Nov): how speech-to-text tends to mishear menu words. Extra aliases, the menu itself is unchanged. */
 const SOUND={"peroni": "baroni|peronie|perony|pironi|beroni", "san_miguel": "sun miguel|san migel|san michel|san mikel|san miquel", "desperados": "desperatos|desperado s|the speratos", "erdinger": "erding er|ardinger|erdingger|airdinger|erdinga", "tripel": "tripple|trippel|chico tripple", "leliebel": "lelie bell|lily bell|lilybel|lelibel|lily belle", "mannenliefde": "man liefde|mannenlief|mannen lieve", "funky_falcon": "funky falkon|funky falcons|funky falken", "yankee_yoga": "yanky yoga|yankie yoga", "cidre": "sider|seider|cidre rose|cider rosé", "aperol": "aperol sprits|aperol spritzer|apperol|aparol|aperoll|aperol spritsje", "hugo": "hugo sprits|you go spritz|hugo spritzer", "limoncello": "lemon cello|limon cello|lemoncello|limonchello|limoncelo", "bellini": "belini|bellinni|peach belini", "tinto": "tinto the verano|tinto di verano|tinto verrano|tinto de verrano", "pina": "pinya colada|pinja colada|peena colada|pina collada", "mojito": "mohito|mojitto|mojeto|mo hito|mohitos", "virgin_mojito": "virgin mohito|virgin mojitto", "moscow_mule": "moscow mewl|moskou mule|moscow mule s|moscow mules", "margarita": "margherita|margarida|margaretha", "espresso_martini": "expresso martini|espresso martiny|expresso martinis", "gin_tonic": "jin tonic|gin en tonic|gintonic|gin-tonic|gin tonnic", "cola": "kola|colaatje|coca colas|coax|coaks|cokes|coats", "sprite": "spride|spright", "tonic": "fevertree|fever three", "ginger_beer": "ginger bier|gemberbier|jinja beer", "chocomel": "choco mel|chocomelk|sjokomel", "cappuccino": "capuccino|cappucino|cappuchino|kapucino|capucino|cappuccinos", "latte": "latte machiato|latte makiato|latte macchiatto|latte", "verkeerd": "koffie verkeert|kofie verkeerd|cafe verkeerd|coffee verkeerd", "cortado": "cortada|kortado", "americano": "americanos|amerikano", "chai": "chai|tsjai latte|chai lattes", "matcha": "macha latte|matsja latte|matcha|macha", "babyccino": "babycino|baby chino|baby cino|babyccinos", "irish_coffee": "irish koffie|irisch coffee", "bitterballen": "bitter ballen|bitterbal|bitter balls|bitterballs|bitaballen|biterballen|bitter bollen", "kaasstengels": "kaas stengels|kaasstengel|cheese sticks", "calamaris": "calamari|kalamaris|calamares|kalamari", "gyoza": "giyoza|jyoza|geoza|gioza|kyoza|goyza|gyosa|gyozza|jiaoza", "edamame": "edamami|eda mame|edemame|edamamy", "nachos": "natchos|nacho", "arancini": "arancine|arrancini|aranchini|arancinis|truffle aranchini", "rendang_krok": "randang croquettes|rendang kroketten|rendang kroketjes|rendang croquets", "reypenaer": "raypenaar|reipenaar|reypenaar|reypenaer cheese|raypenaer", "croissant": "crossant|croisant|kwasong|croissants", "club": "club sandwhich|clubsandwich|club sanwich", "tosti_hk": "tostie ham kaas|tosti ham kaas|toastie ham cheese|tosti ham en kaas", "tosti_k": "tostie kaas|tosti kaas|toastie cheese", "burrata": "burata|bourrata|barata|burrata verde|burratta|bur rata", "steak_tartare": "steak tartaar|steak tartar|steak tatare|steak tartaartje", "tuna_tartare": "tuna tartaar|tuna tartar|tonijn tartaar|toena tartaar", "salmon_roll": "spicy salmon role|salmon role|spicy samon roll", "goat": "whip goat cheese|wiped goat cheese|whipped goats cheese|geitenkaas", "soup": "lentil soup|linzensoep|lentils soup|lental soup|yellow lentils", "bavette": "bavet|bavete|baffet|bavetje|bavette steak|ba vet|havette|bavettes", "tuna_steak": "tuna stake|toena steak|tonijn steak", "butter_chicken": "butter chick|botter chicken|bata chicken|butterchicken|buttered chicken|butter chickens", "mussels": "curry muscles|curry mosselen|mosselen|muscles", "caesar": "milanese cesar|milanese seizer|milanese caesar salad|ceasar|milanesa", "buddha": "budha bowl|booda bowl|buddy bowl|boeddha bowl|buda bowl", "corn_burger": "mexican korn burger|corn burger|mexican burger", "panang": "penang curry|panang|penang|panang curry", "pasta": "pasta tartufo|pasta al tartuffo|truffle pasta|pasta tartuffo", "cauliflower": "bloemkool|cauli flower|roasted cauli", "sweet_fries": "sweet potato|zoete aardappel friet|sweet potatoe fries", "tiramisu": "tirami su|teramisu|tiramisoe|tiramisue", "dame_blanche": "dame blans|dam blanche|dame blansj|dame blanch", "sorbet": "sorbe|sorbetto|sorbets", "tartelette": "pistache tart|pistachio tart|pistachio tartlet|tartelet", "carrot_cake": "carrot cake|carot cake|worteltaart", "verdejo": "verdeho|ferdejo|verde ho|verdecho|verdejjo", "pinot_grigio": "pino grigio|pinot grijs|pinot gridgio|pino gridjo|pinot gridjo|pino grigo|pinot grigo", "chardonnay": "shardonay|chardonnai|shardonee", "gruner": "gruener veltliner|gruener|groner veltliner|gruner feltliner|gruner felt liner|green veltliner|gruner veld liner|grooner veltliner|groene veltliner", "sauvignon": "sovinjon|sauvinon|so vignon|sauvignon blank|savignon|sovignon", "chablis": "shabli|chabli|sjablie|shablee|shablis", "tempranillo": "tempranilo|tempra nillo|tempernillo|tempranijo", "merlot": "merlo|merlow|murlo|merlott", "pinot_noir": "pino noir|pinot nwar|pinot noar|pino nwa|pinot noire", "malbec": "malbek|mal bec|melbeck|malbeck", "primitivo": "primitiva|primativo|primitivos", "rioja": "rioha|riocha|ri oha|rioja reserve", "chianti": "kianti|chianty|kjanti|chiante", "amarone": "amaroni|amarona|amaronne", "provence": "provance|provence rose|provencal rose", "rosado": "rosato|rosada|navara", "whispering": "whisper angel|whispering angels|whispering angle", "cava": "kava|carva|cavas", "prosecco": "prosseco|prosecho|proseco|prosecco s", "champagne": "sjampanje|champagner|champanje|shampain"};
+/* ===================== R3 (8 Dec): menu-aware hearing + who-said-what per sentence ===================== */
+/* 1) Extra sound-alikes heard in the 37 test recordings (browser speech + Whisper) */
+const SOUND_R3={pornstar:'cornstar martini|cornstar martinis|cornstar martinez|corn star martini|porn star martinez|pornstar martinez|born star martini|pawn star martini|point star martini|poor star martini|polestar martini|pole star martini|ponstar martini|pornstar martiny',
+ aperol:'apostle splits|apostle spritz|a pearl spritz|aperol splits|operal spritz|apparel spritz',
+ bellini:'peach pellini|peach pellini spritz|peach belini spritz|peach pellini spree|peach bellini spree',
+ rendang_krok:'rendan crocketts|random crocketts|rendan croquettes|random croquettes|rendang crocketts|rendang crockets|rendang krokets',
+ borrel:'mixed borrow|mix borrow|next borrow|mix barrel|mixed barrel|mix borel',
+ mussels:'curry muscles|curry mussles|cori mussels',
+ goat:'width goat cheese|with goat cheese|whip goat cheese|whipped goats cheese',
+ ribeye_sw:'rip i sandwich|rip eye sandwich|rib i sandwich|ribeye sandwich',
+ provence:'profound rose|provans rose|profans rose|profound rosé',
+ pinot_grigio:'peanovico|pinot grigo|pino grigio|pinotricho|peano grigio',
+ nachos:'not chose|nachoes|not shows',
+ mango_dream:'mr manga dream|mister mango dream|mango dream|manga dream',
+ tuna_tartare:'two letter t|tuna tartar|tuna tartaar|two not tartar',
+ arancini:'truffle and unseen|truffle arancine|truffle aranchini|truffle orangini',
+ cauliflower:'roast is cody flop|roasted cauliflour|roasted collie flower',
+ pasta_bolo:'past apologies|pasta bolognaise|pasta bolo',
+ corn_burger:'callenburger|corn burger|mexican con burger',
+ steak_tartare:'steak the tire|steak attire|steak tartar|stake tartare|steak tar tar',
+ caesar:'caesar millets|caesar milanese|milanese caesar salad|millet caesar',
+ buddha:'budd ha bowl|bud ha bowl|buddha bolt|budha bowl|buddha ball|booda bowl',
+ tonic:'tunic|tonic water',
+ fanta:'fonta|fanta orange',
+ latte:'lots of macchiato|a lot of macchiato|lot of macchiato|latte makiato|lot of makiato|a lot of makiato|latte machiato',
+ truffle_fries:'truffle rice|truffle fry|truffle frice',
+ bavette:'buffet|bavet|bave it|ba vet',
+ yoghurt:'yogurt ball|yoghurt ball|yogurt bowl',
+ moscow_mule:'moscow new|moscow mewls|moscow mule',
+ side_salad:'side sell it|side salat|site salad',
+ cappuccino:'cupcino|cuppucino|capuchino',
+ sangria_jar:'jar of sangria|element of sangria|jug of sangria',
+ tosti_hk:'cheese sandwiches with ham|tosti ham cheese',
+ chai:'chai late|shy latte',
+ iced_matcha:'ice matcha|iced macha|ice macha latte',
+ detox:'detox juices|the tox juice',
+ reypenaer:'old cheese mama|old cheese reipenaar|old cheese rypenaer',
+ kids_kroket:'kids croquette|kids kroket'};
+for(const [k,v] of Object.entries(SOUND_R3))SOUND[k]=SOUND[k]?SOUND[k]+'|'+v:v;
 for(const w of WINES){if(SOUND[w[0]])w[5]+='|'+SOUND[w[0]];}
 const MENU=[];const BYID={};
 function addItem(cat,sub,[id,n,p,grp,a,x]){const it=Object.assign({id,n,p,grp,cat,sub:sub||null,a:a?a.split('|'):[],opts:[],has:[],w:[],x:[]},x||{});MENU.push(it);BYID[id]=it;return it;}
@@ -5111,7 +5183,50 @@ function tableNow(t){
   const barOpen=Object.entries(t.rounds||{}).some(([k,r])=>!r.done&&barLines(t,k).length);
   return {cur,next,rounds:t.roundNo||0,barOpen,drafts:live.filter(l=>l.st==='draft').reduce((s2,l)=>s2+l.qty,0),total:live.reduce((s2,l)=>s2+lineTotal(l),0),items:live.reduce((s2,l)=>s2+l.qty,0)};
 }
-G.EUCore={tableAllergies,tableNow,algRelevant,relevantAllergens,conflicts,fixesFor,swapsFor,contains,canGF,nid,uniq,cap,norm,fold,lev,sim,CATS,CAT,COURSES,CO,FOOD_ORDER,GRP,FOOD_LEGEND,MENU,BYID,OPT,optChoice,optDelta,optLabel,A_LABEL,ALLERGENS,station,newTable,newLine,cloneLine,setOpt,applyPreset,addMod,addAlg,unitPrice,lineTotal,optLabels,labelText,sig,issuesOf,tokenize,detectLang,guessSpeaker,processTurn:processTurnRB,processTurnRaw:processTurn,sendTable,nextCourse,markServed,toggleReady,toggleBarReady,kitchenLines,barLines,tableStage,lookup,fuzzy,ACTIVE,PART_ALG,hasIce};
+const SNAPWORDS=new Set(["a", "about", "add", "after", "afternoon", "again", "against", "ah", "al", "albarino", "all", "allergic", "allergy", "also", "alternative", "am", "amaretto", "ambulance", "an", "and", "another", "any", "anymore", "anything", "apart", "aperol", "arancini", "are", "around", "as", "at", "avocado", "away", "bacardi", "back", "bacon", "balls", "bavette", "be", "because", "beef", "been", "beer", "before", "being", "bellini", "best", "big", "bit", "bites", "bitter", "black", "bloemkool", "bolognese", "bonjour", "borrel", "both", "bottle", "bowl", "bowls", "brazilian", "bread", "broccoli", "broken", "buddha", "burger", "burrata", "but", "butter", "by", "caesar", "calamaris", "call", "called", "can", "cant", "cappuccino", "care", "carrot", "cauliflower", "cava", "chai", "chardonnay", "cheese", "chicken", "chico", "chocolate", "choice", "choose", "co", "coffee", "coke", "cola", "coladas", "cold", "come", "coming", "company", "cooked", "corn", "corona", "could", "course", "courses", "cream", "croquettes", "croutons", "cuba", "cup", "curry", "dag", "darling", "day", "days", "de", "delighted", "detox", "did", "diet", "do", "does", "doesnt", "dog", "doing", "done", "dont", "down", "dream", "drink", "drinking", "drinks", "driving", "dutch", "each", "eat", "edamame", "een", "else", "en", "english", "epipen", "es", "espresso", "etc", "even", "evening", "every", "everything", "falafel", "fanta", "favourite", "fell", "few", "finished", "fiorentje", "first", "fish", "five", "fixed", "food", "for", "free", "french", "fries", "from", "fun", "funny", "geht", "gember", "german", "get", "gin", "ginger", "girl", "girlfriend", "give", "glass", "glasses", "gluten", "go", "goat", "going", "good", "got", "great", "grigio", "grilled", "guys", "gyoza", "had", "ham", "has", "have", "he", "heard", "heavily", "hello", "help", "hendricks", "her", "here", "het", "hey", "hi", "him", "his", "hmm", "hoe", "hoi", "homemade", "honey", "hot", "how", "hungry", "i", "iced", "if", "ihnen", "ik", "ill", "im", "in", "inside", "instance", "instead", "into", "ipa", "is", "it", "its", "ja", "jar", "je", "jij", "joke", "joking", "juice", "juices", "just", "kaasstengels", "ketchup", "kids", "kind", "know", "lactose", "last", "latte", "left", "leg", "lemon", "lemonade", "lentil", "let", "lettuce", "leverworst", "libre", "light", "like", "little", "look", "looks", "lot", "love", "macchiato", "made", "main", "make", "malbec", "mango", "many", "martinis", "matcha", "may", "maybe", "mayo", "mayonnaise", "me", "meal", "mean", "medium", "menu", "met", "mexican", "milanese", "milk", "mind", "mixed", "mm", "more", "moscow", "most", "mr", "much", "mule", "mushrooms", "mussels", "must", "my", "myself", "nachos", "nee", "need", "never", "new", "next", "nice", "nicely", "no", "noir", "normal", "normally", "not", "nothing", "now", "nuts", "oat", "of", "off", "oh", "ok", "okay", "old", "on", "once", "one", "only", "ooh", "option", "options", "or", "orange", "order", "other", "our", "out", "over", "own", "panang", "pancakes", "parmesan", "pasta", "patty", "peach", "perfect", "perhaps", "peroni", "persons", "pi", "pinot", "place", "plain", "please", "pornstar", "portion", "possible", "prepared", "problem", "provence", "put", "quite", "ran", "rare", "rather", "really", "red", "refurnishing", "regular", "rendang", "ribeye", "right", "roasted", "roll", "ros", "rubbing", "run", "said", "salad", "salmon", "same", "sandwich", "sangria", "say", "see", "share", "she", "shelf", "shellfish", "shes", "should", "side", "sides", "sir", "small", "smashed", "snacks", "so", "some", "something", "sorry", "sounds", "soup", "sours", "soy", "sparkling", "spicy", "sprite", "spritz", "squeezy", "standard", "starter", "starters", "steak", "still", "stuff", "such", "sure", "sushi", "sweet", "take", "tartare", "tartufo", "tea", "than", "thank", "thanks", "that", "thats", "the", "their", "them", "then", "there", "theres", "these", "they", "theyre", "thing", "think", "this", "those", "though", "time", "times", "to", "toastie", "toasties", "today", "tonic", "too", "tripel", "truffle", "try", "tuna", "two", "typical", "up", "us", "use", "van", "vanilla", "vegan", "vegetables", "vegetarian", "verde", "verdejo", "very", "voor", "want", "wants", "was", "wasnt", "wat", "water", "way", "we", "well", "were", "weve", "what", "whatever", "when", "where", "which", "while", "whipped", "white", "who", "whole", "why", "wie", "wife", "wij", "will", "wine", "with", "without", "work", "workers", "worries", "would", "wow", "yankee", "yeah", "yep", "yes", "yet", "yogas", "yogurt", "you", "your", "youre", "zero", "zij", "zonder"]);
+/* 2) Menu snap: a phonetic spell-check against the menu. Speech engines write menu names as other words
+   ("cornstar martinez" → "pornstar martini"). Every 2–3 word window is compared with every 2–3 word menu name by sound
+   (fold), with b/p, k/g/c, d/t, f/v treated alike; at least one word must match closely (the anchor). */
+const FIRSTCLASS={b:'p',p:'p',k:'k',g:'k',c:'k',d:'t',t:'t',f:'f',v:'f',w:'f'};
+const fc=ch=>FIRSTCLASS[ch]||ch;
+const ALIASW=new Set();for(const k of ALIAS.keys())for(const w of String(k).split(' '))ALIASW.add(w);
+const SNAP=[];(function(){const seen=new Set();
+  for(const it of MENU){const names=[it.n.replace(/\s*\(.*?\)\s*/g,' ').split(' · ')[0]].concat(it.a||[]);
+    for(const raw of names){const p=normPhrase(String(raw));const ws=p.split(' ').filter(Boolean);if(ws.length<2||ws.length>3)continue;if(seen.has(p))continue;seen.add(p);
+      SNAP.push({p,ws,fw:ws.map(fold),id:it.id});}}})();
+const SNAPCOMMON_OLD=new Set('a an the and or of to for with without me my we i you it is are can have please one two three four five six some more no not yes okay ok so then that this'.split(' '));
+function wsim(a,b){const fa=fold(a),fb=fold(b);let s=Math.max(sim(a,b),sim(fa,fb));if(fa&&fb&&fa[0]!==fb[0]&&fc(fa[0])===fc(fb[0]))s=Math.max(s,sim(fa.slice(1),fb.slice(1))*0.95);return s;}
+function menuSnap(text){const toks=String(text).split(/\s+/).filter(Boolean);if(toks.length<2)return text;const ns=toks.map(norm);
+  const out=[];let i=0;
+  while(i<toks.length){let best=null;
+    for(const L of [3,2]){if(i+L>toks.length)continue;const win=ns.slice(i,i+L);if(win.some(w=>!w))continue;
+      const wp=win.join(' ');if(ALIAS.has(wp))continue; /* already a menu word */
+      if(!win.some(w=>!SNAPWORDS.has(w)&&!KNOWN.has(w)&&!ALIASW.has(w)))continue; /* only when a word is strange */
+      for(const c of SNAP){if(c.ws.length!==L)continue;let tot=0,anchor=0,min=1;
+        for(let k=0;k<L;k++){const s=wsim(win[k],c.ws[k]);tot+=s;if(s>=0.86)anchor++;if(s<min)min=s;}
+        const avg=tot/L;if(anchor>=1&&min>=0.5&&avg>=0.72&&(!best||avg>best.s))best={s:avg,L,c};}
+      if(best)break;}
+    if(best){const tail=(toks[i+best.L-1].match(/[.,!?;:]+$/)||[''])[0];out.push(best.c.p+tail);i+=best.L;}else{out.push(toks[i]);i++;}}
+  return out.join(' ');}
+/* 3) Who said what, per sentence: browser speech gives one long stretch without full stops. Cut it where a new
+   speaker clearly starts ("can I have…" = guest, "would you like…" = waiter) and read every piece on its own. */
+const CUE_G=C('yes the|yeah the|yes please|yeah please|ja graag|yeah one|yes one|yes please one|can i have|can i get|could i have|could i get|can we have|can we get|could we have|can i please have|i would like|id like|we would like|wed like|i want|we want|ill have|i will have|ill take|i take|well take|well have|well do|we will do|then ill|let me have|give me|do me a|i am allergic|im allergic|were allergic|we are allergic|for me|i think ill');
+const CUE_W=C('just run out|just ran out|we ran out|we run out|sorry we|would you like|what would you like|what can i do|what can i get|how can i help|how may i help|do you know what|do you know which|anything else|we dont have|we do not have|we just ran out|weve just run out|we just run out|you mean|what kind of|with how many|so thats|so that is|coming up|no problem|those are both|you cant have|we can add|we have some|we have a');
+function splitTurns(text){const toks=tokenize(text);const ns=toks.map(x=>x.n);const cuts=[];
+  for(let i=0;i<ns.length;i++){const s=' '+ns.slice(i,i+5).join(' ')+' ';let who=null;
+    for(const c of CUE_W)if(s.startsWith(' '+c.join(' ')+' ')){who='W';break;}
+    if(!who)for(const c of CUE_G)if(s.startsWith(' '+c.join(' ')+' ')){who='G';break;}
+    if(who&&(!cuts.length||cuts[cuts.length-1].who!==who||i-cuts[cuts.length-1].i>6))cuts.push({i,who});}
+  if(!cuts.length)return [{text,spk:null}];
+  const segs=[];if(cuts[0].i>0)segs.push({text:toks.slice(0,cuts[0].i).map(x=>x.r).join(' '),spk:null});
+  cuts.forEach((c,k)=>{const end=k+1<cuts.length?cuts[k+1].i:toks.length;segs.push({text:toks.slice(c.i,end).map(x=>x.r).join(' '),spk:c.who});});
+  return segs.filter(s=>s.text.trim());}
+function processVoice(t,text,o){o=o||{};if((o.src!=='voice'&&o.src!=='typed')||o.spk||o.rbForce)return processTurnRB(t,menuSnap(text),o);
+  const segs=splitTurns(menuSnap(text));let last=null;let tm=o.time||Date.now();
+  if(segs.length===1)return processTurnRB(t,segs[0].text,o);
+  for(const s of segs){const o2=Object.assign({},o,{time:tm});if(s.spk)o2.spk=s.spk;const r=processTurnRB(t,s.text,o2);if(r)last=r;tm+=1500;}
+  return last;}
+G.EUCore={tableAllergies,tableNow,algRelevant,relevantAllergens,conflicts,fixesFor,swapsFor,contains,canGF,nid,uniq,cap,norm,fold,lev,sim,CATS,CAT,COURSES,CO,FOOD_ORDER,GRP,FOOD_LEGEND,MENU,BYID,OPT,optChoice,optDelta,optLabel,A_LABEL,ALLERGENS,station,newTable,newLine,cloneLine,setOpt,applyPreset,addMod,addAlg,unitPrice,lineTotal,optLabels,labelText,sig,issuesOf,tokenize,detectLang,guessSpeaker,processTurn:processVoice,processTurnRB,menuSnap,splitTurns,processTurnRaw:processTurn,sendTable,nextCourse,markServed,toggleReady,toggleBarReady,kitchenLines,barLines,tableStage,lookup,fuzzy,ACTIVE,PART_ALG,hasIce};
 })(typeof window!=='undefined'?window:globalThis);
 
 </script>
@@ -5183,7 +5298,7 @@ function fresh(){return {v:8,user:null,screen:'login',cur:null,tab:'transcript',
 let state=null;
 function load(){try{const s=JSON.parse(localStorage.getItem(STORE)||'null');if(s&&s.v===8&&s.tables)return s;}catch(e){}return null;}
 function save(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}}
-const ui={pin:'',tableNo:'',view:null,viewBack:null,sel:{},selMode:null,reason:null,dial:'',dialMode:null,bill:null,pay:null,sheet:null,opt:false,flash:null,typeOpen:false,typeWho:'auto',search:'',resetArm:false,pending:[],live:'',scn:{i:0,step:1},dash:{view:null,example:false,period:'day'},inv:{sort:'net',dir:-1,cat:'all',all:false,q:''},showSent:false};
+const ui={ticked:new Set(),changed:null,rbChange:null,pin:'',tableNo:'',view:null,viewBack:null,sel:{},selMode:null,reason:null,dial:'',dialMode:null,bill:null,pay:null,sheet:null,opt:false,flash:null,typeOpen:false,typeWho:'auto',search:'',resetArm:false,pending:[],live:'',scn:{i:0,step:1},dash:{view:null,example:false,period:'day'},inv:{sort:'net',dir:-1,cat:'all',all:false,q:''},showSent:false};
 const T=()=>state.cur?state.tables[state.cur]:null;
 const who=()=>state.user?state.user.name:'Waiter';
 function ensureTable(id){id=String(id);if(!state.tables[id]){state.tables[id]=EU.newTable(id);state.tables[id].touched=Date.now();hist(state.tables[id],'Table opened');}return state.tables[id];}
@@ -5304,7 +5419,10 @@ function renderTable(){
 function renderFooter(){
   const t=T();const b=$('#confirmBtn');const dq=drafts(t).reduce((s,l)=>s+l.qty,0);const due=sentUnpaid(t).reduce((s,l)=>s+EU.lineTotal(l),0);
   b.classList.remove('pay');
-  if(dq){b.disabled=false;b.dataset.act='confirm';b.innerHTML=`Confirm <span class="count tnum">${dq}</span>`;}
+  b.classList.remove('wait-ticks');
+  if(dq){b.disabled=false;b.dataset.act='confirm';const ds0=drafts(t);const tk=ds0.filter(l=>ui.ticked.has(l.id)).length;
+    b.classList.toggle('wait-ticks',state.checkMode==='item'&&tk<ds0.length);
+    b.innerHTML=state.checkMode==='item'?`Confirm <span class="count tnum">${tk}/${ds0.length} ✓</span>`:`Confirm <span class="count tnum">${dq}</span>`;}
   else if(due>0){b.disabled=false;b.dataset.act='pay';b.classList.add('pay');b.innerHTML=`Pay <span class="tnum">${eur(due)}</span>`;}
   else{b.disabled=true;b.dataset.act='confirm';b.textContent='Confirm';}
   const held=FOOD_ORDER.some(c=>t.cs[c]&&t.cs[c].st==='hold');$('#nextBtn').classList.toggle('dim',!held);
@@ -5371,6 +5489,30 @@ function renderDock(){
   setHint();
 }
 
+
+/* ===================== R3: show what changed, undo, and two ways to check ===================== */
+/* desirability round 1: 9 of 10 accept that the waiter's read-back corrects the receipt, "if it shows what changed";
+   5 want to check the whole receipt at once, 5 item by item. */
+function lineSnap(t){const m={};for(const l of t.lines)if(l.st==='draft')m[l.id]={mid:l.mid,qty:l.qty,lab:EU.labelText(l)||''};return m;}
+function trackTurn(t,fn){if(!t)return fn();const before=lineSnap(t);const copy=JSON.parse(JSON.stringify(t.lines));const nT=t.turns.length;
+  const res=fn();const after=lineSnap(t);const ch=[];const ids=[];
+  for(const [id,a] of Object.entries(after)){const b=before[id];const n=BYID[a.mid].short||BYID[a.mid].n;
+    if(!b){ch.push({k:'add',x:'+'+a.qty+' '+n});ids.push(id);}
+    else if(b.qty!==a.qty){ch.push({k:'qty',x:n+' '+b.qty+' → '+a.qty});ids.push(id);}
+    else if(b.lab!==a.lab){ch.push({k:'lab',x:n+': '+(a.lab||'plain')});ids.push(id);}}
+  for(const [id,b] of Object.entries(before))if(!after[id]){ch.push({k:'rm',x:'− '+(BYID[b.mid].short||BYID[b.mid].n)});}
+  if(ch.length){ui.changed={table:t.id,ids,time:Date.now()};for(const id of ids)ui.ticked.delete(id);
+    const nt=t.turns.slice(nT);const byWaiter=nt.some(tu=>tu.spk==='W');
+    if(byWaiter||ch.some(c=>c.k!=='add'))ui.rbChange={table:t.id,ch,snap:copy,time:Date.now(),wait:byWaiter};}
+  return res;}
+function rbBanner(t){const c=ui.rbChange;if(!c||c.table!==t.id||Date.now()-c.time>10*60e3)return '';
+  return `<div class="rb-change"><div><b>${c.wait?'The read-back changed the order':'The order changed'}</b><p>${c.ch.map(x=>`<span class="rc-${x.k}">${esc(x.x)}</span>`).join('')}</p></div><div class="rb-btns"><button type="button" data-act="rb-undo">Undo</button><button type="button" class="ok" data-act="rb-ok">OK</button></div></div>`;}
+function isChanged(t,l){return ui.changed&&ui.changed.table===t.id&&ui.changed.ids.includes(l.id)&&Date.now()-ui.changed.time<10*60e3;}
+function tickHTML(l,opts){if(opts.scenario||l.st!=='draft'||l.paidAt||state.checkMode!=='item')return '';const on=ui.ticked.has(l.id);
+  return `<button type="button" class="tick${on?' on':''}" data-act="tick" data-id="${l.id}" aria-pressed="${on}" aria-label="${on?'Checked':'Check'} ${esc(BYID[l.mid].n)}">${on?'✓':''}</button>`;}
+function checkModeHTML(){const m=state.checkMode==='item'?'item':'all';
+  return `<div class="ck-mode" role="group" aria-label="How do you check?"><span>Check</span><button type="button" data-act="check-mode" data-v="all" aria-pressed="${m==='all'}">Whole receipt</button><button type="button" data-act="check-mode" data-v="item" aria-pressed="${m==='item'}">Item by item</button></div>`;}
+
 /* ===================== receipt ===================== */
 function srcChip(l){
   if(l.src==='manual')return `<span class="src-chip">${I.hand} Manual</span>`;
@@ -5417,7 +5559,7 @@ function lineHTML(l,opts){
     `<div class="ln-price tnum">${eur(EU.lineTotal(l))}</div>`;
   const meta=opts.scenario?'':`<div class="ln-meta">${srcChip(l)}${status}${l.paidAt?'':`<button type="button" class="edit-link" data-act="edit" data-id="${l.id}">${l.st==='sent'?'Change':'Edit'}</button>`}</div>`;
   const info=!opts.scenario&&ui.algInfo===l.id&&tri?`<div class="alg-note">${I.tri} Contains ${conf.map(c=>A_LABEL[c.a].toLowerCase()).join(' and ')}. ${l.ack?'Kept for the table: the kitchen makes it as normal.':'There is an allergy at this table.'}</div>`:'';
-  return `<div class="line ${l.paidAt?'paid':l.st}${iss.some(x=>x.block)?' blocked':''}${openAlg?' alg-line':''}${ui.flashLine===l.id?' flash':''}" id="line-${l.id}"><div class="ln-main"><div class="ln-name">${l.st==='sent'||l.paidAt?`<span class="q tnum">${l.qty}×</span>`:''}${esc(it.n)}${tri}</div>${tags?`<div class="ln-tags">${tags}</div>`:''}${info}${meta}</div><div class="ln-side">${side}</div>${!opts.scenario&&(iss.length||openAlg)?`<div class="ln-full">${iss.map(x=>issueHTML(x,l,t)).join('')}${openAlg?algBox(l,t,conf):''}</div>`:''}</div>`;
+  return `<div class="line ${l.paidAt?'paid':l.st}${iss.some(x=>x.block)?' blocked':''}${openAlg?' alg-line':''}${ui.flashLine===l.id?' flash':''}${!opts.scenario&&l.st==='draft'&&isChanged(t,l)?' changed':''}${tickHTML(l,opts)?' has-tick':''}${ui.ticked.has(l.id)?' ticked':''}" id="line-${l.id}">${tickHTML(l,opts)}<div class="ln-main"><div class="ln-name">${l.st==='sent'||l.paidAt?`<span class="q tnum">${l.qty}×</span>`:''}${esc(it.n)}${tri}</div>${tags?`<div class="ln-tags">${tags}</div>`:''}${info}${meta}</div><div class="ln-side">${side}</div>${!opts.scenario&&(iss.length||openAlg)?`<div class="ln-full">${iss.map(x=>issueHTML(x,l,t)).join('')}${openAlg?algBox(l,t,conf):''}</div>`:''}</div>`;
 }
 function courseStatus(t,c,sent){
   if(!sent.length)return '';
@@ -5440,11 +5582,11 @@ function renderReceipt(){
   const t=T();const box=$('#rcScroll');
   if(!t.lines.length){box.innerHTML=algBanner(t)+`<div class="empty-state"><b>Nothing ordered at Table ${esc(t.id)} yet</b><p>Let the table talk, or tap items on Order.</p><button type="button" class="rc-start" data-act="tab" data-v="transcript">${I.mic} Start listening</button></div>`;$('#totals').innerHTML='';return;}
   let h='';const ds=drafts(t);const sent=sentUnpaid(t);
-  h+=algBanner(t);
+  h+=algBanner(t);h+=rbBanner(t);
   const blocks=ds.flatMap(l=>EU.issuesOf(l,t).filter(x=>x.block));
   if(blocks.length)h+=`<div class="banner warn">${I.alert}<div><b>${blocks.length===1?'1 choice':blocks.length+' choices'} needed before Confirm</b><p>${esc(blocks[0].msg)}</p></div></div>`;
   if(ds.length){const q=ds.reduce((s,l)=>s+l.qty,0),v=ds.reduce((s,l)=>s+EU.lineTotal(l),0);
-    h+=`<section class="course new"><header><h3>New order <span>· not sent yet</span></h3><span class="cs new tnum">${pl(q,'item','items')} · ${eur(v)}</span></header>`;
+    h+=`<section class="course new"><header><h3>New order <span>· not sent yet</span></h3><span class="cs new tnum">${pl(q,'item','items')} · ${eur(v)}</span></header>${checkModeHTML()}`;
     for(const c of COURSES){const ls=ds.filter(l=>l.course===c.id);if(!ls.length)continue;const n=ls.reduce((s,l)=>s+l.qty,0);
       h+=`<div class="sub-course c-${c.id}"><span class="sc-ic">${COURSE_ICON[c.id]||''}</span><b>${esc(c.label)}</b><span class="sc-n tnum">${n}</span></div><div class="sc-lines c-${c.id}">${ls.map(l=>lineHTML(l)).join('')}</div>`;}
     h+=`</section>`;}
@@ -5537,6 +5679,8 @@ function tapItem(mid){
 function findLine(id){const t=T();return t?t.lines.find(l=>l.id===id):null;}
 function confirmOrder(){
   const t=T();const ds=drafts(t);if(!ds.length){toast('Nothing new to send');return false;}
+  if(state.checkMode==='item'){const left=ds.filter(l=>!ui.ticked.has(l.id));if(left.length){state.tab='receipt';ui.flashLine=left[0].id;render();toast('Check every item first · '+left.length+' to go');return false;}}
+  ui.rbChange=null;ui.changed=null;ui.ticked.clear();
   for(const l of ds){const b=EU.issuesOf(l,t).find(x=>x.block);if(b){state.tab='receipt';ui.flashLine=l.id;ui.sheet=null;render();toast(b.msg);return false;}}
   const beers=ds.filter(l=>BYID[l.mid].grp==='beer').reduce((s,l)=>s+l.qty,0);
   const algN=ds.filter(l=>EU.conflicts(l,t).length).length;
@@ -6383,6 +6527,7 @@ function renderDemo(){
   }else status=SR?'<b>Browser speech.</b> Listens in one language at a time and switches when it hears another. Chrome sends the audio to Google to write it down.':'<b>Browser speech is not available here.</b> Use Chrome, Edge or Safari, or switch to on-device AI.';
   el.innerHTML=`<h3>Demo controls</h3>
    <div class="demo-row"><span>Listening language</span><div class="seg-ctl"><button type="button" data-act="lang" data-v="en" aria-pressed="${state.lang==='en'}">English only</button><button type="button" data-act="lang" data-v="auto" aria-pressed="${state.lang!=='en'}">Auto · NL EN FR DE</button></div></div>
+   <div class="demo-row"><span>Menu words hint</span><div class="seg-ctl"><button type="button" data-act="menu-hint" data-v="on" aria-pressed="${state.menuHint!==false}">On</button><button type="button" data-act="menu-hint" data-v="off" aria-pressed="${state.menuHint===false}">Off</button></div></div>
    <div class="demo-row"><span>Voice engine</span><div class="seg-ctl"><button type="button" data-act="engine" data-v="ai" aria-pressed="${state.engine==='ai'}">On-device Whisper</button><button type="button" data-act="engine" data-v="cloud" aria-pressed="${state.engine==='cloud'}">Cloud Whisper</button><button type="button" data-act="engine" data-v="browser" aria-pressed="${state.engine==='browser'}">Browser speech</button></div></div>
    ${state.engine==='cloud'?`<div class="demo-row"><span>Cloud Whisper</span><div class="seg-ctl">${Object.entries(STT).map(([k,p])=>`<button type="button" data-act="stt-prov" data-v="${k}" aria-pressed="${(sttCfg().prov||'groq')===k}">${esc(p.name)}</button>`).join('')}</div><div class="stt-key"><input id="sttKey" type="password" autocomplete="off" spellcheck="false" placeholder="${sttCfg().key?'Key saved · paste to replace':'Paste API key'}" aria-label="API key"><button type="button" class="btn-s" data-act="stt-save">Save</button>${sttCfg().key?'<button type="button" class="btn-s" data-act="stt-clear">Remove</button>':''}</div>${sttCfg().key?'<small class="demo-note ok">Key saved on this device.</small>':`<small class="demo-note">Free key: console.groq.com › API keys. The key never leaves this device except to ${esc(STT[sttCfg().prov||'groq'].host)}.</small>`}</div>`:''}
    <div class="demo-row"${state.engine==='ai'?'':' hidden'}><span>Voice AI model</span><div class="seg-ctl">${modelList().map(([k,m])=>`<button type="button" data-act="model" data-v="${k}" aria-pressed="${state.model===k}">${m.label} · ${m.size.replace('about ','~')}</button>`).join('')}</div>${state.engine!=='ai'?'<small class="demo-note">Used when the voice engine is On-device AI.</small>':inFrame?'<small class="demo-note">Inside this preview the download can be blocked. It always works in the downloaded file opened in Chrome or Edge on the laptop.</small>':''}</div>
@@ -6394,7 +6539,7 @@ function renderDemo(){
 function copyTestLog(){
   const ids=Object.keys(state.tables).filter(k=>+k>=101&&+k<=199&&(state.tables[k].turns||[]).length).sort((a,b)=>a-b);
   if(!ids.length){toast('No test tables yet: table 101 = recording 1, 102 = recording 2 …');return;}
-  const L=['EYES UP LISTENING TEST · '+new Date().toLocaleString('nl-NL')+' · engine: '+(state.engine==='ai'?'on-device AI ('+state.model+')':state.engine==='cloud'?'cloud whisper ('+(sttCfg().prov||'groq')+')':'browser speech')+' · '+(decodeURIComponent(location.pathname.split('/').pop())||'demo')];
+  const L=['EYES UP LISTENING TEST · R3 · '+new Date().toLocaleString('nl-NL')+' · engine: '+(state.engine==='ai'?'on-device AI ('+state.model+')':state.engine==='cloud'?'cloud whisper ('+(sttCfg().prov||'groq')+')':'browser speech')+' · '+(decodeURIComponent(location.pathname.split('/').pop())||'demo')];
   for(const id of ids){const t=state.tables[id];L.push('');L.push('=== Recording '+(id-100)+' (table '+id+') ===');
     L.push('Heard:');for(const u of t.turns||[])L.push('  '+u.spk+(u.recap?' [repeat]':'')+': '+(u.toks||[]).map(x=>x.r).join(' '));
     L.push('Receipt:');for(const l of t.lines){const lt=EU.labelText(l);L.push('  '+l.qty+'x '+BYID[l.mid].n+(lt?' ('+lt+')':'')+(l.alg&&l.alg.length?' [allergy: '+l.alg.join(', ')+']':'')+(l.note?' "'+l.note+'"':'')+(l.st!=='draft'?' ['+l.st+']':''));}
@@ -6413,7 +6558,7 @@ const V={ai:{st:'idle',pct:0,worker:null,device:null,err:null,queue:[],busy:fals
 const HALLU=['thank you for watching','thanks for watching','ondertiteling','ondertiteld','sous-titres','sous titres','sous-titrage','untertitel','amara.org','subtitles by','bedankt voor het kijken','merci d avoir regarde','vielen dank furs zuschauen','www.','.com'];
 const ENGINE_SRC=`
 let T=null,model=null,processor=null,tokenizer=null,ids=null,LP=null;const LANGS=['nl','en','fr','de'];const BIAS=[0,0,-1.2,-1.2];
-async function handle(m){try{if(m.type==='load')await load(m);else if(m.type==='run'){const r=await run(m.audio,m.lang);post({type:'result',id:m.id,text:r.text,lang:r.lang,conf:r.conf});}}catch(err){post({type:m.type==='run'?'result':'error',id:m.id,error:String((err&&err.message)||err)});}}
+async function handle(m){try{if(m.type==='load')await load(m);else if(m.type==='run'){const r=await run(m.audio,m.lang,m.prompt);post({type:'result',id:m.id,text:r.text,lang:r.lang,conf:r.conf});}}catch(err){post({type:m.type==='run'?'result':'error',id:m.id,error:String((err&&err.message)||err)});}}
 async function load(m){
   T=await import(m.url);T.env.allowLocalModels=false;
   const files={};const progress=(p)=>{if(p&&p.file&&p.total){const f=files[p.file]||(files[p.file]={l:0,t:0});f.t=p.total;if(p.loaded!=null)f.l=p.loaded;if(p.status==='done')f.l=f.t;let L=0,TT=0;for(const k in files){L+=files[k].l;TT+=files[k].t;}post({type:'progress',pct:TT?L/TT*100:0});}};
@@ -6421,10 +6566,10 @@ async function load(m){
   processor=await T.AutoProcessor.from_pretrained(m.model,{progress_callback:progress});
   tokenizer=processor.tokenizer||await T.AutoTokenizer.from_pretrained(m.model);
   try{model=await T.WhisperForConditionalGeneration.from_pretrained(m.model,opts(device));}catch(err){if(device==='webgpu'){device='wasm';model=await T.WhisperForConditionalGeneration.from_pretrained(m.model,opts('wasm'));}else throw err;}
-  const gc=model.generation_config;ids={sot:gc.decoder_start_token_id,task:gc.task_to_id?gc.task_to_id.transcribe:null,nots:gc.no_timestamps_token_id,lang:{}};
+  const gc=model.generation_config;ids={prev:(gc.prev_sot_token_id!=null?gc.prev_sot_token_id:(()=>{try{return tokenizer.model.tokens_to_ids.get('<|startofprev|>');}catch(e){return null;}})()),sot:gc.decoder_start_token_id,task:gc.task_to_id?gc.task_to_id.transcribe:null,nots:gc.no_timestamps_token_id,lang:{}};
   for(const l of LANGS)ids.lang[l]=gc.lang_to_id['<|'+l+'|>'];
-  LP=class extends T.LogitsProcessor{constructor(force){super();this.force=force||null;this.lang=null;this.conf=0;}
-    _call(input_ids,logits){for(let i=0;i<input_ids.length;i++){const n=input_ids[i].length;const d=logits[i].data;
+  LP=class extends T.LogitsProcessor{constructor(force,off){super();this.force=force||null;this.lang=null;this.conf=0;this.off=off||0;}
+    _call(input_ids,logits){for(let i=0;i<input_ids.length;i++){const n=input_ids[i].length-this.off;const d=logits[i].data;
       if(n===1&&this.force&&ids.lang[this.force]!=null){d.fill(-Infinity);d[ids.lang[this.force]]=0;this.lang=this.force;this.conf=1;}
       else if(n===1){const vals=LANGS.map((l,k)=>d[ids.lang[l]]+BIAS[k]);let bi=0;for(let k=1;k<vals.length;k++)if(vals[k]>vals[bi])bi=k;const mx=vals[bi];const ex=vals.map(v=>Math.exp(v-mx));const s=ex.reduce((a,b)=>a+b,0);this.lang=LANGS[bi];this.conf=ex[bi]/s;d.fill(-Infinity);LANGS.forEach((l,k)=>{d[ids.lang[l]]=vals[k];});}
       else if(n===2&&ids.task!=null){d.fill(-Infinity);d[ids.task]=0;}
@@ -6433,9 +6578,17 @@ async function load(m){
   await run(new Float32Array(16000));
   post({type:'ready',device});
 }
-async function run(audio,lang){const inputs=await processor(audio);const lp=new LP(lang==='en'?'en':null);const list=new T.LogitsProcessorList();list.push(lp);
-  const out=await model.generate({inputs:inputs.input_features,decoder_input_ids:[ids.sot],logits_processor:list,max_new_tokens:128});
-  const seq=(out.sequences||out).tolist()[0].map(Number);const text=tokenizer.decode(seq,{skip_special_tokens:true}).trim();return {text,lang:lp.lang,conf:lp.conf};}
+async function gen(inputs,lang,pre){const lp=new LP(lang==='en'?'en':null,pre.length-1);const list=new T.LogitsProcessorList();list.push(lp);
+  const out=await model.generate({inputs:inputs.input_features,decoder_input_ids:pre,logits_processor:list,max_new_tokens:128});
+  let seq=(out.sequences||out).tolist()[0].map(Number);const k=seq.lastIndexOf(ids.sot);if(k>=0)seq=seq.slice(k+1);
+  const text=tokenizer.decode(seq,{skip_special_tokens:true}).trim();return {text,lang:lp.lang,conf:lp.conf};}
+const nz=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+async function run(audio,lang,prompt){const inputs=await processor(audio);
+  /* R3: the menu's hardest words go in as Whisper's "previous text", so "Pornstar martini" is written as on the menu */
+  if(prompt&&ids.prev!=null){try{const enc=tokenizer.encode(' '+prompt.trim(),{add_special_tokens:false});const pt=Array.from(enc.input_ids||enc).map(Number).slice(-120);
+      if(pt.length){const r=await gen(inputs,lang,[ids.prev].concat(pt,[ids.sot]));const t=nz(r.text);
+        if(t&&!(t.length>12&&nz(prompt).includes(t)))return r;}}catch(e){}}
+  return gen(inputs,lang,[ids.sot]);}
 `;
 const WORKER_SRC=ENGINE_SRC+"\nconst post=(m)=>self.postMessage(m);self.onmessage=(e)=>handle(e.data);\n";
 const MAIN_SRC=ENGINE_SRC+"\nlet post=()=>{};export function setPost(f){post=f;}export {handle};\n";
@@ -6489,7 +6642,7 @@ function pump(){
   if(job.cloud){cloudRun(job).then(r=>onAIResult(Object.assign({id:job.id},r))).catch(err=>onAIResult({id:job.id,error:String(err&&err.message||err)}));return;}
   if(V.mock){Promise.resolve(V.mock(job.audio,job)).then(r=>onAIResult(Object.assign({id:job.id},r||{text:''}))).catch(err=>onAIResult({id:job.id,error:String(err)}));return;}
   const lang=state.lang==='en'?'en':'auto';
-  if(a.where==='main')a.send({type:'run',id:job.id,audio:job.audio,lang});else a.send({type:'run',id:job.id,audio:job.audio,lang},[job.audio.buffer]);
+  if(a.where==='main')a.send({type:'run',id:job.id,audio:job.audio,lang,prompt:asrHint()});else a.send({type:'run',id:job.id,audio:job.audio,lang,prompt:asrHint()},[job.audio.buffer]);
 }
 function onAIResult(m){
   const a=V.ai;a.busy=false;const qi=a.queue.findIndex(j=>j.id===m.id);const job=qi>=0?a.queue.splice(qi,1)[0]:null;
@@ -6503,7 +6656,7 @@ function handleVoiceTurn(tableId,text,lang,rms,time){
   const clean=String(text||'').replace(/\s+/g,' ').trim();const low=EU.norm(clean.replace(/\s+/g,'_')).replace(/_/g,' ');
   if(clean.length<2||!/[A-Za-zÀ-ÿ]/.test(clean)||HALLU.some(h=>clean.toLowerCase().includes(h))){if(state.screen==='table')renderTranscript();return;}
   const t=state.tables[tableId]||T();if(!t)return;
-  touch(t);EU.processTurn(t,clean,{lang:lang||null,rms:rms==null?null:rms,src:'voice',time:time||Date.now(),sink:state.shift.caught,by:who()});
+  touch(t);trackTurn(t,()=>EU.processTurn(t,clean,{lang:lang||null,rms:rms==null?null:rms,src:'voice',time:time||Date.now(),sink:state.shift.caught,by:who()}));
   if(state.screen==='table'&&T()===t){renderTable();scrollTranscript();}
   renderKitchen();renderStats();save();
 }
@@ -6565,6 +6718,12 @@ function sttCfg(){try{const c=JSON.parse(localStorage.getItem('eu-stt')||'{}');r
 function sttSave(c){try{localStorage.setItem('eu-stt',JSON.stringify(c));}catch(e){}}
 const LNAME={english:'en',dutch:'nl',french:'fr',german:'de',en:'en',nl:'nl',fr:'fr',de:'de'};
 let sttHint=null;
+
+/* R3: the menu words Whisper gets as a hint (multi-word and foreign names first: the ones it mishears) */
+let asrHintS=null;function asrHint(){if(state.menuHint===false)return '';if(asrHintS)return asrHintS;const seen=new Set();const names=[];
+  const score=it=>(['cocktail','beer','white','red','rose','bubbles'].includes(it.grp)?2:0)+(/\s/.test(it.n)?1:0)+(/[^\x00-\x7f]/.test(it.n)?1:0);
+  for(const it of MENU.slice().sort((a,b)=>score(b)-score(a))){if(it.isBottle)continue;const n=String(it.short||it.n).replace(/\s*\(.*?\)/g,'').split(' · ')[0].trim();if(n&&!seen.has(n.toLowerCase())){seen.add(n.toLowerCase());names.push(n);}}
+  let x='Order at the table: ';for(const n of names){if((x+n).length>380)break;x+=n+', ';}return asrHintS=x.replace(/, $/,'.');}
 function sttPrompt(){if(sttHint)return sttHint;const seen=new Set();const names=[];
   for(const m of MENU){const n=String(m.n||'').trim();if(n&&!seen.has(n)){seen.add(n);names.push(n);}}
   let s='Restaurant order at the table, Dutch or English. Menu: ';for(const n of names){if((s+n).length>700)break;s+=n+', ';}
@@ -6593,7 +6752,7 @@ function bsStart(){
     if(V.bsErr&&!['aborted','no-speech'].includes(V.bsErr))micMsg(V.bsErr);V.bsErr=null;setListening(false);};
   r.start();
 }
-function setListening(on){V.listening=on;if(!on){V.latched=false;V.mode=null;}$('#phone').classList.toggle('is-listening',on);$('#livePill').hidden=!on;$('#mic').setAttribute('aria-label',on?'Stop listening':'Hold to talk');setHint();if(T()&&state.screen==='table')renderTranscript();}
+function setListening(on){V.listening=on;if(!on){V.latched=false;V.mode=null;}$('#phone').classList.toggle('is-listening',on);$('#livePill').hidden=!on;$('#mic').setAttribute('aria-label',on?'Stop listening':'Tap to listen');setHint();if(T()&&state.screen==='table')renderTranscript();}
 let hintTimer=null,hintMsg=null;
 function micMsg(code){
   const blocked=inFrame?'The microphone is blocked in this view. Open the handheld file from an https link, or type below.':'The microphone is blocked. Allow it in the browser’s site settings, or type the order.';
@@ -6605,12 +6764,12 @@ function setHint(){
   const el=$('#micHint');if(!el)return;
   if(hintMsg){el.innerHTML=esc(hintMsg);el.classList.add('warn');return;}
   el.classList.remove('warn');
-  if(V.listening){el.innerHTML=V.latched?'<b>Listening</b> · tap the mic when the table is done':'<b>Listening</b> · let go when the table is done';return;}
-  if(state.engine==='cloud'){const c=sttCfg();el.innerHTML=c.key?'Hold to talk · cloud Whisper · tap once to keep listening':'Cloud Whisper needs a key · Demo page › Demo controls';return;}
-  if(state.engine==='browser'&&SR){el.innerHTML='Hold to talk · tap once to keep listening';return;}
+  if(V.listening){el.innerHTML=V.latched?'<b>Listening</b> · tap the mic when the table is done':'<b>Listening</b> · tap the mic when the table is done';return;}
+  if(state.engine==='cloud'){const c=sttCfg();el.innerHTML=c.key?'Tap to listen · cloud Whisper':'Cloud Whisper needs a key · Demo page › Demo controls';return;}
+  if(state.engine==='browser'&&SR){el.innerHTML='Tap to listen · tap again to stop';return;}
   if(state.engine==='ai'){const a=V.ai;
-    el.innerHTML=a.st==='loading'?`Loading voice AI · ${Math.round(a.pct||0)}%`:a.st==='ready'?(state.lang==='en'?'Hold to talk · English':'Hold to talk · NL · EN · FR · DE'):a.st==='error'||a.st==='crashed'?(SR?'Hold to talk · Safari speech (voice AI is off)':'Voice AI unavailable · type or tap'):'Hold to talk · voice AI downloads on first use';return;}
-  el.innerHTML=SR?'Hold to talk · browser speech':'No speech recognition in this browser · type or tap';
+    el.innerHTML=a.st==='loading'?`Loading voice AI · ${Math.round(a.pct||0)}%`:a.st==='ready'?(state.lang==='en'?'Tap to listen · English':'Tap to listen · NL · EN · FR · DE'):a.st==='error'||a.st==='crashed'?(SR?'Tap to listen · Safari speech (voice AI is off)':'Voice AI unavailable · type or tap'):'Tap to listen · voice AI downloads on first use';return;}
+  el.innerHTML=SR?'Tap to listen · browser speech':'No speech recognition in this browser · type or tap';
 }
 async function micStart(){
   if(V.listening)return;
@@ -6797,6 +6956,11 @@ document.addEventListener('click',e=>{
     case 'pay-finish':finishPayment(v);break;
     /* order */
     case 'confirm':confirmOrder();break;
+    case 'tick':{if(ui.ticked.has(id))ui.ticked.delete(id);else ui.ticked.add(id);renderReceipt();renderFooter();break;}
+    case 'check-mode':{state.checkMode=v==='item'?'item':'all';save();renderReceipt();renderFooter();break;}
+    case 'rb-undo':{const c=ui.rbChange;if(c&&c.table===t.id){t.lines=c.snap.concat(t.lines.filter(l=>l.st!=='draft'&&!c.snap.some(x=>x.id===l.id)));hist(t,'Undid the last change');touch(t);ui.rbChange=null;ui.changed=null;render();save();toast('Change undone');}break;}
+    case 'rb-ok':{ui.rbChange=null;renderReceipt();break;}
+    case 'menu-hint':{state.menuHint=v!=='off';save();renderDemo();break;}
     case 'next':doNextCourse();break;
     case 'cat':state.cat=v;state.sub=null;state.grp=null;ui.search='';$('#search').value='';renderOrder();$('#gridScroll').scrollTop=0;save();break;
     case 'sub':state.sub=v;state.grp=null;renderOrder();$('#gridScroll').scrollTop=0;save();break;
@@ -6924,14 +7088,13 @@ if(dashEl){dashEl.addEventListener('pointerover',e=>{const tg=e.target.closest('
   dashEl.addEventListener('focusin',e=>{const tg=e.target.closest('[data-tip]');if(tg)dashTipShow(tg);});dashEl.addEventListener('focusout',dashTipHide);}
 $('#kbdBtn').addEventListener('click',()=>{ui.typeOpen=!ui.typeOpen;renderDock();if(ui.typeOpen)$('#typeInput').focus();});
 $('#typeForm').addEventListener('submit',e=>{e.preventDefault();const val=$('#typeInput').value.trim();if(!val||!T())return;$('#typeInput').value='';
-  touch(T());EU.processTurn(T(),val,{spk:null,src:'typed',sink:state.shift.caught,by:who()});renderTable();scrollTranscript();renderDash();save();});
+  touch(T());trackTurn(T(),()=>EU.processTurn(T(),val,{spk:null,src:'typed',sink:state.shift.caught,by:who()}));renderTable();scrollTranscript();renderDash();save();});
 const micBtn=$('#mic');
-micBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(V.listening){if(V.latched)micStop();return;}V.pressT=Date.now();V.latched=false;micStart();try{micBtn.setPointerCapture(e.pointerId);}catch(_){}});
-micBtn.addEventListener('pointerup',()=>{if(!V.listening||V.latched)return;if(Date.now()-V.pressT<350){V.latched=true;setHint();return;}micStop();});
-micBtn.addEventListener('pointercancel',()=>{if(!V.latched)micStop();});
+/* R3 · desirability round 1: 6 of 10 staff want one tap on, one tap off (holding was the main complaint) */
+const micToggle=()=>{if(V.listening){micStop();return;}V.pressT=Date.now();V.latched=true;Promise.resolve(micStart()).then(()=>{V.latched=true;setHint();});};
+micBtn.addEventListener('pointerdown',e=>{e.preventDefault();micToggle();});
 micBtn.addEventListener('contextmenu',e=>e.preventDefault());
-micBtn.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();if(V.listening)micStop();else{V.pressT=Date.now();V.latched=false;micStart();}}});
-micBtn.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(V.listening&&!V.latched){if(Date.now()-V.pressT<350){V.latched=true;setHint();}else micStop();}}});
+micBtn.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();micToggle();}});
 
 /* ===================== Eyes Up Restaurant OS: the links between front of house and back office =====================
    One browser, one set of data:
