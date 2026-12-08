@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Eyes Up"><meta name="theme-color" content="#221D47"><meta name="format-detection" content="telephone=no"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Eyes Up"><meta name="theme-color" content="#221D47"><meta name="format-detection" content="telephone=no"><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/icon-180.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Eyes Up Handheld</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%20120%20120%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2228.1%22%20fill%3D%22%23D2321E%22/%3E%3Cg%20transform%3D%22translate%2820%2036%29%22%3E%3Cpath%20d%3D%22M2%2016%20C10%204%2C%2030%204%2C%2038%2016%22%20transform%3D%22scale%282%29%22%20fill%3D%22none%22%20stroke%3D%22%23F2EEE6%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2229%22%20r%3D%2210.8%22%20fill%3D%22%23141312%22/%3E%3Cpath%20d%3D%22M20%201.5%20V5.5%20M12.2%203.6%20L14%207.3%20M27.8%203.6%20L26%207.3%22%20transform%3D%22scale%282%29%22%20fill%3D%22none%22%20stroke%3D%22%23F2EEE6%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E" type="image/svg+xml">
@@ -1904,6 +1904,86 @@ body.hh-page .page{padding-bottom:96px}
 .stt-key{display:flex;gap:6px;min-width:0}
 .stt-key input{flex:1;min-width:0;height:36px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:600 13px var(--f-ui)}
 .demo-note.ok{color:var(--mint-ink);font-weight:700}
+/* ===================== R3 · calmer transcript, heard items as tiles, two ways to check ===================== */
+.live-pill{border:0;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;background:var(--rec);color:#fff;height:28px}
+.live-pill b{font-weight:800;margin-left:2px}
+.mic-hint .rec-on{color:var(--rec);font-weight:800}
+.add-btn{justify-self:start;display:inline-flex;align-items:center;gap:6px;height:52px;padding:0 18px;border-radius:16px;background:var(--surface);border:2px solid var(--cta);color:var(--cta);font-size:17px;font-weight:800;cursor:pointer}
+.add-btn:active{background:var(--surface-2)}
+.turn{grid-template-columns:30px minmax(0,1fr);gap:8px;padding:10px 0}
+.turn-meta .lang-tag{font-size:9px;padding:0 3px}
+.turn-text{color:var(--ink-2)}
+.turn.undone{opacity:.45}
+.res li{font-size:12px}
+.tiles-h{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.th{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;text-align:left;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);font:inherit;color:var(--ink);background:var(--surface)}
+button.th{cursor:pointer}
+.th.green{background:var(--mint-bg);border-color:var(--mint)}
+.th.yellow{background:var(--amber-bg);border-color:#E3A33B}
+.th.red{background:var(--red-bg);border-color:var(--red)}
+.th.gone{background:var(--surface-2);color:var(--ink-3);min-height:0}
+.th.gone .th-n{font-size:14px;flex-direction:row;gap:8px;align-items:baseline}
+.th.gone em{font-size:12px;margin:0}
+.th-q{font-size:24px;font-weight:800;min-width:38px;line-height:1}
+.th-n{flex:1;min-width:0;display:flex;flex-direction:column;font-size:17px;font-weight:700;line-height:1.2}
+.th-n small{font-size:13px;font-weight:600;color:var(--ink-2)}
+.th-n em{font-style:normal;font-size:13px;font-weight:700;margin-top:2px;display:inline-flex;align-items:center;gap:4px}
+.th.red .th-n em{color:var(--red)}
+.th.yellow .th-n em{color:var(--amber)}
+.th-st{font-size:12px;font-weight:700;color:var(--mint-ink)}
+.th-act{display:flex;gap:6px;flex:none}
+.th.yellow{flex-wrap:wrap}
+.th.yellow .th-act{flex:1 0 100%;padding-left:48px}
+.th.yellow .th-ok{flex:1;justify-content:center}
+.th-ok{height:42px;padding:0 12px;border-radius:10px;background:var(--mint);color:#fff;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:4px;border:0;cursor:pointer}
+.th-ok svg{width:16px;height:16px}
+.th-no{width:42px;height:42px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2);display:grid;place-items:center;cursor:pointer}
+.th-no svg{width:18px;height:18px}
+.chg-bar{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--amber-bg);border:1.5px solid #E3A33B;color:var(--ink)}
+.chg-h{display:flex;align-items:center;gap:6px;color:var(--amber);font-size:14px}
+.chg-h svg{width:16px;height:16px}
+.chg-bar ul{list-style:none;margin:6px 0 8px;padding:0;display:flex;flex-direction:column;gap:3px}
+.chg-bar li{font-size:16px;font-weight:700}
+.chg-bar li.c-add::before{content:"+ ";color:var(--mint)}
+.chg-bar li.c-rm{text-decoration:line-through;color:var(--ink-3)}
+.chg-bar li.c-set::before{content:"↻ ";color:var(--amber)}
+.chg-act{display:flex;gap:8px}
+.chg-act button{height:40px;padding:0 16px;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer}
+.chg-undo{background:var(--surface);border:1.5px solid var(--amber);color:var(--amber)}
+.chg-ok{background:transparent;border:1px solid transparent;color:var(--ink-2)}
+.ln-name{display:flex;align-items:center;flex-wrap:wrap;gap:0 4px;font-size:16px}
+.ln-name .q{font-size:21px;font-weight:800;color:var(--ink);margin-right:2px}
+/* while listening the red pill takes the place of the next/previous table buttons (changing table stops the mic anyway) */
+.is-listening #tblPrev,.is-listening #tblNext{display:none!important}
+.tag.alg-hard{background:var(--red-bg);color:var(--red);font-weight:800}
+.tag.chg{background:var(--amber-bg);color:var(--amber);font-weight:800}
+.line.changed{box-shadow:inset 4px 0 0 #E3A33B}
+.line.ticked .ln-name{color:var(--mint-ink)}
+.tick{width:32px;height:32px;flex:none;border-radius:50%;border:2px solid var(--ink-3);background:var(--surface);display:inline-grid;place-items:center;margin-right:8px;color:transparent;cursor:pointer;padding:0}
+.tick svg{width:18px;height:18px}
+.tick[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#fff}
+.chk-mode{display:flex;gap:6px;padding:8px 12px 4px}
+.chk-mode button{flex:1;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:14px;color:var(--ink-2);cursor:pointer}
+.chk-mode button[aria-pressed=true]{border-color:var(--cta);color:var(--cta);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--cta)}
+.chk-left{margin:2px 12px 6px;font-size:13px;color:var(--ink-2)}
+.chk-box{margin:0 0 12px;padding:10px;border-radius:14px;border:2px dashed #E3A33B;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.chk-box header{display:flex;flex-direction:column;gap:2px}
+.chk-box header b{font-size:15px;color:var(--amber)}
+.chk-box header span{font-size:12.5px;color:var(--ink-2)}
+.add-q{height:48px!important;font-size:17px!important}
+.add-res{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:46vh;overflow:auto}
+.add-row{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.add-row:active{background:var(--mint-bg)}
+.ar-n{flex:1;min-width:0;display:flex;flex-direction:column;font-size:16px;font-weight:700}
+.ar-n small{font-size:12px;font-weight:500;color:var(--ink-3)}
+.ar-p{font-size:14px;color:var(--ink-2)}
+.ar-c{min-width:24px;height:24px;border-radius:12px;background:var(--mint);color:#fff;font-size:13px;display:grid;place-items:center}
+.ar-plus{width:34px;height:34px;border-radius:50%;background:var(--cta);color:#fff;display:grid;place-items:center}
+.ar-plus svg{width:18px;height:18px}
+.add-empty,.add-sub{margin:4px 2px;font-size:13px;color:var(--ink-3)}
+.ai-load{position:absolute;z-index:60;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 64px);width:min(260px,80%);padding:7px 12px 9px;border-radius:12px;background:var(--surface);box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:12.5px;font-weight:700;color:var(--ink-2);text-align:center;pointer-events:none}
+.ai-load i{display:block;height:6px;border-radius:3px;background:var(--surface-3);margin-top:6px;overflow:hidden}
+.ai-load b{display:block;height:100%;width:3%;background:var(--cta);border-radius:3px;transition:width .3s}
 </style>
 
 <button type="button" class="hh-back" data-act="hh-enter" aria-label="Back to the handheld"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>Back to the handheld</button>
@@ -1934,7 +2014,7 @@ body.hh-page .page{padding-bottom:96px}
       <h2><span class="sec-no">1</span>The handheld and the kitchen</h2>
       <ol class="steps">
         <li><span><b>Log in</b> with your staff code: 1111 is Lucia, 2222 is Mats (all codes are under Staff codes).</span></li>
-        <li><span>Type a table number. <b>Hold the red mic</b> and let the table talk, or tap items on Order. <b>Nothing goes to the kitchen or bar until you press Confirm.</b></span></li>
+        <li><span>Type a table number. <b>Tap the mic once</b> and let the table talk (tap again to stop), or tap items on Order. <b>Nothing goes to the kitchen or bar until you press Confirm.</b></span></li>
         <li><span>The <b>kitchen and bar screen</b> beside it gets one ticket per course. Tap a dish when it is done: the handheld goes from <b>In progress</b> to <b>Done ✓</b>.</span></li>
         <li><span><b>Allergies</b> show as a small note above the receipt and on every kitchen ticket.</span></li>
         <li><span>When the waiter <b>repeats the order</b> (“okay, so that’s two cokes…”), the repeat leads: it fixes quantities and adds what was missed, without ordering everything twice.</span></li>
@@ -1950,7 +2030,7 @@ body.hh-page .page{padding-bottom:96px}
       </div>
       <h2>Fixed lines</h2>
       <ul class="lines">
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Listens only while the waiter holds the button</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Listens only after one tap on the mic, until the waiter taps again (or 3 minutes of silence)</li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No audio is kept, only the written words behind an order</li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>The waiter always confirms before anything is sent</li>
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Nobody is scored or monitored</li>
@@ -1963,6 +2043,7 @@ body.hh-page .page{padding-bottom:96px}
   <div class="device foh">
     <div class="phone-wrap">
     <div class="phone" id="phone">
+      <div class="ai-load" id="aiLoad" hidden role="status"><span id="aiLoadTxt">Loading voice AI</span><i><b id="aiLoadBar"></b></i></div>
       <!-- 1. employee code -->
       <section class="screen" id="scrLogin" aria-label="Log in">
         <div class="login-body">
@@ -2004,7 +2085,7 @@ body.hh-page .page{padding-bottom:96px}
             <button class="tn-btn" type="button" id="tblNext" data-act="tbl-step" data-v="1" aria-label="Next table"><span class="tnum" id="tblNextNo"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
           </div>
           <span class="spacer"></span>
-          <span class="live-pill" id="livePill" hidden><i></i>Mic on</span>
+          <button type="button" class="live-pill" id="livePill" data-act="mic-stop" hidden aria-label="Listening. Tap to stop"><i></i>Listening <b class="tnum" id="liveTime">0:00</b></button>
           <button class="icon-btn" type="button" data-act="options" aria-label="Table options"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
           <button class="icon-btn ov-btn" id="ovBtn" type="button" data-act="overview" aria-label="All open tables"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
         </header>
@@ -2018,8 +2099,8 @@ body.hh-page .page{padding-bottom:96px}
             <div class="tx-scroll" id="txScroll"><div id="txList"></div></div>
             <div class="dock">
               <div class="microw">
-                <div class="auto-lang" aria-label="Listening language"><small id="langLabel">Auto language</small><div id="langChips"></div></div>
-                <button class="mic" id="mic" type="button" aria-label="Hold to talk"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button>
+                <button class="add-btn" id="addBtn" type="button" data-act="add-open"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button>
+                <button class="mic" id="mic" type="button" aria-label="Tap to talk"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button>
                 <button class="kbd-btn" id="kbdBtn" type="button" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>Type</button>
               </div>
               <p class="mic-hint" id="micHint"></p>
@@ -5058,7 +5139,7 @@ function processTurn(t,text,o){
   for(const l of pend){if(!l._chk)continue;const r=turn.res.find(r=>r.line===l);t.checks=(t.checks||[]).filter(c=>c.line.mid!==l.mid);const c={id:nid('c'),line:l,why:l._chk,turnId:turn.id,time:now};delete l._chk;delete l._mode;t.checks.push(c);if(r){r.k='chk';r.chkId=c.id;}}
   pend.splice(0,pend.length,...pend.filter(l=>!(t.checks||[]).some(c=>c.line===l)));
   for(const l of pend){delete l._mode;if(t.checks&&t.checks.length)t.checks=t.checks.filter(c=>c.line.mid!==l.mid);const tgt=finals.find(x=>sig(x)===sig(l));if(tgt){tgt.qty+=l.qty;const r=turn.res.find(r=>r.line===l);if(r)turn.res.splice(turn.res.indexOf(r),1);continue;}t.lines.push(l);finals.push(l);}
-  for(const r of turn.res){if(r.line){const l=r.line;if(r.k!=='chk')r.lineId=l.id;const lt=labelText(l);r.x='+'+l.qty+' '+BYID[l.mid].n+(lt?' · '+lt:'')+(l.note?' · “'+l.note+'”':'')+(r.via==='offer'?' (suggested)':r.via==='same'?' (same again)':'');delete r.line;}}
+  for(const r of turn.res){if(r.line){const l=r.line;if(r.k!=='chk')r.lineId=l.id;r.q=l.qty;r.mid=l.mid;const lt=labelText(l);r.x='+'+l.qty+' '+BYID[l.mid].n+(lt?' · '+lt:'')+(l.note?' · “'+l.note+'”':'')+(r.via==='offer'?' (suggested)':r.via==='same'?' (same again)':'');delete r.line;}}
   for(const l of finals){for(const x of issuesOf(l,t)){if(x.type==='need')ev('need',x.msg);turn.res.push({k:x.type==='need'?'need':'warn',x:x.msg,lineId:l.id});if(x.type==='alg'&&!l.flagged){l.flagged=1;Sk.blocked++;ev('conflict',x.msg);}}}
   for(const l of t.lines)delete l._mode;
   turn.toks=toks.map(x=>({r:x.r,c:x.c,g:x.g,x:x.x}));
@@ -5315,7 +5396,7 @@ const ERR_COST=12;
 /* ===================== state ===================== */
 const STORE='eyesup-pos-v8';
 function freshShift(){return {orders:0,voice:0,manual:0,caught:{allergy:0,change:0,blocked:0,choice:0,offmenu:0,ask:0,events:[]},voids:[],pays:[],sold:[],waits:[],archive:{},alias:{},paid:0,bills:0};}
-function fresh(){return {v:8,user:null,screen:'login',cur:null,tab:'transcript',cat:'drinks',sub:null,grp:null,tables:{},shift:freshShift(),engine:'ai',model:'base',lang:'en',staff:STAFF0.map(x=>x.slice()),billNo:41,pings:[]};}
+function fresh(){return {v:8,user:null,screen:'login',cur:null,tab:'transcript',cat:'drinks',sub:null,grp:null,tables:{},shift:freshShift(),engine:'ai',model:'base',lang:'en',hold:false,checkMode:'whole',staff:STAFF0.map(x=>x.slice()),billNo:41,pings:[]};}
 let state=null;
 function load(){try{const s=JSON.parse(localStorage.getItem(STORE)||'null');if(s&&s.v===8&&s.tables)return s;}catch(e){}return null;}
 function save(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}}
@@ -5440,7 +5521,9 @@ function renderTable(){
 function renderFooter(){
   const t=T();const b=$('#confirmBtn');const dq=drafts(t).reduce((s,l)=>s+l.qty,0);const due=sentUnpaid(t).reduce((s,l)=>s+EU.lineTotal(l),0);
   b.classList.remove('pay');
-  if(dq){b.disabled=false;b.dataset.act='confirm';b.innerHTML=`Confirm <span class="count tnum">${dq}</span>`;}
+  const left=state.checkMode==='tick'?drafts(t).filter(l=>!l.ok).length:0;
+  if(dq&&left){b.disabled=false;b.dataset.act='tick-left';b.innerHTML=`Tick ${left} more <span class="count tnum">${dq}</span>`;}
+  else if(dq){b.disabled=false;b.dataset.act='confirm';b.innerHTML=`Confirm${state.checkMode==='tick'?'':' all'} <span class="count tnum">${dq}</span>`;}
   else if(due>0){b.disabled=false;b.dataset.act='pay';b.classList.add('pay');b.innerHTML=`Pay <span class="tnum">${eur(due)}</span>`;}
   else{b.disabled=true;b.dataset.act='confirm';b.textContent='Confirm';}
   const held=FOOD_ORDER.some(c=>t.cs[c]&&t.cs[c].st==='hold');$('#nextBtn').classList.toggle('dim',!held);
@@ -5480,16 +5563,36 @@ function resHTML(tu,opts){
   }).join('');
   return li?`<ul class="res">${li}</ul>`:'';
 }
-function turnHTML(tu,opts){
-  opts=opts||{};
-  const spk=opts.scenario?`<span class="spk ${tu.spk}" title="${tu.spk==='W'?'Waiter':'Guest'}">${tu.spk}</span>`:`<button type="button" class="spk ${tu.spk}" data-act="flip-spk" data-turn="${tu.id}" aria-label="${tu.spk==='W'?'Waiter':'Guest'} speaking. Tap to switch">${tu.spk}</button>`;
-  const src=tu.src==='typed'?I.kbd:tu.src==='demo'?'':I.mic;
-  const go=!opts.scenario&&tu.res&&tu.res.some(r=>['add','need','warn','swap','opt','set'].includes(r.k))?`<button type="button" class="turn-go" data-act="tab" data-v="receipt">Check in Receipt ${I.arrowR}</button>`:'';
-  return `<article class="turn ${tu.spk}${opts.cls?' '+opts.cls:''}" id="turn-${tu.id}"><div class="turn-meta">${spk}${tu.lang?`<span class="lang-tag">${tu.lang.toUpperCase()}</span>`:''}${opts.scenario&&!opts.showTime?'':`<time>${hm(tu.time)}</time>`}${src?`<span class="src">${src}</span>`:''}</div><div><p class="turn-text">${tokHTML(tu.toks,tu.id,opts)}</p>${resHTML(tu,opts)}${go}</div></article>`;
+/* R3: what was heard becomes a tile under the sentence. Green = on the order · yellow = check first (not on the order until tapped) · red = contains an allergen of this table. Tap a green or red tile to change it. */
+function chkTileHTML(c,scenario){const l=c.line;const lt=EU.labelText(l);
+  return `<div class="th yellow"><b class="th-q tnum">${l.qty}×</b><span class="th-n">${esc(BYID[l.mid].n)}${lt?`<small>${esc(lt)}</small>`:''}<em>Check: ${esc(c.why)}</em></span>${scenario?'':`<span class="th-act"><button type="button" class="th-ok" data-act="chk-ok" data-c="${c.id}">${I.check}Add</button><button type="button" class="th-no" data-act="chk-no" data-c="${c.id}" aria-label="Not ordered: skip ${esc(BYID[l.mid].n)}">${I.close}</button></span>`}</div>`;}
+function tileHeardHTML(tu,r,opts,tb){
+  if(r.k==='chk'){const c=(tb.checks||[]).find(x=>x.id===r.chkId);return c?chkTileHTML(c,opts.scenario):'';}
+  if(r.k==='gone')return `<div class="th gone"><span class="th-n"><s>${esc(String(r.x||'').replace(/^\+\d+\s*/,''))}</s><em>skipped</em></span></div>`;
+  const l=tb.lines.find(x=>x.id===r.lineId);
+  if(!l)return r.mid?`<div class="th gone"><span class="th-n"><s>${esc(BYID[r.mid].n)}</s><em>taken off</em></span></div>`:'';
+  const as=l.paidAt?[]:EU.uniq(EU.conflicts(l,tb).map(c=>c.a));const lt=EU.labelText(l);const q=l.turnId===tu.id||!r.q?l.qty:r.q;
+  const sub=[lt,l.note?'“'+l.note+'”':''].filter(Boolean).join(' · ');
+  const inner=`<b class="th-q tnum">${q}×</b><span class="th-n">${esc(BYID[l.mid].n)}${sub?`<small>${esc(sub)}</small>`:''}${as.length?`<em>${I.tri} Contains ${as.map(a=>A_LABEL[a].toLowerCase()).join(' and ')}</em>`:''}</span>${l.st!=='draft'?'<span class="th-st">sent</span>':''}`;
+  return opts.scenario?`<div class="th ${as.length?'red':'green'}">${inner}</div>`:`<button type="button" class="th ${as.length?'red':'green'}" data-act="edit" data-id="${l.id}" aria-label="${esc(q+' '+BYID[l.mid].n+(as.length?', contains '+as.join(' and '):'')+'. Tap to change')}">${inner}</button>`;
 }
+function turnHTML(tu,opts){
+  opts=opts||{};const tb=opts.table||T();
+  const spk=opts.scenario?`<span class="spk ${tu.spk}" title="${tu.spk==='W'?'Waiter':'Guest'}">${tu.spk}</span>`:`<button type="button" class="spk ${tu.spk}" data-act="flip-spk" data-turn="${tu.id}" aria-label="${tu.spk==='W'?'Waiter':'Guest'} speaking. Tap to switch">${tu.spk}</button>`;
+  const res=tu.res||[];const isTile=r=>(r.k==='add'&&r.lineId)||r.k==='chk'||r.k==='gone';
+  const tiled=new Set(res.filter(r=>r.k==='add'&&r.lineId).map(r=>r.lineId));
+  const tiles=tb?res.filter(isTile).map(r=>tileHeardHTML(tu,r,opts,tb)).join(''):'';
+  /* the red tile already says which allergen: no second warning under it */
+  const rest=res.filter(r=>!isTile(r)&&!(r.k==='warn'&&r.lineId&&tiled.has(r.lineId)&&tb&&(()=>{const l=tb.lines.find(x=>x.id===r.lineId);return l&&EU.conflicts(l,tb).length;})()));
+  const lang=tu.lang&&tu.lang!=='en'?`<span class="lang-tag">${tu.lang.toUpperCase()}</span>`:'';
+  return `<article class="turn ${tu.spk}${tu.undone?' undone':''}${opts.cls?' '+opts.cls:''}" id="turn-${tu.id}"><div class="turn-meta">${spk}${lang}${opts.scenario&&opts.showTime?`<time>${hm(tu.time)}</time>`:''}</div><div><p class="turn-text">${tokHTML(tu.toks,tu.id,opts)}</p>${tiles?`<div class="tiles-h">${tiles}</div>`:''}${resHTML(Object.assign({},tu,{res:rest}),opts)}</div></article>`;
+}
+/* R3: after a repeat ("so that's …") show what changed, with one tap Undo */
+function changeHTML(t){const c=ui.change;if(!c||!t||c.table!==t.id)return '';
+  return `<div class="chg-bar" role="status"><div class="chg-h">${I.alert}<b>What changed</b></div><ul>${c.items.map(i=>`<li class="c-${i.k}">${esc(i.x)}</li>`).join('')}</ul><div class="chg-act"><button type="button" class="chg-undo" data-act="undo-change">Undo</button><button type="button" class="chg-ok" data-act="chg-ok">OK</button></div></div>`;}
 function renderTranscript(){
   const t=T();const list=$('#txList');
-  let h=t.turns.map(tu=>turnHTML(tu)).join('');
+  let h=t.turns.map(tu=>turnHTML(tu)).join('')+changeHTML(t);
   const pend=ui.pending.filter(p=>p.table===t.id);
   for(const p of pend)h+=`<article class="turn pending"><div class="turn-meta"><span class="spk">…</span></div><div><p class="turn-text"><span class="dots">${p.st==='working'?'Writing down what was said':p.st==='wait'?'Waiting for the voice AI to load':'Heard something, queued'}</span></p></div></article>`;
   if(ui.live&&V.mode==='browser')h+=`<article class="turn pending"><div class="turn-meta"><span class="spk">…</span><span class="lang-tag">${V.bsLang.toUpperCase()}</span></div><div><p class="turn-text caret">${esc(ui.live)}</p></div></article>`;
@@ -5501,8 +5604,6 @@ function renderTranscript(){
 function scrollTranscript(){const sc=$('#txScroll');if(sc)sc.scrollTop=sc.scrollHeight;}
 function renderDock(){
   const t=T();const last=t?t.lastLang:null;
-  const en=state.lang==='en';$('#langLabel').textContent=en?'Language':'Auto language';
-  $('#langChips').innerHTML=(en?['en']:['nl','en','fr','de']).map(l=>`<i class="${en||l===last?'on':''}">${l.toUpperCase()}</i>`).join('');
   $('#typeForm').hidden=!ui.typeOpen;$('#kbdBtn').setAttribute('aria-pressed',ui.typeOpen);
   setHint();
 }
@@ -5543,7 +5644,12 @@ function lineHTML(l,opts){
   opts=opts||{};const t=opts.table||T();
   const it=BYID[l.mid];const iss=l.st==='draft'&&!l.paidAt?EU.issuesOf(l,t):[];
   const conf=!l.paidAt?EU.conflicts(l,t):[];const openAlg=conf.length&&!l.ack&&l.st==='draft'&&!opts.scenario;
-  const tags=tagsHTML(l,t,{compact:opts.scenario});const tri=l.paidAt?'':algTri(l,t,opts);
+  const algAs=l.paidAt?[]:EU.uniq(conf.map(c=>c.a));
+  const chg=!opts.scenario&&ui.change&&ui.change.table===t.id&&l.st==='draft'?ui.change.items.find(i=>i.mid===l.mid&&i.k!=='rm'):null;
+  /* R3: the allergen is named on the dish itself; what changed after a repeat is marked on the line */
+  const tags=tagsHTML(l,t,{compact:opts.scenario})+(algAs.length?`<span class="tag alg-hard">${I.tri} Contains ${algAs.map(a=>A_LABEL[a].toLowerCase()).join(' and ')}${l.ack?' · kept for the table':''}</span>`:'')+(chg?`<span class="tag chg">${chg.k==='add'?'new':esc(chg.x.replace(BYID[l.mid].n+' ',''))}</span>`:'');
+  const tri='';
+  const tick=!opts.scenario&&state.checkMode==='tick'&&l.st==='draft'&&!l.paidAt?`<button type="button" class="tick" data-act="tick" data-id="${l.id}" aria-pressed="${!!l.ok}" aria-label="${l.ok?'Checked':'Tick when checked'}: ${esc(it.n)}">${I.check}</button>`:'';
   let status;
   if(l.paidAt)status=`<span>Paid ${hm(l.paidAt)}</span>`;
   else if(l.st==='sent')status=`<span class="sent">${I.check} Sent ${hm(l.sentAt)}${l.by?' · '+esc(l.by):''}</span>${l.ready&&EU.station(l)==='kitchen'&&!l.served?'<span class="sent">· done ✓</span>':''}${l.editedAt?`<span class="edited">· Edited ${hm(l.editedAt)}</span>`:''}`;
@@ -5553,7 +5659,7 @@ function lineHTML(l,opts){
     `<div class="ln-price tnum">${eur(EU.lineTotal(l))}</div>`;
   const meta=opts.scenario?'':`<div class="ln-meta">${srcChip(l)}${status}${l.paidAt?'':`<button type="button" class="edit-link" data-act="edit" data-id="${l.id}">${l.st==='sent'?'Change':'Edit'}</button>`}</div>`;
   const info=!opts.scenario&&ui.algInfo===l.id&&tri?`<div class="alg-note">${I.tri} Contains ${conf.map(c=>A_LABEL[c.a].toLowerCase()).join(' and ')}. ${l.ack?'Kept for the table: the kitchen makes it as normal.':'There is an allergy at this table.'}</div>`:'';
-  return `<div class="line ${l.paidAt?'paid':l.st}${iss.some(x=>x.block)?' blocked':''}${openAlg?' alg-line':''}${ui.flashLine===l.id?' flash':''}" id="line-${l.id}"><div class="ln-main"><div class="ln-name">${l.st==='sent'||l.paidAt?`<span class="q tnum">${l.qty}×</span>`:''}${esc(it.n)}${tri}</div>${tags?`<div class="ln-tags">${tags}</div>`:''}${info}${meta}</div><div class="ln-side">${side}</div>${!opts.scenario&&(iss.length||openAlg)?`<div class="ln-full">${iss.map(x=>issueHTML(x,l,t)).join('')}${openAlg?algBox(l,t,conf):''}</div>`:''}</div>`;
+  return `<div class="line ${l.paidAt?'paid':l.st}${iss.some(x=>x.block)?' blocked':''}${openAlg?' alg-line':''}${chg?' changed':''}${l.ok&&tick?' ticked':''}${ui.flashLine===l.id?' flash':''}" id="line-${l.id}"><div class="ln-main"><div class="ln-name">${tick}<span class="q tnum">${l.qty}×</span>${esc(it.n)}${tri}</div>${tags?`<div class="ln-tags">${tags}</div>`:''}${info}${meta}</div><div class="ln-side">${side}</div>${!opts.scenario&&(iss.length||openAlg)?`<div class="ln-full">${iss.map(x=>issueHTML(x,l,t)).join('')}${openAlg?algBox(l,t,conf):''}</div>`:''}</div>`;
 }
 function courseStatus(t,c,sent){
   if(!sent.length)return '';
@@ -5565,22 +5671,28 @@ function courseStatus(t,c,sent){
   return '<span class="cs served">Done ✓</span>';
 }
 function algBanner(t,compact){
-  const as=EU.tableAllergies(t);const extra=(t&&t.res&&t.res.other)||[];if(!as.length&&!extra.length)return '';
+  const all=EU.tableAllergies(t);const extra=(t&&t.res&&t.res.other)||[];if(!all.length&&!extra.length)return '';
+  const DIET=['vegetarian','vegan'];const as=all.filter(a=>!DIET.includes(a));const diets=all.filter(a=>DIET.includes(a)).map(a=>A_LABEL[a]);
   const names=as.map(a=>A_LABEL[a].toLowerCase());const list=names.length>1?names.slice(0,-1).join(', ')+' and '+names[names.length-1]:names[0]||'';
-  const txt=(list?'Allergy: '+list:'')+(extra.length?(list?' · ':'')+extra.join(', '):'');
+  const txt=[list?'Allergy: '+list:'',diets.length?diets.join(', ')+' at this table':'',extra.join(', ')].filter(Boolean).join(' · ');
   if(compact)return `<div class="alg-line-note">${I.tri}<span>${esc(txt)}</span></div>`;
   const marked=unpaid(t).filter(l=>EU.conflicts(l,t).length).length;
   return `<div class="alg-line-note">${I.tri}<span><b>${esc(txt)}</b>${marked?` · ${pl(marked,'dish','dishes')} marked`:''}</span></div>`;
 }
+/* R3: heard but not sure → yellow, waits for a tap. Never added silently. */
+function checksHTML(t){const cs=(t&&t.checks)||[];if(!cs.length)return '';
+  return `<section class="chk-box"><header><b>To check · ${cs.length}</b><span>Heard, but not sure. Not on the order until you tap Add.</span></header>${cs.map(c=>chkTileHTML(c)).join('')}</section>`;}
 function renderReceipt(){
   const t=T();const box=$('#rcScroll');
-  if(!t.lines.length){box.innerHTML=algBanner(t)+`<div class="empty-state"><b>Nothing ordered at Table ${esc(t.id)} yet</b><p>Let the table talk, or tap items on Order.</p><button type="button" class="rc-start" data-act="tab" data-v="transcript">${I.mic} Start listening</button></div>`;$('#totals').innerHTML='';return;}
-  let h='';const ds=drafts(t);const sent=sentUnpaid(t);
+  const top=changeHTML(t)+checksHTML(t);
+  if(!t.lines.length){box.innerHTML=top+algBanner(t)+`<div class="empty-state"><b>Nothing ordered at Table ${esc(t.id)} yet</b><p>Let the table talk, or tap items on Order.</p><button type="button" class="rc-start" data-act="tab" data-v="transcript">${I.mic} Start listening</button></div>`;$('#totals').innerHTML='';return;}
+  let h=top;const ds=drafts(t);const sent=sentUnpaid(t);
   h+=algBanner(t);
   const blocks=ds.flatMap(l=>EU.issuesOf(l,t).filter(x=>x.block));
   if(blocks.length)h+=`<div class="banner warn">${I.alert}<div><b>${blocks.length===1?'1 choice':blocks.length+' choices'} needed before Confirm</b><p>${esc(blocks[0].msg)}</p></div></div>`;
   if(ds.length){const q=ds.reduce((s,l)=>s+l.qty,0),v=ds.reduce((s,l)=>s+EU.lineTotal(l),0);
-    h+=`<section class="course new"><header><h3>New order <span>· not sent yet</span></h3><span class="cs new tnum">${pl(q,'item','items')} · ${eur(v)}</span></header>`;
+    const tk=state.checkMode==='tick';const left=ds.filter(l=>!l.ok).length;
+    h+=`<section class="course new"><header><h3>New order <span>· not sent yet</span></h3><span class="cs new tnum">${pl(q,'item','items')} · ${eur(v)}</span></header><div class="chk-mode" role="group" aria-label="How do you check the order?"><button type="button" data-act="chk-mode" data-v="whole" aria-pressed="${!tk}">Whole receipt</button><button type="button" data-act="chk-mode" data-v="tick" aria-pressed="${tk}">Tick per item</button></div>${tk?`<p class="chk-left">${left?`Tick each item when it is right · <b class="tnum">${left}</b> to go`:'All ticked. Confirm sends it.'}</p>`:''}`;
     for(const c of COURSES){const ls=ds.filter(l=>l.course===c.id);if(!ls.length)continue;const n=ls.reduce((s,l)=>s+l.qty,0);
       h+=`<div class="sub-course c-${c.id}"><span class="sc-ic">${COURSE_ICON[c.id]||''}</span><b>${esc(c.label)}</b><span class="sc-n tnum">${n}</span></div><div class="sc-lines c-${c.id}">${ls.map(l=>lineHTML(l)).join('')}</div>`;}
     h+=`</section>`;}
@@ -5673,6 +5785,10 @@ function tapItem(mid){
 function findLine(id){const t=T();return t?t.lines.find(l=>l.id===id):null;}
 function confirmOrder(){
   const t=T();const ds=drafts(t);if(!ds.length){toast('Nothing new to send');return false;}
+  const cs=t.checks||[];
+  if(cs.length&&ui.chkWarn!==t.id){ui.chkWarn=t.id;state.tab='receipt';ui.sheet=null;render();toast(pl(cs.length,'item','items')+' still to check (yellow). Add or skip, or press Confirm again to send without.');return false;}
+  if(state.checkMode==='tick'&&ds.some(l=>!l.ok)){state.tab='receipt';ui.sheet=null;render();toast('Tick each item first, or choose “Whole receipt”');return false;}
+  ui.chkWarn=null;for(const c of cs.slice())EU.dropCheck(t,c.id);
   for(const l of ds){const b=EU.issuesOf(l,t).find(x=>x.block);if(b){state.tab='receipt';ui.flashLine=l.id;ui.sheet=null;render();toast(b.msg);return false;}}
   const beers=ds.filter(l=>BYID[l.mid].grp==='beer').reduce((s,l)=>s+l.qty,0);
   const algN=ds.filter(l=>EU.conflicts(l,t).length).length;
@@ -5921,6 +6037,7 @@ function renderOpt(){
    ${item('opt-splitpay','Split & pay','',!hasSent)}
    ${item('opt-name','Name',t.name||'')}
    ${item('opt-history','History',pl(t.hist.length,'event','events'))}
+   ${item('opt-mic','Microphone',state.hold?'hold to talk · tap to switch':'tap on, tap off · tap to switch')}
    ${document.body.classList.contains('hh-app')?item('hh-exit','Demo page','staff codes · kitchen screen'):''}
    <div class="who">${esc(who())} · Table ${esc(t.id)}</div></nav>`;
 }
@@ -5952,6 +6069,8 @@ function renderSheet(){
     h+=`<h4>Anything else? Type it for the ${food?'kitchen':'bar'}</h4><input class="note" id="noteInput" type="text" value="${esc(l.note)}" placeholder="${food?'e.g. no foam on the sauce, cut in half':'e.g. with a slice of orange'}" aria-label="Note">`;
     h+=live.st==='sent'?`<div class="sheet-actions"><button type="button" class="secondary" data-act="close-sheet">Cancel</button><button type="button" class="primary" data-act="ed-save">Save & send update</button></div>`
       :`<div class="sheet-actions"><button type="button" class="secondary" data-act="remove" data-id="${live.id}">Take off order</button><button type="button" class="primary" data-act="close-sheet">Done</button></div>`;
+  }else if(s.kind==='add'){
+    h=`<h3>Add an item</h3><input class="note add-q" id="addQ" type="search" value="${esc(ui.addQ||'')}" placeholder="Search by name, e.g. cola" autocomplete="off" spellcheck="false" aria-label="Search the menu"><div class="add-res" id="addRes">${addResHTML()}</div><div class="sheet-actions"><button type="button" class="secondary" data-act="add-menu">Full menu</button><button type="button" class="primary" data-act="close-sheet">Done</button></div>`;
   }else if(s.kind==='name'){
     h=`<h3>Name this table</h3><input class="note" id="nameInput" type="text" value="${esc(t.name)}" placeholder="e.g. Jansen · birthday" aria-label="Table name"><div class="sheet-actions"><button type="button" class="secondary" data-act="close-sheet">Cancel</button><button type="button" class="primary" data-act="name-save">Save</button></div>`;
   }else if(s.kind==='leave'){
@@ -5968,7 +6087,16 @@ function renderSheet(){
   }
   el.innerHTML=h;wrap.hidden=false;
   if(s.kind==='name')setTimeout(()=>{const i=$('#nameInput');if(i)i.focus();},50);
+  if(s.kind==='add'&&!ui.addShown){ui.addShown=1;setTimeout(()=>{const i=$('#addQ');if(i)i.focus();},50);}
 }
+/* R3: "+ Add" from the transcript: search by name, one tap adds one */
+function addResHTML(){const t=T();const counts={};if(t)drafts(t).forEach(l=>counts[l.mid]=(counts[l.mid]||0)+l.qty);
+  const q=EU.norm(String(ui.addQ||'').replace(/\s+/g,''));let items;
+  if(!q){items=t?EU.uniq(t.lines.map(l=>l.mid).reverse()).map(m=>BYID[m]).slice(0,6):[];if(!items.length)return '<p class="add-empty">Type a few letters of the dish or drink.</p>';}
+  else items=MENU.map(it=>{const k=a=>EU.norm(String(a).split('>')[0].replace(/\s+/g,''));const n=k(it.n),as=(it.a||[]).map(k);
+    return [n.startsWith(q)?0:as.some(a=>a.startsWith(q))?1:n.includes(q)?2:as.some(a=>a.includes(q))?3:9,it];}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,8);
+  if(!items.length)return `<p class="add-empty">Nothing on the menu matches “${esc(ui.addQ)}”.</p>`;
+  return (q?'':'<p class="add-sub">At this table</p>')+items.map(it=>`<button type="button" class="add-row" data-act="add-pick" data-id="${it.id}"><span class="ar-n">${esc(it.n)}<small>${esc(CAT[it.cat].label)}${it.opts.some(g=>OPT[g].req)?' · asks a choice':''}</small></span><span class="ar-p tnum">${it.p.toFixed(2)}</span>${counts[it.id]?`<b class="ar-c tnum">${counts[it.id]}</b>`:''}<span class="ar-plus">${I.plus}</span></button>`).join('');}
 function describeEdit(before,after){
   const it=BYID[after.mid];const parts=[];
   const a=EU.labelText(after),b=EU.labelText(before);if(a!==b)parts.push(a||'no extras');
@@ -6503,8 +6631,15 @@ function fillFloor(){
 /* ===================== demo controls ===================== */
 const MODELS={tiny:{id:'onnx-community/whisper-tiny',label:'Light',size:'about 40 MB'},base:{id:'onnx-community/whisper-base',label:'Fast',size:'about 150 MB'},small:{id:'onnx-community/whisper-small',label:'Accurate',size:'about 500 MB'}};
 /* a phone has too little memory for the big model */
-const modelList=()=>Object.entries(MODELS).filter(([k])=>!(onPhone&&k==='small'));
+const modelList=()=>Object.entries(MODELS).filter(([k])=>!(onPhone&&k==='small')&&(k!=='tiny'||state.model==='tiny'));
+/* R3: the voice AI loads at log-in; the handheld shows how far */
+function renderAILoad(){const el=$('#aiLoad');if(!el)return;const a=V.ai;
+  const show=state.engine==='ai'&&!!state.user&&!V.mock&&(a.st==='loading'||(a.st==='ready'&&Date.now()-(a.readyAt||0)<2500));
+  el.hidden=!show;if(!show)return;
+  $('#aiLoadTxt').textContent=a.st==='ready'?'Voice AI ready ✓':'Loading voice AI · '+Math.round(a.pct||0)+'%';
+  $('#aiLoadBar').style.width=(a.st==='ready'?100:Math.max(3,Math.min(100,a.pct||0)))+'%';}
 function renderDemo(){
+  renderAILoad();
   const el=$('#demo');let status,pct=null;
   {const ae=document.activeElement;if(ae&&ae.tagName==='INPUT'&&el.contains(ae))return;}
   if(state.engine==='cloud'){const c=sttCfg();status=c.key?`<b>Cloud Whisper · ${esc(STT[c.prov||'groq'].label)}.</b> The most accurate option on a phone. Each spoken turn is sent to ${c.prov==='openai'?'OpenAI':'Groq'} to be written down, with the menu as a hint; nothing is kept here.`:'<b>Cloud Whisper needs a key.</b> Paste your own Groq or OpenAI API key below. It is kept on this device only.';}
@@ -6519,22 +6654,24 @@ function renderDemo(){
   }else status=SR?'<b>Browser speech.</b> Listens in one language at a time and switches when it hears another. Chrome sends the audio to Google to write it down.':'<b>Browser speech is not available here.</b> Use Chrome, Edge or Safari, or switch to on-device AI.';
   el.innerHTML=`<h3>Demo controls</h3>
    <div class="demo-row"><span>Listening language</span><div class="seg-ctl"><button type="button" data-act="lang" data-v="en" aria-pressed="${state.lang==='en'}">English only</button><button type="button" data-act="lang" data-v="auto" aria-pressed="${state.lang!=='en'}">Auto · NL EN FR DE</button></div></div>
+   <div class="demo-row"><span>Microphone</span><div class="seg-ctl"><button type="button" data-act="hold" data-v="0" aria-pressed="${!state.hold}">Tap on, tap off</button><button type="button" data-act="hold" data-v="1" aria-pressed="${!!state.hold}">Hold to talk</button></div></div>
    <div class="demo-row"><span>Voice engine</span><div class="seg-ctl"><button type="button" data-act="engine" data-v="ai" aria-pressed="${state.engine==='ai'}">On-device Whisper</button><button type="button" data-act="engine" data-v="cloud" aria-pressed="${state.engine==='cloud'}">Cloud Whisper</button><button type="button" data-act="engine" data-v="browser" aria-pressed="${state.engine==='browser'}">Browser speech</button></div></div>
    ${state.engine==='cloud'?`<div class="demo-row"><span>Cloud Whisper</span><div class="seg-ctl">${Object.entries(STT).map(([k,p])=>`<button type="button" data-act="stt-prov" data-v="${k}" aria-pressed="${(sttCfg().prov||'groq')===k}">${esc(p.name)}</button>`).join('')}</div><div class="stt-key"><input id="sttKey" type="password" autocomplete="off" spellcheck="false" placeholder="${sttCfg().key?'Key saved · paste to replace':'Paste API key'}" aria-label="API key"><button type="button" class="btn-s" data-act="stt-save">Save</button>${sttCfg().key?'<button type="button" class="btn-s" data-act="stt-clear">Remove</button>':''}</div>${sttCfg().key?'<small class="demo-note ok">Key saved on this device.</small>':`<small class="demo-note">Free key: console.groq.com › API keys. The key never leaves this device except to ${esc(STT[sttCfg().prov||'groq'].host)}.</small>`}</div>`:''}
    <div class="demo-row"${state.engine==='ai'?'':' hidden'}><span>Voice AI model</span><div class="seg-ctl">${modelList().map(([k,m])=>`<button type="button" data-act="model" data-v="${k}" aria-pressed="${state.model===k}">${m.label} · ${m.size.replace('about ','~')}</button>`).join('')}</div>${state.engine!=='ai'?'<small class="demo-note">Used when the voice engine is On-device AI.</small>':inFrame?'<small class="demo-note">Inside this preview the download can be blocked. It always works in the downloaded file opened in Chrome or Edge on the laptop.</small>':''}</div>
    <p class="engine-status">${status}</p>${pct!=null?`<div class="progress"><i style="width:${Math.min(100,pct)}%"></i></div>`:''}
-   <div class="hh-test"><h4>Listening test (30 recordings)</h4><p>Recording 1 → table 101, recording 2 → table 102, and so on. Play the recording, wait until it stops, do not confirm. When you are done, copy everything in one go and paste it in the test doc.</p><button type="button" class="btn-s" data-act="test-log">Copy test log (tables 101 and up)</button></div><div class="demo-actions"><button type="button" class="btn-s" data-act="fill-floor">Fill the floor with example tables</button>${state.engine==='ai'&&V.ai.st==='idle'?'<button type="button" class="btn-s" data-act="ai-load">Download voice AI now</button>':''}${state.engine==='ai'&&(V.ai.st==='error'||V.ai.st==='crashed')?'<button type="button" class="btn-s" data-act="ai-retry">Try again</button>':''}${ui.resetArm?'<button type="button" class="btn-s danger" data-act="reset-yes">Yes, start the demo again</button><button type="button" class="btn-s" data-act="reset-no">Keep</button>':'<button type="button" class="btn-s" data-act="reset">Reset the whole demo</button>'}</div>`;
+   <div class="hh-test"><h4>Listening test · R3 (37 recordings)</h4><p>Recording 1 → table 101, recording 2 → table 102, … recording 37 → table 137. Play the recording, wait until it stops, do not confirm. When you are done, copy everything in one go and paste it in the test doc.</p><button type="button" class="btn-s" data-act="test-log">Copy test log (tables 101 and up)</button></div><div class="demo-actions"><button type="button" class="btn-s" data-act="fill-floor">Fill the floor with example tables</button>${state.engine==='ai'&&V.ai.st==='idle'?'<button type="button" class="btn-s" data-act="ai-load">Download voice AI now</button>':''}${state.engine==='ai'&&(V.ai.st==='error'||V.ai.st==='crashed')?'<button type="button" class="btn-s" data-act="ai-retry">Try again</button>':''}${ui.resetArm?'<button type="button" class="btn-s danger" data-act="reset-yes">Yes, start the demo again</button><button type="button" class="btn-s" data-act="reset-no">Keep</button>':'<button type="button" class="btn-s" data-act="reset">Reset the whole demo</button>'}</div>`;
 }
 
 /* listening test: one table per recording (101 = recording 1). Copies what was heard and what ended on the receipt. */
 function copyTestLog(){
-  const ids=Object.keys(state.tables).filter(k=>+k>=101&&+k<=199&&(state.tables[k].turns||[]).length).sort((a,b)=>a-b);
+  const ids=Object.keys(state.tables).filter(k=>+k>=101&&+k<=137&&(state.tables[k].turns||[]).length).sort((a,b)=>a-b);
   if(!ids.length){toast('No test tables yet: table 101 = recording 1, 102 = recording 2 …');return;}
-  const L=['EYES UP LISTENING TEST · '+new Date().toLocaleString('nl-NL')+' · engine: '+(state.engine==='ai'?'on-device AI ('+state.model+')':state.engine==='cloud'?'cloud whisper ('+(sttCfg().prov||'groq')+')':'browser speech')+' · '+(decodeURIComponent(location.pathname.split('/').pop())||'demo')];
+  const L=['EYES UP LISTENING TEST · R3 · '+new Date().toLocaleString('nl-NL')+' · engine: '+(state.engine==='ai'?'on-device AI ('+state.model+')':state.engine==='cloud'?'cloud whisper ('+(sttCfg().prov||'groq')+')':'browser speech')+' · '+(decodeURIComponent(location.pathname.split('/').pop())||'demo')];
   for(const id of ids){const t=state.tables[id];L.push('');L.push('=== Recording '+(id-100)+' (table '+id+') ===');
     L.push('Heard:');for(const u of t.turns||[])L.push('  '+u.spk+(u.recap?' [repeat]':'')+': '+(u.toks||[]).map(x=>x.r).join(' '));
     L.push('Receipt:');for(const l of t.lines){const lt=EU.labelText(l);L.push('  '+l.qty+'x '+BYID[l.mid].n+(lt?' ('+lt+')':'')+(l.alg&&l.alg.length?' [allergy: '+l.alg.join(', ')+']':'')+(l.note?' "'+l.note+'"':'')+(l.st!=='draft'?' ['+l.st+']':''));}
-    const notes=(t.notes||[]).map(n=>n.a);if(notes.length)L.push('Table allergies: '+notes.join(', '));}
+    const notes=(t.notes||[]).map(n=>n.a);if(notes.length)L.push('Table allergies: '+notes.join(', '));
+    const cs=t.checks||[];if(cs.length){L.push('To check (yellow, not on the receipt):');for(const c of cs)L.push('  '+c.line.qty+'x '+BYID[c.line.mid].n+' · '+c.why);}}
   const txt=L.join('\n');
   const done=()=>toast('Copied: '+ids.length+' recordings. Paste it in the test doc.');
   const fb=()=>{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('Copy failed');}ta.remove();};
@@ -6546,10 +6683,15 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const LOCALE={nl:'nl-NL',en:'en-GB',fr:'fr-FR',de:'de-DE'};
 const TJS_URL='https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.0/dist/transformers.min.js';
 const V={ai:{st:'idle',pct:0,worker:null,device:null,err:null,queue:[],busy:false,nextId:1},mode:null,listening:false,latched:false,pressT:0,rec:null,bsLang:'nl',bsSwitch:false,bsErr:null,cap:null,mock:null};
-const HALLU=['thank you for watching','thanks for watching','ondertiteling','ondertiteld','sous-titres','sous titres','sous-titrage','untertitel','amara.org','subtitles by','bedankt voor het kijken','merci d avoir regarde','vielen dank furs zuschauen','www.','.com'];
+/* R3: the menu words Whisper got wrong in the listening test, as a hint in the order a waiter hears them */
+function whisperHint(){return 'Bavette, Buddha bowl, gyoza, edamame, steak tartare, tuna tartare, truffle fries, side salad, nachos, Pornstar martini, Aperol Spritz, Peach Bellini, latte macchiato, cappuccino, Coke Zero, Fanta, Sprite, Pinot Grigio, Verdejo, Chardonnay, Provence rosé, IJwit, Peroni, Corona, Chico Tripel, bitterballen, burrata, Milanese Caesar, panang curry, butter chicken, pasta al tartufo, rib-eye sandwich, rendang croquettes, mix borrel, tonic.';}
+/* R3 · noise filter: pieces that are too soft (music, the next table) are not sent to the voice AI at all */
+const QUIET=0.006;
+const NOISE=/^[\s.…!?♪-]*$|^\s*[\[(*].*[\])*]\s*$|^(thank you|thanks|you|bye|uh|um|hmm|mm|music|applause)[.!]?$/i;
+const HALLU=['[music]','(music)','♪','[applause]','[blank_audio]','thank you for watching','thanks for watching','ondertiteling','ondertiteld','sous-titres','sous titres','sous-titrage','untertitel','amara.org','subtitles by','bedankt voor het kijken','merci d avoir regarde','vielen dank furs zuschauen','www.','.com'];
 const ENGINE_SRC=`
 let T=null,model=null,processor=null,tokenizer=null,ids=null,LP=null;const LANGS=['nl','en','fr','de'];const BIAS=[0,0,-1.2,-1.2];
-async function handle(m){try{if(m.type==='load')await load(m);else if(m.type==='run'){const r=await run(m.audio,m.lang);post({type:'result',id:m.id,text:r.text,lang:r.lang,conf:r.conf});}}catch(err){post({type:m.type==='run'?'result':'error',id:m.id,error:String((err&&err.message)||err)});}}
+async function handle(m){try{if(m.type==='load')await load(m);else if(m.type==='run'){const r=await run(m.audio,m.lang,m.hint);post({type:'result',id:m.id,text:r.text,lang:r.lang,conf:r.conf});}}catch(err){post({type:m.type==='run'?'result':'error',id:m.id,error:String((err&&err.message)||err)});}}
 async function load(m){
   T=await import(m.url);T.env.allowLocalModels=false;
   const files={};const progress=(p)=>{if(p&&p.file&&p.total){const f=files[p.file]||(files[p.file]={l:0,t:0});f.t=p.total;if(p.loaded!=null)f.l=p.loaded;if(p.status==='done')f.l=f.t;let L=0,TT=0;for(const k in files){L+=files[k].l;TT+=files[k].t;}post({type:'progress',pct:TT?L/TT*100:0});}};
@@ -6559,8 +6701,9 @@ async function load(m){
   try{model=await T.WhisperForConditionalGeneration.from_pretrained(m.model,opts(device));}catch(err){if(device==='webgpu'){device='wasm';model=await T.WhisperForConditionalGeneration.from_pretrained(m.model,opts('wasm'));}else throw err;}
   const gc=model.generation_config;ids={sot:gc.decoder_start_token_id,task:gc.task_to_id?gc.task_to_id.transcribe:null,nots:gc.no_timestamps_token_id,lang:{}};
   for(const l of LANGS)ids.lang[l]=gc.lang_to_id['<|'+l+'|>'];
-  LP=class extends T.LogitsProcessor{constructor(force){super();this.force=force||null;this.lang=null;this.conf=0;}
-    _call(input_ids,logits){for(let i=0;i<input_ids.length;i++){const n=input_ids[i].length;const d=logits[i].data;
+  ids.prev=gc.prev_sot_token_id!=null?gc.prev_sot_token_id:null;
+  LP=class extends T.LogitsProcessor{constructor(force,base){super();this.force=force||null;this.lang=null;this.conf=0;this.base=base||1;}
+    _call(input_ids,logits){for(let i=0;i<input_ids.length;i++){const n=input_ids[i].length-this.base+1;const d=logits[i].data;
       if(n===1&&this.force&&ids.lang[this.force]!=null){d.fill(-Infinity);d[ids.lang[this.force]]=0;this.lang=this.force;this.conf=1;}
       else if(n===1){const vals=LANGS.map((l,k)=>d[ids.lang[l]]+BIAS[k]);let bi=0;for(let k=1;k<vals.length;k++)if(vals[k]>vals[bi])bi=k;const mx=vals[bi];const ex=vals.map(v=>Math.exp(v-mx));const s=ex.reduce((a,b)=>a+b,0);this.lang=LANGS[bi];this.conf=ex[bi]/s;d.fill(-Infinity);LANGS.forEach((l,k)=>{d[ids.lang[l]]=vals[k];});}
       else if(n===2&&ids.task!=null){d.fill(-Infinity);d[ids.task]=0;}
@@ -6569,15 +6712,23 @@ async function load(m){
   await run(new Float32Array(16000));
   post({type:'ready',device});
 }
-async function run(audio,lang){const inputs=await processor(audio);const lp=new LP(lang==='en'?'en':null);const list=new T.LogitsProcessorList();list.push(lp);
-  const out=await model.generate({inputs:inputs.input_features,decoder_input_ids:[ids.sot],logits_processor:list,max_new_tokens:128});
-  const seq=(out.sequences||out).tolist()[0].map(Number);const text=tokenizer.decode(seq,{skip_special_tokens:true}).trim();return {text,lang:lp.lang,conf:lp.conf};}
+/* R3: the menu goes along as a hint ("prompt"), so Whisper writes "bavette" and not "buffet". If the hint leaks into the text, the piece is heard again without it. */
+let promptIds=null;
+function hintIds(hint){if(!hint||ids.prev==null)return null;if(promptIds&&promptIds.h===hint)return promptIds.v;let v=null;try{v=tokenizer.encode(' '+hint.trim(),{add_special_tokens:false});if(!v||!v.length)v=null;else v=[ids.prev].concat(v.slice(-150));}catch(e){v=null;}promptIds={h:hint,v};return v;}
+const wordsOf=s=>String(s).toLowerCase().replace(/[^a-z0-9à-ÿ ]/g,' ').split(/\s+/).filter(Boolean);
+function echoesHint(text,hint){if(!hint)return false;const a=wordsOf(text),h=wordsOf(hint).join(' ');if(a.length<4)return false;let run=0;for(let i=0;i+3<a.length;i++){if(h.includes(a.slice(i,i+4).join(' ')))run++;}return run>=2;}
+async function gen(inputs,lang,pre){const init=(pre||[]).concat([ids.sot]);const lp=new LP(lang==='en'?'en':null,init.length);const list=new T.LogitsProcessorList();list.push(lp);
+  const out=await model.generate({inputs:inputs.input_features,decoder_input_ids:init,logits_processor:list,max_new_tokens:128});
+  const seq=(out.sequences||out).tolist()[0].map(Number).slice(init.length-1);const text=tokenizer.decode(seq,{skip_special_tokens:true}).trim();return {text,lang:lp.lang,conf:lp.conf};}
+async function run(audio,lang,hint){const inputs=await processor(audio);const pre=hintIds(hint);
+  if(pre){try{const r=await gen(inputs,lang,pre);if(!echoesHint(r.text,hint))return r;}catch(e){}}
+  return gen(inputs,lang,null);}
 `;
 const WORKER_SRC=ENGINE_SRC+"\nconst post=(m)=>self.postMessage(m);self.onmessage=(e)=>handle(e.data);\n";
 const MAIN_SRC=ENGINE_SRC+"\nlet post=()=>{};export function setPost(f){post=f;}export {handle};\n";
 function onEngineMsg(m){const a=V.ai;
   if(m.type==='progress'){a.pct=m.pct;renderDemo();setHint();}
-  else if(m.type==='ready'){aiMark(false);a.st='ready';a.device=m.device;renderDemo();setHint();pump();}
+  else if(m.type==='ready'){aiMark(false);a.st='ready';a.readyAt=Date.now();setTimeout(renderAILoad,2600);a.device=m.device;renderDemo();setHint();pump();}
   else if(m.type==='error'){if(a.where==='worker'&&!a.triedMain&&!onPhone){a.triedMain=true;startMainEngine();}else aiFailed(m.error);}
   else if(m.type==='result')onAIResult(m);}
 async function startMainEngine(){
@@ -6624,8 +6775,8 @@ function pump(){
   if(state.screen==='table')renderTranscript();
   if(job.cloud){cloudRun(job).then(r=>onAIResult(Object.assign({id:job.id},r))).catch(err=>onAIResult({id:job.id,error:String(err&&err.message||err)}));return;}
   if(V.mock){Promise.resolve(V.mock(job.audio,job)).then(r=>onAIResult(Object.assign({id:job.id},r||{text:''}))).catch(err=>onAIResult({id:job.id,error:String(err)}));return;}
-  const lang=state.lang==='en'?'en':'auto';
-  if(a.where==='main')a.send({type:'run',id:job.id,audio:job.audio,lang});else a.send({type:'run',id:job.id,audio:job.audio,lang},[job.audio.buffer]);
+  const lang=state.lang==='en'?'en':'auto';const hint=state.hint===false?null:whisperHint();
+  if(a.where==='main')a.send({type:'run',id:job.id,audio:job.audio,lang,hint});else a.send({type:'run',id:job.id,audio:job.audio,lang,hint},[job.audio.buffer]);
 }
 function onAIResult(m){
   const a=V.ai;a.busy=false;const qi=a.queue.findIndex(j=>j.id===m.id);const job=qi>=0?a.queue.splice(qi,1)[0]:null;
@@ -6635,11 +6786,22 @@ function onAIResult(m){
   if(state.screen==='table')renderTranscript();
   pump();
 }
+/* R3: a voice AI that gets stuck repeats itself ("two cokes two cokes two cokes …"): keep one */
+function collapseRepeats(s){const w=s.split(' ');for(let n=6;n>=1;n--){for(let i=0;i+2*n<=w.length;i++){let k=1;while(i+(k+1)*n<=w.length&&w.slice(i,i+n).join(' ').toLowerCase().replace(/[.,!?]/g,'')===w.slice(i+k*n,i+(k+1)*n).join(' ').toLowerCase().replace(/[.,!?]/g,''))k++;if(k>=3){w.splice(i+n,(k-1)*n);}}}return w.join(' ');}
+function undoChange(){const c=ui.change;if(!c)return;const t=state.tables[c.table];if(!t)return;const b=JSON.parse(c.snap);
+  const sentNow=t.lines.filter(l=>l.st!=='draft');t.lines=sentNow.concat(b.lines.filter(l=>l.st==='draft'));t.checks=b.checks;t.notes=b.notes;
+  for(const tu of t.turns)if(c.turnIds.includes(tu.id))tu.undone=1;ui.change=null;hist(t,'Read-back change undone');toast('Change undone');renderTable();renderKitchen();save();}
 function handleVoiceTurn(tableId,text,lang,rms,time){
-  const clean=String(text||'').replace(/\s+/g,' ').trim();const low=EU.norm(clean.replace(/\s+/g,'_')).replace(/_/g,' ');
-  if(clean.length<2||!/[A-Za-zÀ-ÿ]/.test(clean)||HALLU.some(h=>clean.toLowerCase().includes(h))){if(state.screen==='table')renderTranscript();return;}
+  const clean=collapseRepeats(String(text||'').replace(/\s+/g,' ').trim());const low=EU.norm(clean.replace(/\s+/g,'_')).replace(/_/g,' ');
+  if(clean.length<2||!/[A-Za-zÀ-ÿ]/.test(clean)||NOISE.test(clean)||HALLU.some(h=>clean.toLowerCase().includes(h))){if(state.screen==='table')renderTranscript();return;}
   const t=state.tables[tableId]||T();if(!t)return;
-  touch(t);EU.processTurn(t,clean,{lang:lang||null,rms:rms==null?null:rms,src:'voice',time:time||Date.now(),sink:state.shift.caught,by:who()});
+  touch(t);V.lastHeard=Date.now();
+  /* R3: a read-back can change the order; keep how it was, so the change can be shown and undone with one tap */
+  const before=JSON.stringify({lines:t.lines,checks:t.checks||[],notes:t.notes});
+  const tus=EU.processSegment(t,clean,{lang:lang||null,rms:rms==null?null:rms,src:'voice',time:time||Date.now(),sink:state.shift.caught,by:who()});
+  const diff=EU.diffLines(JSON.parse(before).lines,t.lines);
+  for(const d of diff)for(const l of t.lines)if(l.st==='draft'&&l.mid===d.mid)l.ok=false;
+  if(diff.length&&tus.some(tu=>tu.recap||tu.res.some(r=>r.k==='set'||r.k==='swap'||r.k==='rm'||(r.k==='warn'&&/not available/.test(r.x||''))))){ui.change={table:t.id,items:diff,snap:before,at:Date.now(),turnIds:tus.map(x=>x.id)};}
   if(state.screen==='table'&&T()===t){renderTable();scrollTranscript();}
   renderKitchen();renderStats();save();
 }
@@ -6688,6 +6850,8 @@ function onFrame(c,buf){
 function endSegment(c){
   if(!c.inSpeech)return;const seg=c.seg;c.inSpeech=false;c.seg=[];c.run=0;
   if(c.loudN<4)return;
+  const loudMs=c.loudN*(2048/c.sr*1000);const mean=c.loudSum/c.loudN;
+  if(mean<QUIET||loudMs<250||mean<c.noise*3){V.dropped=(V.dropped||0)+1;return;}
   let len=0;seg.forEach(x=>len+=x.length);const pcm=new Float32Array(len);let o=0;seg.forEach(x=>{pcm.set(x,o);o+=x.length;});
   const a16=resample(pcm,c.sr,16000);const rmsDb=20*Math.log10(c.loudSum/c.loudN);
   submitSegment(a16,rmsDb);
@@ -6729,7 +6893,15 @@ function bsStart(){
     if(V.bsErr&&!['aborted','no-speech'].includes(V.bsErr))micMsg(V.bsErr);V.bsErr=null;setListening(false);};
   r.start();
 }
-function setListening(on){V.listening=on;if(!on){V.latched=false;V.mode=null;}$('#phone').classList.toggle('is-listening',on);$('#livePill').hidden=!on;$('#mic').setAttribute('aria-label',on?'Stop listening':'Hold to talk');setHint();if(T()&&state.screen==='table')renderTranscript();}
+function setListening(on){const was=V.listening;V.listening=on;if(!on){V.latched=false;V.mode=null;}
+  if(on&&!was){V.t0=Date.now();V.lastHeard=V.t0;clearInterval(V.tick);V.tick=setInterval(micTick,1000);}
+  if(!on){clearInterval(V.tick);V.tick=null;}
+  $('#phone').classList.toggle('is-listening',on);$('#livePill').hidden=!on;$('#mic').setAttribute('aria-label',on?'Stop listening':state.hold?'Hold to talk':'Tap to talk');setHint();micTick();if(T()&&state.screen==='table')renderTranscript();}
+/* R3: the red "Listening" pill counts the time; with one tap on, the mic switches itself off after 3 minutes without speech (privacy) */
+const AUTO_OFF=180000;
+function micClock(){const s=Math.max(0,Math.floor((Date.now()-(V.t0||Date.now()))/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function micTick(){if(!V.listening)return;const c=micClock();const a=$('#liveTime');if(a)a.textContent=c;const b=$('#micTime');if(b)b.textContent=c;
+  if(!state.hold&&Date.now()-(V.lastHeard||V.t0)>AUTO_OFF){micStop();toast('Mic switched off: nothing heard for 3 minutes');}}
 let hintTimer=null,hintMsg=null;
 function micMsg(code){
   const blocked=inFrame?'The microphone is blocked in this view. Open the handheld file from an https link, or type below.':'The microphone is blocked. Allow it in the browser’s site settings, or type the order.';
@@ -6741,12 +6913,13 @@ function setHint(){
   const el=$('#micHint');if(!el)return;
   if(hintMsg){el.innerHTML=esc(hintMsg);el.classList.add('warn');return;}
   el.classList.remove('warn');
-  if(V.listening){el.innerHTML=V.latched?'<b>Listening</b> · tap the mic when the table is done':'<b>Listening</b> · let go when the table is done';return;}
-  if(state.engine==='cloud'){const c=sttCfg();el.innerHTML=c.key?'Hold to talk · cloud Whisper · tap once to keep listening':'Cloud Whisper needs a key · Demo page › Demo controls';return;}
-  if(state.engine==='browser'&&SR){el.innerHTML='Hold to talk · tap once to keep listening';return;}
+  if(V.listening){el.innerHTML=`<b class="rec-on">Listening <span class="tnum" id="micTime">${micClock()}</span></b> · `+(V.latched?'tap the mic to stop':'let go when the table is done');return;}
+  const tt=state.hold?'Hold to talk':'Tap to talk';
+  if(state.engine==='cloud'){const c=sttCfg();el.innerHTML=c.key?tt+' · cloud Whisper':'Cloud Whisper needs a key · Demo page › Demo controls';return;}
+  if(state.engine==='browser'&&SR){el.innerHTML=tt+' · browser speech';return;}
   if(state.engine==='ai'){const a=V.ai;
-    el.innerHTML=a.st==='loading'?`Loading voice AI · ${Math.round(a.pct||0)}%`:a.st==='ready'?(state.lang==='en'?'Hold to talk · English':'Hold to talk · NL · EN · FR · DE'):a.st==='error'||a.st==='crashed'?(SR?'Hold to talk · Safari speech (voice AI is off)':'Voice AI unavailable · type or tap'):'Hold to talk · voice AI downloads on first use';return;}
-  el.innerHTML=SR?'Hold to talk · browser speech':'No speech recognition in this browser · type or tap';
+    el.innerHTML=a.st==='loading'?`Loading voice AI · ${Math.round(a.pct||0)}%`:a.st==='ready'?tt:a.st==='error'||a.st==='crashed'?(SR?tt+' · browser speech (voice AI is off)':'Voice AI unavailable · type or tap'):tt+' · voice AI downloads on first use';return;}
+  el.innerHTML=SR?tt+' · browser speech':'No speech recognition in this browser · type or tap';
 }
 async function micStart(){
   if(V.listening)return;
@@ -6901,6 +7074,21 @@ document.addEventListener('click',e=>{
     case 'overview':{const was=ui.view==='overview';ui.opt=false;ui.sheet=null;closeFull();if(!was)ui.view='overview';render();break;}
     case 'ov-open':{const cur=T();if(state.screen==='table'&&cur&&cur.id===v){closeFull();render();break;}if(state.screen==='table'&&guardLeave({act:'open',id:v})){closeFull();render();break;}if(V.listening)micStop();openTable(v);break;}
     case 'tab':state.tab=v;render();break;
+    /* R3 */
+    case 'mic-stop':micStop();break;
+    case 'add-open':ui.addQ='';ui.addShown=0;ui.sheet={kind:'add'};renderSheet();break;
+    case 'add-pick':{const it=BYID[id];if(!it)break;if(it.opts.some(g=>OPT[g].req)){ui.sheet={kind:'opts',mid:id,choices:{}};renderSheet();break;}
+      addManual(id);renderTable();save();const r=$('#addRes');if(r)r.innerHTML=addResHTML();toast('Added: '+it.n);break;}
+    case 'add-menu':ui.sheet=null;state.tab='order';render();break;
+    case 'chk-ok':{const l=EU.acceptCheck(t,b.dataset.c);if(l){touch(t);logEv('check','Checked and added: '+BYID[l.mid].n,t.id);toast('Added: '+BYID[l.mid].n);}render();break;}
+    case 'chk-no':{EU.dropCheck(t,b.dataset.c);touch(t);render();break;}
+    case 'undo-change':undoChange();break;
+    case 'chg-ok':ui.change=null;render();break;
+    case 'chk-mode':state.checkMode=v==='tick'?'tick':'whole';render();break;
+    case 'tick':{const l=findLine(id);if(l&&l.st==='draft'){l.ok=!l.ok;render();}break;}
+    case 'tick-left':state.tab='receipt';render();toast('Tick each item when it is right, or choose “Whole receipt”');break;
+    case 'opt-mic':state.hold=!state.hold;renderOpt();setHint();save();toast(state.hold?'Microphone: hold to talk':'Microphone: tap on, tap off');break;
+    case 'hold':state.hold=v==='1';render();break;
     case 'options':ui.opt=true;renderOpt();break;
     case 'opt-close':ui.opt=false;renderOpt();break;
     case 'opt-void':ui.opt=false;ui.view='select';ui.selMode='void';ui.sel={};ui.reason=null;render();break;
@@ -7030,6 +7218,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{
   const id=e.target.id;
   if(id==='search'){ui.search=e.target.value.trim();renderOrder();}
+  if(id==='addQ'){ui.addQ=e.target.value;const r=$('#addRes');if(r)r.innerHTML=addResHTML();}
   if(id==='noteInput'&&ui.sheet&&ui.sheet.kind==='edit'){const live=findLine(ui.sheet.id);if(live&&live.st!=='sent'){live.note=e.target.value.slice(0,80);renderReceipt();save();}}
   if(id==='payCustom'&&ui.pay)ui.pay.custom=e.target.value;
   if(id==='cashIn'&&ui.pay){ui.pay.cash=e.target.value;updateCash();}
@@ -7062,11 +7251,11 @@ $('#kbdBtn').addEventListener('click',()=>{ui.typeOpen=!ui.typeOpen;renderDock()
 $('#typeForm').addEventListener('submit',e=>{e.preventDefault();const val=$('#typeInput').value.trim();if(!val||!T())return;$('#typeInput').value='';
   touch(T());EU.processTurn(T(),val,{spk:null,src:'typed',sink:state.shift.caught,by:who()});renderTable();scrollTranscript();renderDash();save();});
 const micBtn=$('#mic');
-micBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(V.listening){if(V.latched)micStop();return;}V.pressT=Date.now();V.latched=false;micStart();try{micBtn.setPointerCapture(e.pointerId);}catch(_){}});
-micBtn.addEventListener('pointerup',()=>{if(!V.listening||V.latched)return;if(Date.now()-V.pressT<350){V.latched=true;setHint();return;}micStop();});
-micBtn.addEventListener('pointercancel',()=>{if(!V.latched)micStop();});
+micBtn.addEventListener('pointerdown',e=>{e.preventDefault();if(!state.hold){if(V.listening)micStop();else{V.latched=true;micStart();}return;}if(V.listening){if(V.latched)micStop();return;}V.pressT=Date.now();V.latched=false;micStart();try{micBtn.setPointerCapture(e.pointerId);}catch(_){}});
+micBtn.addEventListener('pointerup',()=>{if(!state.hold||!V.listening||V.latched)return;if(Date.now()-V.pressT<350){V.latched=true;setHint();return;}micStop();});
+micBtn.addEventListener('pointercancel',()=>{if(state.hold&&!V.latched)micStop();});
 micBtn.addEventListener('contextmenu',e=>e.preventDefault());
-micBtn.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();if(V.listening)micStop();else{V.pressT=Date.now();V.latched=false;micStart();}}});
+micBtn.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();if(V.listening)micStop();else{V.pressT=Date.now();V.latched=!state.hold;micStart();}}});
 micBtn.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(V.listening&&!V.latched){if(Date.now()-V.pressT<350){V.latched=true;setHint();}else micStop();}}});
 
 /* ===================== Eyes Up Restaurant OS: the links between front of house and back office =====================
@@ -8087,7 +8276,7 @@ window.addEventListener('orientationchange',()=>setTimeout(hhFit,300));
 hhFit();
 if(mqMob.addEventListener)mqMob.addEventListener('change',()=>hhMode(ui.hh));else if(mqMob.addListener)mqMob.addListener(()=>hhMode(ui.hh));
 /* installed on the home screen it works like an app; the page also keeps working offline */
-if('serviceWorker' in navigator&&location.protocol==='https:'&&!inFrame){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!inFrame){window.addEventListener('load',()=>{navigator.serviceWorker.register('../sw.js').catch(()=>{});});}
 /* the clock-in tablet or back office changed something: show it here too */
 if(CLOCK)CLOCK.onChange(()=>{if(window.EU_SYNC_CODES)EU_SYNC_CODES();renderCodes();if(state.user&&state.screen==='tables'&&!ui.view)renderTables();if(ui.dash.view==='labour'||!ui.dash.view)renderDash();boRefresh();});
 if(R&&R.listeners)R.listeners.push(()=>{boRefresh();renderCodes();});
