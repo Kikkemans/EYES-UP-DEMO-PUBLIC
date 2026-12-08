@@ -1,0 +1,61 @@
+{
+  "about": "Eyes Up R3 test set (text). Each conversation is a list of speech pieces as the voice AI hands them over: no speaker labels, sometimes waiter and guest in one piece, sometimes a word cut in two, sometimes a misheard menu word. 'rms' is the loudness of a piece in dB (the waiter holds the phone, so he is louder). 'expect.items' is what should end up on the receipt (menu id: quantity). Built from the error types of the listening test (rounds 1 and 2). The official answer key with the 37 recordings (start/testset) was not available in this session.",
+  "conversations": [
+    {"id": "A01", "type": "speaker per sentence (rec 1)", "segs": ["Hi guys, what can I get you? I would like a Coca-Cola and the Buddha bowl please. And for me the bavette medium rare."], "expect": {"items": {"cola": 1, "buddha": 1, "bavette": 1}, "mods": {"bavette": ["opt:cook=mrare"]}}},
+    {"id": "A02", "type": "speaker per sentence (rec 3)", "segs": ["Would you like something to drink? Yes, two Aperol spritz please. Anything else? And a bottle of still water."], "expect": {"items": {"aperol": 2, "water": 1}}},
+    {"id": "A03", "type": "speaker per sentence, loud piece (rec 16)", "segs": [{"text": "Good evening, are you ready to order?", "rms": -24}, {"text": "A Hugo spritz please.", "rms": -33}, {"text": "And a fresh mint tea for me.", "rms": -34}, {"text": "A Peroni.", "rms": -35}, {"text": "Anything else? Yes, and the burrata and two gyoza, please.", "rms": -26}], "expect": {"items": {"hugo": 1, "mint_tea": 1, "peroni": 1, "burrata": 1, "gyoza": 2}}},
+    {"id": "A04", "type": "speaker per sentence (rec 19)", "segs": ["So what would you like? The spicy salmon roll for me, and the tuna tartare for her."], "expect": {"items": {"salmon_roll": 1, "tuna_tartare": 1}}},
+    {"id": "A05", "type": "speaker per sentence (rec 23)", "segs": [{"text": "Anything to drink first?", "rms": -22}, {"text": "Anything else for you? Two IJwit and a Coke Zero, thanks.", "rms": -23}], "expect": {"items": {"ijwit": 2, "cola_zero": 1}}},
+    {"id": "A06", "type": "read-back then a new order in one piece", "segs": ["Two Cokes and one Buddha bowl please.", "So that's two Cokes and one Buddha bowl, right? Yes. And can I also get the truffle fries?"], "expect": {"items": {"cola": 2, "buddha": 1, "truffle_fries": 1}}},
+
+    {"id": "B01", "type": "question + confirmation", "segs": ["Is the tuna tartare good?", "Yes, it's one of our best dishes.", "Okay perfect."], "expect": {"items": {"tuna_tartare": 1}}},
+    {"id": "B02", "type": "question + confirmation (one piece)", "segs": ["How is the burrata? It's really nice, very fresh. Okay, then I'll take that."], "expect": {"items": {"burrata": 1}}},
+    {"id": "B03", "type": "question + confirmation", "segs": ["Is the spicy salmon roll very spicy?", "Just a little bit.", "Okay, perfect."], "expect": {"items": {"salmon_roll": 1}}},
+    {"id": "B04", "type": "question + confirmation (Dutch)", "segs": ["Is de butter chicken pittig?", "Nee, heel mild.", "Oké, doe maar."], "expect": {"items": {"butter_chicken": 1}}},
+
+    {"id": "C01", "type": "sold out (rec 15)", "segs": ["I'd like the gyoza and a Fanta. Oh I'm sorry, we just ran out of gyoza. Okay, then the edamame."], "expect": {"items": {"fanta": 1, "edamame": 1}}},
+    {"id": "C02", "type": "sold out (rec 20)", "segs": ["Can I have the pasta al tartufo?", "Sorry, the pasta is finished for today.", "Oh, then the panang curry please."], "expect": {"items": {"panang": 1}}},
+    {"id": "C03", "type": "sold out (rec 37)", "segs": ["Two bitterballen and two Heineken zero please.", "We're out of the bitterballen, sorry."], "expect": {"items": {"heineken_00": 2}}},
+    {"id": "C04", "type": "sold out said first", "segs": ["Just so you know, we just ran out of the lemon pie.", "Then the tiramisu please."], "expect": {"items": {"tiramisu": 1}}},
+
+    {"id": "D01", "type": "guest question is not an order", "segs": ["Do you have gyoza?", "Yes we do.", "Then two gyoza please."], "expect": {"items": {"gyoza": 2}}},
+    {"id": "D02", "type": "guest question is not an order", "segs": ["Can we still order a Sprite?", "Yes, of course.", "Great, two Sprites then."], "expect": {"items": {"sprite": 2}}},
+    {"id": "D03", "type": "question about something not on the menu", "segs": ["Do you have Hoegaarden?", "No sorry, we have IJwit.", "Okay, one IJwit."], "expect": {"items": {"ijwit": 1}}},
+    {"id": "D04", "type": "question only", "segs": ["Do you still have the carrot cake?", "Let me check for you."], "expect": {"items": {}}},
+
+    {"id": "E01", "type": "no waiter text in the notes (rec 5)", "segs": ["One club sandwich please.", "With that, would you like some fries?", "No thanks, just the sandwich."], "expect": {"items": {"club": 1}, "noNote": true}},
+    {"id": "E02", "type": "no waiter text in the notes (rec 12)", "segs": ["Can I have a beef burger medium with extra cheese?", "So that's one burger medium with extra cheese, and we will bring it out together with the drinks."], "expect": {"items": {"burger": 1}, "noNote": true}},
+    {"id": "E03", "type": "no waiter text in the notes (rec 25)", "segs": ["I'll have the Caesar salad.", "The Caesar, but you know that one is with anchovies, right?", "Oh, then without anchovies please."], "expect": {"items": {"caesar": 1}, "noNote": true, "mods": {"caesar": ["No anchovies"]}}},
+    {"id": "E04", "type": "no waiter text in the notes (rec 29)", "segs": ["A latte macchiato with oat milk please.", "Sure, with oat milk, and I will bring it with a little cookie from the house."], "expect": {"items": {"latte": 1}, "noNote": true, "mods": {"latte": ["opt:milk=oat"]}}},
+
+    {"id": "F01", "type": "word cut in two pieces", "segs": [{"text": "Can I have the Budd", "dt": 0}, {"text": "ha bowl and a mint tea?", "dt": 900}], "expect": {"items": {"buddha": 1, "mint_tea": 1}}},
+    {"id": "F02", "type": "word cut in two pieces", "segs": [{"text": "I'd like the bitter", "dt": 0}, {"text": "ballen please.", "dt": 700}], "expect": {"items": {"bitterballen": 1}}},
+    {"id": "F03", "type": "word cut in two pieces", "segs": [{"text": "Two cappu", "dt": 0}, {"text": "ccinos please.", "dt": 600}], "expect": {"items": {"cappuccino": 2}}},
+    {"id": "F04", "type": "word cut in two pieces", "segs": [{"text": "And the edama", "dt": 0}, {"text": "me to share.", "dt": 800}], "expect": {"items": {"edamame": 1}}},
+
+    {"id": "G01", "type": "sound-alike: buffet", "segs": ["I'll have the buffet, medium rare."], "expect": {"items": {"bavette": 1}}},
+    {"id": "G02", "type": "sound-alike: truffle rice", "segs": ["A burger, medium, and the truffle rice please."], "expect": {"items": {"burger": 1, "truffle_fries": 1}}},
+    {"id": "G03", "type": "sound-alike: steak the tire / attire", "segs": ["Can I get the steak the tire?", "And one more steak attire for my friend."], "expect": {"items": {"steak_tartare": 2}}},
+    {"id": "G04", "type": "sound-alike: cornstar", "segs": ["Two cornstar martinis please."], "expect": {"items": {"pornstar": 2}}},
+    {"id": "G05", "type": "sound-alike: not chose", "segs": ["And the not chose to share please."], "expect": {"items": {"nachos": 1}}},
+    {"id": "G06", "type": "sound-alike: fonta", "segs": ["A fonta and a cola please."], "expect": {"items": {"fanta": 1, "cola": 1}}},
+    {"id": "G07", "type": "sound-alike: lots of macchiato", "segs": ["Two lots of macchiato please."], "expect": {"items": {"latte": 2}}},
+    {"id": "G08", "type": "sound-alike: peanovico / pinotricho", "segs": ["Can I get a glass of peanovico?", "And a pinotricho for me too."], "expect": {"items": {"pinot_grigio_g": 2}}},
+    {"id": "G09", "type": "sound-alike: side sell it", "segs": ["The beef burger well done with a side sell it."], "expect": {"items": {"burger": 1, "side_salad": 1}}},
+    {"id": "G10", "type": "sound-alike: nut spicy", "segs": ["The spicy salmon roll, nut spicy please."], "expect": {"items": {"salmon_roll": 1}, "mods": {"salmon_roll": ["Not spicy"]}}},
+
+    {"id": "H01", "type": "allergy: without nuts marks the table (rec 35)", "segs": ["Mag ik de Buddha bowl zonder noten?"], "expect": {"items": {"buddha": 1}, "alg": ["nuts"]}},
+    {"id": "H02", "type": "allergy: shellfish (rec 30)", "segs": ["I'm allergic to shellfish, so no calamari for me. I'll have the bavette, well done."], "expect": {"items": {"bavette": 1}, "alg": ["shellfish"]}},
+    {"id": "H03", "type": "vegetarian (rec 30)", "segs": ["She's vegetarian, so for her the Mexican corn burger."], "expect": {"items": {"corn_burger": 1}, "mods": {"corn_burger": ["Vegetarian"]}}},
+    {"id": "H04", "type": "allergy: cannot have shellfish", "segs": ["I can't have shellfish. What do you recommend?", "The tuna steak is very nice.", "Okay, the tuna steak then, medium."], "expect": {"items": {"tuna_steak": 1}, "alg": ["shellfish"]}},
+
+    {"id": "I01", "type": "Dutch, waiter and guest in one piece", "segs": ["Goedenavond, wat mag het zijn? Ik wil graag een biertje en de bavette medium. Voor mij een witte wijn."], "expect": {"items": {"peroni": 1, "bavette": 1, "verdejo_g": 1}}},
+    {"id": "I02", "type": "Dutch read-back", "segs": ["Twee cola en een spa rood.", "Dus dat is twee cola en een spa rood."], "expect": {"items": {"cola": 2, "water": 1}}},
+    {"id": "I03", "type": "read-back changes a quantity", "segs": ["Two Cokes and a Fanta.", "So that's three Cokes and a Fanta?", "Yes."], "expect": {"items": {"cola": 3, "fanta": 1}}},
+    {"id": "I04", "type": "waiter suggests, guest says yes", "segs": ["Would you like some bread to start?", "Yes please."], "expect": {"items": {"bread": 1}}},
+    {"id": "I05", "type": "waiter suggests, guest says no", "segs": ["Would you like some olives?", "No thanks."], "expect": {"items": {}}},
+    {"id": "I06", "type": "not on the menu, then a choice", "segs": ["Hi, are you ready to order? Yes, for me the butter chicken and my friend would like the pasta bolognese.", "The pasta bolognese, I'm sorry, we don't have that. We do have the pasta al tartufo.", "Okay, then the pasta al tartufo please."], "expect": {"items": {"butter_chicken": 1, "pasta": 1}}},
+    {"id": "I07", "type": "thinking out loud", "segs": ["Should I take the brownie or the tiramisu? Hmm, the tiramisu please."], "expect": {"items": {"tiramisu": 1}}},
+    {"id": "I08", "type": "change of mind", "segs": ["Can I please have a Chardonnay?", "Oh no, wait, I want a Pinot Grigio."], "expect": {"items": {"pinot_grigio_g": 1}}}
+  ]
+}

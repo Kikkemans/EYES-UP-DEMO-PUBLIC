@@ -1,0 +1,460 @@
+{
+ "file": "eyes-up-handheld.html",
+ "need": 82,
+ "hit": 44,
+ "extra": 3,
+ "perfect": 19,
+ "n": 48,
+ "rows": [
+  {
+   "id": "A01",
+   "type": "speaker per sentence (rec 1)",
+   "perfect": false,
+   "problems": [
+    "receipt {} expected {\"cola\":1,\"buddha\":1,\"bavette\":1}",
+    "bavette misses opt:cook=mrare"
+   ]
+  },
+  {
+   "id": "A02",
+   "type": "speaker per sentence (rec 3)",
+   "perfect": false,
+   "problems": [
+    "receipt {} expected {\"aperol\":2,\"water\":1}"
+   ]
+  },
+  {
+   "id": "A03",
+   "type": "speaker per sentence, loud piece (rec 16)",
+   "perfect": false,
+   "problems": [
+    "receipt {\"hugo\":1,\"mint_tea\":1,\"peroni\":1} expected {\"hugo\":1,\"mint_tea\":1,\"peroni\":1,\"burrata\":1,\"gyoza\":2}"
+   ]
+  },
+  {
+   "id": "A04",
+   "type": "speaker per sentence (rec 19)",
+   "perfect": true,
+   "problems": []
+  },
+  {
+   "id": "A05",
+   "type": "speaker per sentence (rec 23)",
+   "perfect": false,
+   "problems": [
+    "receipt {} expected {\"ijwit\":2,\"cola_zero\":1}"
+   ]
+  },
+  {
+   "id": "A06",
+   "type": "read-back then a new order in one piece",
+   "perfect": true,
+   "problems": []
+  },
+  {
+   "id": "B01",
+   "type": "question + confirmation",
+   "perfect": true,
+   "problems": []
+  },
+  {
+   "id": "B02",
+   "type": "question + confirmation (one piece)",
+   "perfect": false,
+   "problems": [
+    "receipt {} expected {\"burrata\":1}"
+   ]
+  },
+  {
+   "id": "B03",
+   "type": "question + confirmation",
+   "perfect": false,
+   "problems": [
+    "receipt {} expected {\"salmon_roll\":1}"
+   ]
+  },
+  {
+   "id": "B04",
+   "type": "question + confirmation (Dutch)",
+   "perfect": false,
+   "problems": [
+    "receipt {} expected {\"butter_chicken\":1}"
+   ]
+  },
+  {
+   "id": "C01",
+   "type": "sold out (rec 15)",
+   "perfect": false,
+   "problems": [
+    "receipt {\"gyoza\":2,\"fanta\":1,\"edamame\":1} expected {\"fanta\":1,\"edamame\":1}"
+   ]
+  },
+  {
+   "id": "C02",
+   "type": "sold out (rec 20)",
+   "perfect": true,
+   "problems": []
+  },
+  {
+   "id": "C03",
+   "type": "sold out (rec 37)",
+   "perfect": true,
+   "problems": []
+  },
+  {
+   "id": "C04",
+   "type": "sold out said first",
+   "perfect": true,
+   "problems": []
+  },
+  {
+   "id": "D01",
+   "type": "guest question is not an order",
+   "perfect": true,
+   "problems": []
+  },
+  {
+   "id": "D02",
+   "type": "guest question is not an order",
+   "perfect": true,
+   "problems": []
+  },
+  {
+   "id": "D03",
+   "type": "question about something not on the menu",
+   "perfect": true,
+   "problems": []
+  },
+  {
+   "id": "D04",
+   "type": "question only",
+   "perfect": true,
+   "problems": []
+  },
+  {
+   "id": "E01",
+   "type": "no waiter text in the notes (rec 5)",
+   "perfect": true,
+   "problems": []
+  },
+  {
+   "id": "E02",
+   "type": "no waiter text in the notes (rec 12)",
+   "perfect": false,
+   "problems": [
+    "note filled: “with the drinks”"
+   ]
+  },
+  {
+   "id": "E03",
+   "type": "no waiter text in the notes (rec 25)",
+   "perfect": false,
+   "problems": [
+    "note filled: “but you know that one is with anchovies, right”"
+   ]
+  },
+  {
+   "id": "E04",
+   "type": "no waiter text in the notes (rec 29)",
+   "perfect": true,
+   "problems": []
+  },
+  {
+   "id": "F01",
+   "type": "word cut in two pieces",
+   "perfect": false,
+   "problems": [
+    "receipt {} expected {\"buddha\":1,\"mint_tea\":1}"
+   ]
+  },
+  {
+   "id": "F02",
+   "type": "word cut in two pieces",
+   "perfect": false,
+   "problems": [
+    "receipt {} expected {\"bitterballen\":1}"
+   ]
+  },
+  {
+   "id": "F03",
+   "type": "word cut in two pieces",
+   "perfect": false,
+   "problems": [
+    "receipt {} expected {\"cappuccino\":2}"
+   ]
+  },
+  {
+   "id": "F04",
+   "type": "word cut in two pieces",
+   "perfect": false,
+   "problems": [
+    "receipt {} expected {\"edamame\":1}"
+   ]
+  },
+  {
+   "id": "G01",
+   "type": "sound-alike: buffet",
+   "perfect": false,
+   "problems": [
+    "receipt {} expected {\"bavette\":1}"
+   ]
+  },
+  {
+   "id": "G02",
+   "type": "sound-alike: truffle rice",
+   "perfect": false,
+   "problems": [
+    "receipt {\"burger\":1} expected {\"burger\":1,\"truffle_fries\":1}"
+   ]
+  },
+  {
+   "id": "G03",
+   "type": "sound-alike: steak the tire / attire",
+   "perfect": false,
+   "problems": [
+    "receipt {\"bavette\":1} expected {\"steak_tartare\":2}"
+   ]
+  },
+  {
+   "id": "G04",
+   "type": "sound-alike: cornstar",
+   "perfect": false,
+   "problems": [
+    "receipt {} expected {\"pornstar\":2}"
+   ]
+  },
+  {
+   "id": "G05",
+   "type": "sound-alike: not chose",
+   "perfect": false,
+   "problems": [
+    "receipt {} expected {\"nachos\":1}"
+   ]
+  },
+  {
+   "id": "G06",
+   "type": "sound-alike: fonta",
+   "perfect": false,
+   "problems": [
+    "receipt {\"cola\":1} expected {\"fanta\":1,\"cola\":1}"
+   ]
+  },
+  {
+   "id": "G07",
+   "type": "sound-alike: lots of macchiato",
+   "perfect": false,
+   "problems": [
+    "receipt {} expected {\"latte\":2}"
+   ]
+  },
+  {
+   "id": "G08",
+   "type": "sound-alike: peanovico / pinotricho",
+   "perfect": false,
+   "problems": [
+    "receipt {\"pinot_grigio_g\":1} expected {\"pinot_grigio_g\":2}"
+   ]
+  },
+  {
+   "id": "G09",
+   "type": "sound-alike: side sell it",
+   "perfect": false,
+   "problems": [
+    "receipt {\"burger\":1} expected {\"burger\":1,\"side_salad\":1}"
+   ]
+  },
+  {
+   "id": "G10",
+   "type": "sound-alike: nut spicy",
+   "perfect": false,
+   "problems": [
+    "salmon_roll misses Not spicy (has {} Spicy)"
+   ]
+  },
+  {
+   "id": "H01",
+   "type": "allergy: without nuts marks the table (rec 35)",
+   "perfect": false,
+   "problems": [
+    "allergies [] expected [\"nuts\"]"
+   ]
+  },
+  {
+   "id": "H02",
+   "type": "allergy: shellfish (rec 30)",
+   "perfect": true,
+   "problems": []
+  },
+  {
+   "id": "H03",
+   "type": "vegetarian (rec 30)",
+   "perfect": true,
+   "problems": []
+  },
+  {
+   "id": "H04",
+   "type": "allergy: cannot have shellfish",
+   "perfect": false,
+   "problems": [
+    "allergies [] expected [\"shellfish\"]"
+   ]
+  },
+  {
+   "id": "I01",
+   "type": "Dutch, waiter and guest in one piece",
+   "perfect": false,
+   "problems": [
+    "receipt {} expected {\"peroni\":1,\"bavette\":1,\"verdejo_g\":1}"
+   ]
+  },
+  {
+   "id": "I02",
+   "type": "Dutch read-back",
+   "perfect": true,
+   "problems": []
+  },
+  {
+   "id": "I03",
+   "type": "read-back changes a quantity",
+   "perfect": true,
+   "problems": []
+  },
+  {
+   "id": "I04",
+   "type": "waiter suggests, guest says yes",
+   "perfect": true,
+   "problems": []
+  },
+  {
+   "id": "I05",
+   "type": "waiter suggests, guest says no",
+   "perfect": true,
+   "problems": []
+  },
+  {
+   "id": "I06",
+   "type": "not on the menu, then a choice",
+   "perfect": false,
+   "problems": [
+    "receipt {\"pasta\":1} expected {\"butter_chicken\":1,\"pasta\":1}"
+   ]
+  },
+  {
+   "id": "I07",
+   "type": "thinking out loud",
+   "perfect": false,
+   "problems": [
+    "receipt {} expected {\"tiramisu\":1}"
+   ]
+  },
+  {
+   "id": "I08",
+   "type": "change of mind",
+   "perfect": true,
+   "problems": []
+  }
+ ],
+ "scenarios": [
+  {
+   "title": "Allergy at the table",
+   "receipt": [
+    "1× Bavette steak (Medium rare)",
+    "1× Edamame",
+    "1× Gyoza (To share · extra plates)"
+   ],
+   "allergies": [
+    "gluten"
+   ]
+  },
+  {
+   "title": "Waiter lists the wines",
+   "receipt": [
+    "1× Cava",
+    "1× Tempranillo · house red"
+   ],
+   "allergies": []
+  },
+  {
+   "title": "Not on the menu",
+   "receipt": [
+    "1× Pasta al tartufo"
+   ],
+   "allergies": []
+  },
+  {
+   "title": "Change of mind",
+   "receipt": [
+    "1× Pinot Grigio",
+    "2× Coca-Cola"
+   ],
+   "allergies": []
+  },
+  {
+   "title": "Can’t decide",
+   "receipt": [
+    "1× Latte macchiato"
+   ],
+   "allergies": []
+  },
+  {
+   "title": "Four languages",
+   "receipt": [
+    "1× Coca-Cola Zero (No ice)",
+    "1× Hot chocolate (Whipped cream)",
+    "1× House rosé",
+    "2× IJwit"
+   ],
+   "allergies": []
+  },
+  {
+   "title": "Main course & notes",
+   "receipt": [
+    "1× Fresh mint tea “with a slice of orange”",
+    "1× Yellow lentil soup (Main course)"
+   ],
+   "allergies": []
+  },
+  {
+   "title": "Burgers & extras",
+   "receipt": [
+    "1× Beef burger (Medium)",
+    "1× Beef burger (Well done)",
+    "1× Coca-Cola",
+    "1× Coca-Cola (No ice)",
+    "1× Side salad (Dressing on the side)"
+   ],
+   "allergies": []
+  },
+  {
+   "title": "Glass or bottle",
+   "receipt": [
+    "1× Malbec · bottle"
+   ],
+   "allergies": []
+  },
+  {
+   "title": "Waiter recommends",
+   "receipt": [
+    "1× Tuna tartare",
+    "1× Tuna tartare"
+   ],
+   "allergies": []
+  },
+  {
+   "title": "Dessert later",
+   "receipt": [
+    "1× Dame blanche",
+    "2× Cappuccino (Oat milk)",
+    "2× Tiramisu"
+   ],
+   "allergies": []
+  },
+  {
+   "title": "Misheard words",
+   "receipt": [
+    "1× Tuna steak (Medium rare)"
+   ],
+   "allergies": []
+  }
+ ]
+}
