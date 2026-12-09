@@ -108,6 +108,13 @@ html.kx-on .kitchen .k-head,html.kx-on .kitchen .k-foot{display:none}
 html.kx-on .kds.kx{height:100vh;border:0;border-radius:0;overflow:auto}
 html.kx-on .kds.kx .kx-body{grid-template-columns:260px minmax(0,1fr);align-items:start}
 html.kx-on .kds.kx .kx-rail{grid-template-columns:1fr}
+
+.opt.heard-mod{background:#FFF3D6;border-color:#E0A100;color:#5C3D00}
+.sheet h4 .req.soft,h4 .req.soft{background:transparent!important;color:#8A8378!important;border:0;font-weight:600;text-transform:none;letter-spacing:0}
+#grid .tile{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.voice-log{margin:6px 0 0;padding:10px;border-radius:8px;background:#141312;color:#E6DFD2;font:12px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;max-height:220px;overflow:auto}
+.kx-ad h4{display:flex;justify-content:space-between;align-items:center}.kx-ad h4 b{font-family:"Sora",sans-serif;font-size:13px;color:#141312;background:#E6DFD2;border-radius:999px;padding:1px 8px;letter-spacing:0}
+.kx-coming{margin:8px 0 0;padding-top:8px;border-top:1px dashed #D3CABB;font-size:12.5px;font-weight:700;color:#8A5A00}
 </style></head><body>
 <title>Eyes Up Handheld</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2185,7 +2192,7 @@ body.hh-page .page{padding-bottom:96px}
       </div>
       <div class="kx-body" id="kdsBody"></div>
     </div>
-    <p class="k-foot"><b>R3 kitchen screen.</b> Left: <b>all day</b>, everything still to make, added up, with the exceptions written out (kitchen and bar apart). One ticket per course and per drinks round, oldest first. The minutes are colour-coded against the limit. <span class="k-old">One ticket per course and per drinks round, oldest first, with the table, the time it was ordered, the waiter and the guest’s name. The line on top shows the age against the time limit (drinks 8, starters 20, mains 30, desserts 10 minutes): green, then amber, then red. Tap a dish when it is done, or <b>Done</b> for the whole ticket: it leaves the screen and the handheld shows <b>Done ✓</b>. <b>Recall</b> brings the last one back. Courses on hold wait at the bottom until the waiter presses <b>Next course</b>.</span></p>
+    <p class="k-foot"><b>R3 kitchen screen.</b> Left: <b>all day</b> is the live total: everything still to make right now, added up, with the exceptions written out (kitchen and bar apart). A dish ticked done leaves the count straight away; courses on hold show underneath, not in the count. One ticket per course and per drinks round, oldest first. The minutes are colour-coded against the limit. <span class="k-old">One ticket per course and per drinks round, oldest first, with the table, the time it was ordered, the waiter and the guest’s name. The line on top shows the age against the time limit (drinks 8, starters 20, mains 30, desserts 10 minutes): green, then amber, then red. Tap a dish when it is done, or <b>Done</b> for the whole ticket: it leaves the screen and the handheld shows <b>Done ✓</b>. <b>Recall</b> brings the last one back. Courses on hold wait at the bottom until the waiter presses <b>Next course</b>.</span></p>
   </aside>
 
   <section class="clocksec foh" id="clockSec" aria-labelledby="clockTitle">
@@ -4409,7 +4416,7 @@ const MENU_DEF={
   ['rendang_sw','Rendang sandwich',14.25,'meat','rendang sandwich|rendang broodje|rendang',{opts:['bread'],has:['gluten'],w:['sambal','onion']}]],
  'starters':[
   ['burrata','Burrata verde',13.50,'veg','burrata verde|burrata|burratta|burata',{has:['lactose','nuts','gluten'],w:['pesto','bread']}],
-  ['ribeye_starter','Rib-eye starter',13.50,'meat','rib eye starter|ribeye starter|rib eye steak starter|ribeye steak starter|ribeye steak|rib eye steak|rib eye starters|ribeye|rib eye|rip eye|entrecote',{opts:['cook'],w:['chimichurri']}],
+  ['ribeye_starter','Rib-eye starter',13.50,'meat','rib eye starter|ribeye starter|rib eye steak starter|ribeye steak starter|ribeye steak|rib eye steak|rib eye starters|ribeye|rib eye|rip eye|entrecote',{opts:[],d:'Always served rare',w:['chimichurri']}],
   ['steak_tartare','Steak tartare',14.75,'meat','steak tartare|steak tartar|steak tartaar|beef tartare|tartaar|tartare',{has:['egg','gluten'],w:['egg yolk','capers','bread','croutons']}],
   ['tuna_tartare','Tuna tartare',16.75,'fish','tuna tartare|tuna tartar|tonijn tartaar|tonijntartaar|tartare de thon|thunfischtatar',{has:['fish','soy','sesame'],w:['avocado','wasabi']}],
   ['salmon_roll','Spicy salmon roll',13.75,'fish','spicy salmon roll|salmon roll|spicy salmon|salmon rolls|zalm roll',{has:['fish','sesame','soy'],w:['spicy mayo'],x:[['Not spicy',0]]}],
@@ -4425,7 +4432,7 @@ const MENU_DEF={
   ['mussels','Curry mussels',22.50,'fish','curry mussels|curry mosselen|mussels|mosselen|moules|muscheln',{has:['shellfish','lactose','gluten'],w:['fries','bread'],x:[['Extra bread',0]]}],
   ['caesar','Milanese Caesar',17.50,'poultry','milanese caesar|caesar salad|caesar|ceasar|caesar salade|seizer|caesars|cesar',{has:['gluten','egg','fish','lactose'],w:['croutons','anchovies','parmesan','dressing'],x:[['Dressing on the side',0]]}],
   ['buddha','Buddha bowl',16.50,'vegan','buddha bowl|boeddha bowl|buddha|buddha bowls|bouddha bowl',{has:['nuts','sesame','soy'],w:['nuts','dressing'],x:[['Dressing on the side',0],['Add chicken',3.5]]}],
-  ['burger','Beef burger',21.50,'meat','beef burger|burger|hamburger|burgers|cheeseburger|beef burgers',{opts:['cook','bread'],has:['gluten','lactose','egg'],w:['patty','beef','cheese','bacon','onion','tomato','sauce','pickles'],x:[['Extra cheese',1.5],['Extra bacon',1.5],['Fried egg',1.5]]}],
+  ['burger','Beef burger',21.50,'meat','beef burger|burger|hamburger|burgers|cheeseburger|beef burgers',{opts:['bread'],d:'Always well done (minced beef)',has:['gluten','lactose','egg'],w:['patty','beef','cheese','bacon','onion','tomato','sauce','pickles'],x:[['Extra cheese',1.5],['Extra bacon',1.5],['Fried egg',1.5]]}],
   ['corn_burger','Mexican corn burger',19.50,'veg','mexican corn burger|corn burger|veggie burger|vega burger|vegetarian burger|mais burger',{opts:['bread'],has:['gluten','lactose'],w:['patty','cheese','jalapeños','sauce'],x:[['Extra cheese',1.5]]}],
   ['panang','Vega panang curry',19.50,'vegan','vega panang curry|panang curry|panang|vegetarian curry|curry',{has:['nuts','soy'],w:['peanuts','coriander','rice'],x:[['Extra spicy',0],['Add chicken',3.5]]}],
   ['pasta','Pasta al tartufo',21.00,'veg','pasta al tartufo|truffle pasta|truffel pasta|pasta tartufo|pasta',{has:['gluten','lactose','egg'],w:['parmesan'],x:[['Extra truffle',3.5]]}]],
@@ -5695,7 +5702,7 @@ function renderReceipt(){
 function tileHTML(it,counts,short){
   const req=it.opts.some(g=>OPT[g].req);const col=GRP[it.grp]?GRP[it.grp][1]:'--line';const n=counts[it.id]||0;
   const lab=['beer','white','red','rose','bubbles','cocktail'].includes(it.grp);
-  return `<button type="button" class="tile${n?' has-dot':''}${lab?' lab':''}" style="--c:var(${col})" data-act="add" data-id="${it.id}"${req?' title="Opens a choice first"':''}><span class="t-name">${esc(short&&it.short?it.short:it.n)}${it.d?`<small class="t-desc">${esc(it.d)}</small>`:''}</span><span class="t-foot"><span class="t-price tnum">${GRP[it.grp]?`<i class="t-sq" title="${esc(GRP[it.grp][0])}"></i>`:''}${it.p.toFixed(2)}</span>${req?'<span class="t-opt" aria-label="has options">⋯</span>':''}</span>${n?`<span class="t-dot tnum" aria-label="${n} being added">${n}</span>`:''}</button>`;
+  return `<button type="button" class="tile${n?' has-dot':''}${lab?' lab':''}" style="--c:var(${col})" data-act="add" data-id="${it.id}" title="Tap to add · hold to add with changes"><span class="t-name">${esc(short&&it.short?it.short:it.n)}${it.d?`<small class="t-desc">${esc(it.d)}</small>`:''}</span><span class="t-foot"><span class="t-price tnum">${GRP[it.grp]?`<i class="t-sq" title="${esc(GRP[it.grp][0])}"></i>`:''}${it.p.toFixed(2)}</span>${req?'<span class="t-opt" aria-label="has options">⋯</span>':''}</span>${n?`<span class="t-dot tnum" aria-label="${n} being added">${n}</span>`:''}</button>`;
 }
 function folderHTML(act,v,label,items,counts){
   const n=items.reduce((s,it)=>s+(counts[it.id]||0),0);const grps=EU.uniq(items.map(it=>it.grp)).slice(0,5);
@@ -5755,6 +5762,8 @@ function addManual(mid,choices){
   const conf=EU.conflicts(target||l,t);const lt=EU.labelText(l);
   if(conf.length&&!target){state.shift.caught.blocked++;logEv('conflict',it.n+' contains '+conf.map(c=>A_LABEL[c.a].toLowerCase()).join(' and ')+', allergy at this table',t.id);}
 }
+function holdItem(mid){const t=T();if(!t)return;touch(t);const it=BYID[mid];const l=EU.newLine(it,1,'manual');t.lines.push(l);
+  render();ui.sheet={kind:'edit',id:l.id,temp:null};renderSheet();try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}}
 function tapItem(mid){
   const it=BYID[mid];const req=it.opts.filter(g=>OPT[g].req);
   if(req.length){ui.sheet={kind:'opts',mid,choices:{}};renderSheet();return;}
@@ -6043,12 +6052,14 @@ function renderSheet(){
     const modBtn=(lbl,p)=>`<button type="button" class="opt" data-act="tog-mod" data-l="${esc(lbl)}" data-p="${p||0}" aria-pressed="${hasMod(lbl)}">${esc(lbl)}${p?' +'+p.toFixed(2):''}</button>`;
     h=`<h3>${esc(it.n)}</h3>${it.d?`<p class="sheet-desc">${esc(it.d)}</p>`:''}<p class="sub">${live.st==='sent'?`Sent at ${hm(live.sentAt)}${live.by?' by '+esc(live.by):''}. Changes go to the ${food?'kitchen':'bar'} as an update.`:`${eur(it.p)} · ${esc(CAT[it.cat].label)}`}</p>`;
     for(const g of it.opts){const G2=OPT[g];h+=`<h4>${esc(G2.label)}${G2.req&&!l.opts[g]?'<span class="req">required</span>':''}</h4><div class="opts">${G2.ch.map(c=>{const d=EU.optDelta(it,g,c[0]);const on=(l.opts[g]||(!G2.req?'reg':null))===c[0];return `<button type="button" class="opt ${g==='cook'?'cook cook-'+c[0]:''}" data-act="ed-opt" data-g="${g}" data-v="${c[0]}" aria-pressed="${on}">${esc(c[1])}${d?' +'+d.toFixed(2):''}</button>`;}).join('')}</div>`;}
+    const known=new Set(it.w.map(w=>'No '+w).concat(it.x.map(x=>x[0])));const other=l.mods.filter(m=>!known.has(m.l));
+    if(other.length)h+=`<h4>Also heard <span class="req soft">tap to take off</span></h4><div class="opts">${other.map(m=>`<button type="button" class="opt heard-mod" data-act="tog-mod" data-l="${esc(m.l)}" data-p="${m.p||0}" aria-pressed="true">${esc(m.l)}${m.p?' +'+(+m.p).toFixed(2):''} ✕</button>`).join('')}</div>`;
     if(it.w.length)h+=`<h4>Comes with</h4><div class="opts">${it.w.map(w=>modBtn('No '+w)).join('')}</div>`;
     if(it.x.length)h+=`<h4>Add</h4><div class="opts">${it.x.map(x=>modBtn(x[0],x[1])).join('')}</div>`;
     const ra=EU.relevantAllergens(it);
     if(ra.length)h+=`<h4>Allergy${food?'':' (this drink contains)'}</h4><div class="opts">${ra.map(a=>`<button type="button" class="opt alg" data-act="ed-alg" data-v="${a}" aria-pressed="${l.alg.includes(a)}">${A_LABEL[a]}${it.has.includes(a)?' · in it':''}</button>`).join('')}</div>`;
     if(food)h+=`<h4>Course</h4><div class="opts">${FOOD_ORDER.map(c=>`<button type="button" class="opt course" data-act="ed-course" data-v="${c}" aria-pressed="${l.course===c}">${CO[c].label}</button>`).join('')}</div>`;
-    h+=`<h4>Anything else? Type it for the ${food?'kitchen':'bar'}</h4><input class="note" id="noteInput" type="text" value="${esc(l.note)}" placeholder="${food?'e.g. no foam on the sauce, cut in half':'e.g. with a slice of orange'}" aria-label="Note">`;
+    h+=`<h4>Anything else? Type it for the ${food?'kitchen':'bar'}</h4><input class="note" id="noteInput" type="text" value="${esc(l.note)}" placeholder="" aria-label="Anything else for the ${food?'kitchen':'bar'}">`;
     h+=live.st==='sent'?`<div class="sheet-actions"><button type="button" class="secondary" data-act="close-sheet">Cancel</button><button type="button" class="primary" data-act="ed-save">Save & send update</button></div>`
       :`<div class="sheet-actions"><button type="button" class="secondary" data-act="remove" data-id="${live.id}">Take off order</button><button type="button" class="primary" data-act="close-sheet">Done</button></div>`;
   }else if(s.kind==='name'){
@@ -6155,7 +6166,7 @@ function allDay(list){const m=new Map();
     const cf=EU.uniq(EU.conflicts(l,tk.t).map(c=>c.a)).filter(a=>!l.alg.includes(a));if(cf.length){const k3='⚠ '+cf.map(a=>A_LABEL[a].toLowerCase()).join(', ')+' allergy';e.a.set(k3,(e.a.get(k3)||0)+l.qty);}
     m.set(l.mid,e);}
   return [...m.values()].sort((a,b)=>b.q-a.q||a.n.localeCompare(b.n));}
-function allDayHTML(title,rows,empty){return `<section class="kx-ad"><h4>${title}</h4>${rows.length?rows.map(r=>`<div class="kx-adr"><b class="tnum">${r.q}</b><div><span>${esc(r.n)}</span>${[...r.a].map(([k,q])=>`<em class="alg">${q}× ${esc(k)}</em>`).join('')}${[...r.x].map(([k,q])=>`<em>${q}× ${esc(k)}</em>`).join('')}</div></div>`).join(''):`<p class="kx-empty">${empty}</p>`}</section>`;}
+function allDayHTML(title,rows,empty,coming){const tot=rows.reduce((s1,r1)=>s1+r1.q,0);return `<section class="kx-ad"><h4>${title}<b class="tnum">${tot}</b></h4>${rows.length?rows.map(r=>`<div class="kx-adr"><b class="tnum">${r.q}</b><div><span>${esc(r.n)}</span>${[...r.a].map(([k,q])=>`<em class="alg">${q}× ${esc(k)}</em>`).join('')}${[...r.x].map(([k,q])=>`<em>${q}× ${esc(k)}</em>`).join('')}</div></div>`).join(''):`<p class="kx-empty">${empty}</p>`}${coming&&coming.length?`<p class="kx-coming">On hold: ${coming.map(c=>c.q+'× '+esc(c.n)).join(' · ')}</p>`:''}</section>`;}
 function kxLine(l,tk,act){const it=BYID[l.mid];const isNew=tk.first&&l.sentAt>tk.first+1500;
   const conf=EU.conflicts(l,tk.t).filter(c=>!l.alg.includes(c.a));const dishAlg=l.alg;
   const chips=kxMods(l).map(m=>`<span class="kx-m">${esc(m)}</span>`).join('')+(dishAlg.length?`<span class="kx-m alg">No ${esc(dishAlg.map(a=>A_LABEL[a].toLowerCase()).join(', '))}</span>`:'')+(conf.length?`<span class="kx-m alg">⚠ contains ${esc(EU.uniq(conf.map(c=>A_LABEL[c.a].toLowerCase())).join(', '))}${l.ack?' · kept':''}</span>`:'');
@@ -6188,7 +6199,7 @@ function renderKitchen(){
   const lane=(title,list,empty)=>`<section class="kx-lane"><h3>${title}<span class="tnum">${list.length}</span></h3><div class="kx-grid">${list.length?list.map(kxTicket).join(''):`<p class="kx-empty">${empty}</p>`}</div></section>`;
   let main='';if(view!=='bar'){main+=lane('Kitchen',k,'No food cooking');if(held.length)main+=`<section class="kx-lane"><h3>On hold · waits for Next course<span class="tnum">${held.length}</span></h3><div class="kx-grid">${held.map(kxTicket).join('')}</div></section>`;}
   if(view!=='kitchen')main+=lane('Bar',b,'No drinks waiting');
-  let rail='';if(view!=='bar')rail+=allDayHTML('Kitchen · all day',allDay(k),'Nothing to make');if(view!=='kitchen')rail+=allDayHTML('Bar · all day',allDay(b),'Nothing to pour');
+  let rail='';if(view!=='bar')rail+=allDayHTML('Kitchen · all day',allDay(k),'Nothing to make',allDay(held.concat(k.filter(tk=>tk.next&&tk.next.length).map(tk=>({t:tk.t,ls:tk.next.flatMap(c=>EU.kitchenLines(tk.t,c))})))));if(view!=='kitchen')rail+=allDayHTML('Bar · all day',allDay(b),'Nothing to pour');
   const body=$('#kdsBody');body.innerHTML=`<aside class="kx-rail">${rail}</aside><div class="kx-main">${main}</div>`;body.dataset.view=view;
   const kd=$('#kds');kd.classList.toggle('wide',kd.clientWidth>=760);requestAnimationFrame(()=>kd.classList.toggle('wide',kd.clientWidth>=760));
   $('#kClock').textContent=hm(Date.now());
@@ -6661,6 +6672,7 @@ function renderDemo(){
    ${state.engine==='cloud'?`<div class="demo-row"><span>Cloud Whisper</span><div class="seg-ctl">${Object.entries(STT).map(([k,p])=>`<button type="button" data-act="stt-prov" data-v="${k}" aria-pressed="${(sttCfg().prov||'groq')===k}">${esc(p.name)}</button>`).join('')}</div><div class="stt-key"><input id="sttKey" type="password" autocomplete="off" spellcheck="false" placeholder="${sttCfg().key?'Key saved · paste to replace':'Paste API key'}" aria-label="API key"><button type="button" class="btn-s" data-act="stt-save">Save</button>${sttCfg().key?'<button type="button" class="btn-s" data-act="stt-clear">Remove</button>':''}</div>${sttCfg().key?'<small class="demo-note ok">Key saved on this device.</small>':`<small class="demo-note">Free key: console.groq.com › API keys. The key never leaves this device except to ${esc(STT[sttCfg().prov||'groq'].host)}.</small>`}</div>`:''}
    <div class="demo-row"${state.engine==='ai'?'':' hidden'}><span>Voice AI model</span><div class="seg-ctl">${modelList().map(([k,m])=>`<button type="button" data-act="model" data-v="${k}" aria-pressed="${state.model===k}">${m.label} · ${m.size.replace('about ','~')}</button>`).join('')}</div>${state.engine!=='ai'?'<small class="demo-note">Used when the voice engine is On-device AI.</small>':inFrame?'<small class="demo-note">Inside this preview the download can be blocked. It always works in the downloaded file opened in Chrome or Edge on the laptop.</small>':''}</div>
    <p class="engine-status">${status}</p>${pct!=null?`<div class="progress"><i style="width:${Math.min(100,pct)}%"></i></div>`:''}
+   <div class="hh-test"><h4>Voice log</h4><p>What the microphone and the AI did, newest last. Useful when a recording seems to do nothing.</p><pre class="voice-log" id="voiceLog">${esc((V.log||[]).join('\n'))||'Nothing yet'}</pre></div>
    <div class="hh-test"><h4>Listening test (30 recordings)</h4><p>Recording 1 → table 101, recording 2 → table 102, and so on. Play the recording, wait until it stops, do not confirm. When you are done, copy everything in one go and paste it in the test doc.</p><button type="button" class="btn-s" data-act="test-log">Copy test log (tables 101 and up)</button></div><div class="demo-actions"><button type="button" class="btn-s" data-act="fill-floor">Fill the floor with example tables</button>${state.engine==='ai'&&V.ai.st==='idle'?'<button type="button" class="btn-s" data-act="ai-load">Download voice AI now</button>':''}${state.engine==='ai'&&(V.ai.st==='error'||V.ai.st==='crashed')?'<button type="button" class="btn-s" data-act="ai-retry">Try again</button>':''}${ui.resetArm?'<button type="button" class="btn-s danger" data-act="reset-yes">Yes, start the demo again</button><button type="button" class="btn-s" data-act="reset-no">Keep</button>':'<button type="button" class="btn-s" data-act="reset">Reset the whole demo</button>'}</div>`;
 }
 
@@ -6755,7 +6767,8 @@ function aiFailed(msg){aiMark(false);const a=V.ai;a.st='error';a.err=/fetch|impo
   const n=a.queue.length;a.queue=[];ui.pending=[];renderDemo();setHint();if(T()&&state.screen==='table')renderTranscript();
   if(n||V.listening)toast('Voice AI could not load'+(n?'. '+pl(n,'recording was','recordings were')+' lost':'')+(SR?'. The mic now uses browser speech.':'.'));
 }
-function submitSegment(audio,rms){
+function vlog(x){V.log=(V.log||[]);V.log.push(hm(Date.now())+' '+x);if(V.log.length>14)V.log.shift();const el=document.getElementById('voiceLog');if(el)el.textContent=V.log.join('\n');}
+function submitSegment(audio,rms){vlog('heard a part · '+(audio.length/16000).toFixed(1)+' s');
   const id=V.ai.nextId++;const tableId=state.cur;const cloud=V.mode==='cloud';
   V.ai.queue.push({id,audio,rms,tableId,time:Date.now(),cloud});
   ui.pending.push({id,table:tableId,st:cloud||V.ai.st==='ready'?'queued':'wait'});
@@ -6767,14 +6780,22 @@ function pump(){
   const a=V.ai;if(a.busy||!a.queue.length)return;
   const job=a.queue[0];if(!job.cloud&&a.st!=='ready')return;
   a.busy=true;const p=ui.pending.find(x=>x.id===job.id);if(p)p.st='working';
+  /* watchdog: a job that never comes back (the phone killed the AI, or it hangs) must not block every recording after it */
+  clearTimeout(a.jobT);const lim=Math.max(25000,(job.audio.length/16000)*9000);const jid=job.id;job.tries=(job.tries||0)+1;
+  a.jobT=setTimeout(()=>jobStuck(jid),lim);setHint();
   if(state.screen==='table')renderTranscript();
   if(job.cloud){cloudRun(job).then(r=>onAIResult(Object.assign({id:job.id},r))).catch(err=>onAIResult({id:job.id,error:String(err&&err.message||err)}));return;}
   if(V.mock){Promise.resolve(V.mock(job.audio,job)).then(r=>onAIResult(Object.assign({id:job.id},r||{text:''}))).catch(err=>onAIResult({id:job.id,error:String(err)}));return;}
   const lang=state.lang==='en'?'en':'auto';
   if(a.where==='main')a.send({type:'run',id:job.id,audio:job.audio,lang,prompt:asrHint()});else a.send({type:'run',id:job.id,audio:job.audio,lang,prompt:asrHint()},[job.audio.buffer]);
 }
+function jobStuck(id){const a=V.ai;if(!a.busy)return;const job=a.queue.find(j=>j.id===id);if(!job)return;vlog('writing down took too long');
+  if(job.cloud||V.mock){onAIResult({id,error:'it took too long'});return;}
+  try{a.worker&&a.worker.terminate();}catch(e){}a.worker=null;a.busy=false;a.st='idle';a.restarts=(a.restarts||0)+1;
+  if(a.restarts>2||job.tries>1){a.restarts=0;aiFailed('the voice AI stopped responding');if(SR){state.engine='browser';save();toast('Switched to browser speech, so the next order is heard straight away');}return;}
+  toast('Voice AI restarted · writing it down again');ensureAI();}
 function onAIResult(m){
-  const a=V.ai;a.busy=false;const qi=a.queue.findIndex(j=>j.id===m.id);const job=qi>=0?a.queue.splice(qi,1)[0]:null;
+  const a=V.ai;a.busy=false;clearTimeout(a.jobT);if(!m.error)a.restarts=0;vlog(m.error?'could not write down: '+m.error:'written down: “'+String(m.text||'').slice(0,40)+'”');const qi=a.queue.findIndex(j=>j.id===m.id);const job=qi>=0?a.queue.splice(qi,1)[0]:null;
   ui.pending=ui.pending.filter(p=>p.id!==m.id);
   if(job&&!m.error)handleVoiceTurn(job.tableId,m.text||'',m.lang||null,job.rms,job.time);
   else if(m.error)toast('Could not write that down: '+m.error);
@@ -6821,7 +6842,7 @@ async function capStart(retry){
   capReset(c);c.on=true;
   /* watchdog: no audio frames at all → the microphone is stuck; open the stream again on the same audio context */
   const seen=c;setTimeout(()=>{if(!V.listening||V.cap!==seen||!seen.on||seen.frames>0||retry)return;
-    micReopen(seen).then(()=>{capReset(seen);seen.on=true;}).catch(()=>{});},1200);
+    vlog('no sound from the microphone · reopening it');micReopen(seen).then(()=>{capReset(seen);seen.on=true;}).catch(()=>{});},1200);
 }
 function micReopen(c){try{c.node.disconnect();c.src.disconnect();}catch(e){}c.stream.getTracks().forEach(t=>t.stop());
   return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}}).then(stream=>{
@@ -6832,7 +6853,7 @@ function micRelease(){const c=V.cap;V.cap=null;if(!c)return;c.on=false;try{c.nod
 /* after log-in: ask for the microphone now, once, and start loading the voice AI */
 function hhPrime(){
   if(state.engine==='ai'&&!inFrame&&V.ai.st==='idle')ensureAI();
-  if(state.engine!=='browser'&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&!inFrame)micOpen().catch(()=>{});
+  if(state.engine!=='browser'&&!(state.engine==='ai'&&['error','crashed'].includes(V.ai.st))&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&!inFrame)micOpen().catch(()=>{});
 }
 window.addEventListener('pagehide',()=>micRelease());
 function onFrame(c,buf){
@@ -6884,6 +6905,7 @@ async function cloudRun(job){
 /* browser speech: one language at a time, switches when the text sounds like another language */
 function bsStart(){
   if(V.rec){try{V.rec.onend=null;V.rec.abort();}catch(e){}V.rec=null;}
+  if(V.cap)micRelease();V.bsStartAt=Date.now();
   if(state.lang==='en')V.bsLang='en';
   const r=new SR();r.lang=LOCALE[V.bsLang];r.continuous=true;r.interimResults=true;r.maxAlternatives=1;V.rec=r;V.bsErr=null;
   r.onresult=ev=>{let interim='';for(let i=ev.resultIndex;i<ev.results.length;i++){const res=ev.results[i];
@@ -6892,6 +6914,9 @@ function bsStart(){
     ui.live=interim;if(state.screen==='table'){renderTranscript();scrollTranscript();}};
   r.onerror=ev=>{V.bsErr=ev.error;};
   r.onend=()=>{V.rec=null;if(V.bsSwitch&&V.listening){V.bsSwitch=false;try{bsStart();}catch(e){}return;}V.bsSwitch=false;ui.live='';
+    if(V.listening&&!V.userStop&&!V.bsErr){const quick=Date.now()-V.bsStartAt<1500;V.bsRestarts=quick?(V.bsRestarts||0)+1:0;
+      if(V.bsRestarts<3){vlog('browser speech paused · listening again');try{bsStart();return;}catch(e){}}}
+    V.userStop=false;
     if(V.bsErr&&!['aborted','no-speech'].includes(V.bsErr))micMsg(V.bsErr);V.bsErr=null;setListening(false);};
   r.start();
 }
@@ -6907,7 +6932,9 @@ function setHint(){
   const el=$('#micHint');if(!el)return;
   if(hintMsg){el.innerHTML=esc(hintMsg);el.classList.add('warn');return;}
   el.classList.remove('warn');
-  if(V.listening){el.innerHTML=V.latched?'<b>Listening</b> · tap the mic when the table is done':'<b>Listening</b> · tap the mic when the table is done';return;}
+  const qn=V.ai.queue.length;
+  if(V.listening){el.innerHTML='<b>Listening</b> · tap the mic when the table is done'+(qn?` · writing down ${qn}…`:'');return;}
+  if(qn){el.innerHTML=`Writing it down… <b>${qn}</b> part${qn>1?'s':''} left`;return;}
   if(state.engine==='cloud'){const c=sttCfg();el.innerHTML=c.key?'Tap to listen · cloud Whisper':'Cloud Whisper needs a key · Demo page › Demo controls';return;}
   if(state.engine==='browser'&&SR){el.innerHTML='Tap to listen · tap again to stop';return;}
   if(state.engine==='ai'){const a=V.ai;
@@ -6915,26 +6942,27 @@ function setHint(){
   el.innerHTML=SR?'Tap to listen · browser speech':'No speech recognition in this browser · type or tap';
 }
 async function micStart(){
-  if(V.listening)return;
+  if(V.listening)return;V.userStop=false;V.bsRestarts=0;
   let mode=state.engine;
   if(mode==='cloud'&&!sttCfg().key){micMsg('nokey');return;}
   if(mode==='ai'&&(V.ai.st==='error'||V.ai.st==='crashed'))mode=SR?'browser':null;
   if(mode==='browser'&&!SR){micMsg('nosr');return;}
   if(!mode){micMsg('nosr');return;}
   V.mode=mode;
+  if(V.cap&&V.cap.ctx&&V.cap.ctx.state!=='running'&&(mode==='ai'||mode==='cloud')){try{V.cap.ctx.resume();}catch(e){}}
   if(mode==='ai'||mode==='cloud'){
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){micMsg('audio-capture');V.mode=null;return;}
     if(mode==='ai')ensureAI();
-    setListening(true);
+    setListening(true);vlog('listen · '+(mode==='ai'?'on-device AI'+(V.ai.st!=='ready'?' ('+V.ai.st+')':''):'cloud'));
     try{await capStart();if(!V.listening)capStop();}
     catch(err){setListening(false);micMsg(err&&err.name||'blocked');}
   }else{
-    setListening(true);
+    setListening(true);vlog('listen · browser speech');
     try{bsStart();}catch(err){setListening(false);micMsg('blocked');}
   }
 }
 function micStop(){
-  if(!V.listening)return;
+  if(!V.listening)return;V.userStop=true;vlog('stop');
   if(V.mode==='ai'||V.mode==='cloud'){capStop();setListening(false);}
   else if(V.rec){try{V.rec.stop();}catch(e){setListening(false);}}
   else setListening(false);
@@ -7041,7 +7069,16 @@ function updateCash(){
   const out=$('#changeOut');if(out){out.textContent=ok?eur(rec-due):'–';out.parentNode.classList.toggle('dim',!ok);}
   const b=$('#cashDone');if(b)b.disabled=!ok;
 }
+(function(){let tm=null,sx=0,sy=0,tile=null;
+  const clear=()=>{clearTimeout(tm);tm=null;tile=null;};
+  document.addEventListener('pointerdown',e=>{ui.lpUntil=0;const b=e.target.closest('#grid .tile[data-act="add"]');if(!b)return;tile=b;sx=e.clientX;sy=e.clientY;
+    tm=setTimeout(()=>{const id=tile&&tile.dataset.id;clear();if(!id)return;ui.lpUntil=Date.now()+900;holdItem(id);},480);},{passive:true});
+  document.addEventListener('pointermove',e=>{if(tm&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10))clear();},{passive:true});
+  ['pointerup','pointercancel','scroll'].forEach(ev=>document.addEventListener(ev,()=>{if(tm)clear();},true));
+  document.addEventListener('contextmenu',e=>{if(e.target.closest('#grid .tile'))e.preventDefault();});
+})();
 document.addEventListener('click',e=>{
+  if(ui.lpUntil&&Date.now()<ui.lpUntil&&e.target.closest('#grid .tile')){ui.lpUntil=0;e.preventDefault();return;}
   const tabBtn=e.target.closest('.tab');const b=e.target.closest('[data-act]');
   if(tabBtn&&!b){state.tab=tabBtn.dataset.tab;render();if(state.tab==='transcript')scrollTranscript();return;}
   if(!b||b.disabled)return;
@@ -8257,7 +8294,7 @@ window.addEventListener('scroll',hhFit,{passive:true});
 document.addEventListener('focusout',()=>setTimeout(hhFit,80));
 window.addEventListener('orientationchange',()=>setTimeout(hhFit,300));
 hhFit();
-window.__eu={get state(){return state;},V,ui,T,BYID,EU,ensureTable,renderKitchen,renderTable};
+window.__eu={get state(){return state;},V,ui,T,BYID,EU,ensureTable,renderKitchen,renderTable,renderSheet,render};
 if(mqMob.addEventListener)mqMob.addEventListener('change',()=>hhMode(ui.hh));else if(mqMob.addListener)mqMob.addListener(()=>hhMode(ui.hh));
 /* installed on the home screen it works like an app; the page also keeps working offline */
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!inFrame){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
