@@ -5581,13 +5581,14 @@ function renderDock(){
 /* desirability round 1: 9 of 10 accept that the waiter's read-back corrects the receipt, "if it shows what changed";
    5 want to check the whole receipt at once, 5 item by item. */
 function lineSnap(t){const m={};for(const l of t.lines)if(l.st==='draft')m[l.id]={mid:l.mid,qty:l.qty,lab:EU.labelText(l)||''};return m;}
+function labDropped(b,a){const A=new Set(String(a||'').split(/\s*,\s*/).filter(Boolean));return String(b||'').split(/\s*,\s*/).filter(Boolean).some(x=>!A.has(x));}
 function trackTurn(t,fn){if(!t)return fn();const before=lineSnap(t);const copy=JSON.parse(JSON.stringify(t.lines));const nT=t.turns.length;
   const res=fn();const after=lineSnap(t);const ch=[];const ids=[];
   /* R3.1 (Kik, 8 Dec): new items are not a change. Only a correction counts: a quantity or choice that changes on an item
      that was already there, an item taken off, or a swap ("cappuccino… no, a latte"). */
   for(const [id,a] of Object.entries(after)){const b=before[id];if(!b)continue;const n=BYID[a.mid].short||BYID[a.mid].n;
     if(b.qty!==a.qty){ch.push({k:'qty',x:n+' '+b.qty+' → '+a.qty});ids.push(id);}
-    else if(b.lab!==a.lab){ch.push({k:'lab',x:n+': '+(a.lab||'plain')});ids.push(id);}}
+    else if(b.lab!==a.lab&&labDropped(b.lab,a.lab)){ch.push({k:'lab',x:n+': '+(a.lab||'plain')});ids.push(id);}}
   for(const [id,b] of Object.entries(before))if(!after[id])ch.push({k:'rm',x:'− '+(BYID[b.mid].short||BYID[b.mid].n)});
   for(const tu of t.turns.slice(nT))for(const r of (tu.res||[]))if(r.k==='swap'&&!ch.some(c=>c.x===r.x)){const from=String(r.x).split(' → ')[0];for(let i=ch.length-1;i>=0;i--)if(ch[i].k==='rm'&&ch[i].x==='− '+from)ch.splice(i,1);ch.push({k:'swap',x:r.x});}
   if(ch.length){ui.changed={table:t.id,ids,time:Date.now()};for(const id of ids)ui.ticked.delete(id);ui.rbChange={table:t.id,ch,snap:copy,time:Date.now()};}
