@@ -19,7 +19,15 @@ mark.w-item{border-radius:7px;padding:0 4px}
 .line.has-tick{grid-template-columns:auto minmax(0,1fr) auto}
 .line .tick{width:34px;height:34px;border-radius:50%;border:2px solid var(--line-2,#C9C5BC);background:#fff;color:#fff;font-weight:900;font-size:17px;display:grid;place-items:center;align-self:center}
 .line .tick.on{background:#1E8E3E;border-color:#1E8E3E}
-.line.ticked .ln-main{opacity:.7}
+.line .tick-pair{display:flex;gap:6px;align-self:center}
+.line .tick-pair .tick{width:36px;height:36px;font-size:18px;background:#fff}
+.line .tick.ok{color:#1E8E3E;border-color:#1E8E3E}
+.line .tick.ok.on{background:#1E8E3E;color:#fff}
+.line .tick.no{color:#C62828;border-color:#C62828}
+.line .tick.no.on{background:#C62828;color:#fff}
+.line.ticked .ln-main{opacity:.85}
+.line.rejected .ln-main,.line.rejected .ln-side{opacity:.45}
+.line.rejected .ln-name{text-decoration:line-through}
 .ck-mode{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-3);font-weight:700}
 .ck-mode span{margin-right:2px;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
 .ck-mode button{height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;color:var(--ink-2)}
@@ -360,7 +368,7 @@ mark{color:inherit;background:transparent}
 .auto-lang div{display:flex;gap:3px}
 .auto-lang i{font-style:normal;font-size:11px;font-weight:800;padding:2px 5px;border-radius:5px;background:var(--surface-2);color:var(--ink-3);border:1px solid var(--line)}
 .auto-lang i.on{background:var(--mint-bg);color:var(--mint-ink);border-color:var(--mint)}
-.mic{position:relative;width:72px;height:72px;border-radius:50%;background:var(--cta);color:var(--cta-ink);display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .12s}
+.mic{position:relative;width:72px;height:72px;border-radius:50%;background:var(--cta);color:var(--cta-ink);display:grid;place-items:center;touch-action:manipulation;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .12s}
 .mic:active{transform:scale(.96)}
 .mic::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--mint);opacity:0;transform:scale(calc(1 + var(--lvl,0)*.25))}
 .is-listening .mic{background:var(--mint);color:#fff}
@@ -4432,7 +4440,7 @@ const MENU_DEF={
   ['mussels','Curry mussels',22.50,'fish','curry mussels|curry mosselen|mussels|mosselen|moules|muscheln',{has:['shellfish','lactose','gluten'],w:['fries','bread'],x:[['Extra bread',0]]}],
   ['caesar','Milanese Caesar',17.50,'poultry','milanese caesar|caesar salad|caesar|ceasar|caesar salade|seizer|caesars|cesar',{has:['gluten','egg','fish','lactose'],w:['croutons','anchovies','parmesan','dressing'],x:[['Dressing on the side',0]]}],
   ['buddha','Buddha bowl',16.50,'vegan','buddha bowl|boeddha bowl|buddha|buddha bowls|bouddha bowl',{has:['nuts','sesame','soy'],w:['nuts','dressing'],x:[['Dressing on the side',0],['Add chicken',3.5]]}],
-  ['burger','Beef burger',21.50,'meat','beef burger|burger|hamburger|burgers|cheeseburger|beef burgers',{opts:['bread'],d:'Always well done (minced beef)',has:['gluten','lactose','egg'],w:['patty','beef','cheese','bacon','onion','tomato','sauce','pickles'],x:[['Extra cheese',1.5],['Extra bacon',1.5],['Fried egg',1.5]]}],
+  ['burger','Beef burger',21.50,'meat','beef burger|burger|hamburger|burgers|cheeseburger|beef burgers',{opts:['bread'],has:['gluten','lactose','egg'],w:['patty','beef','cheese','bacon','onion','tomato','sauce','pickles'],x:[['Extra cheese',1.5],['Extra bacon',1.5],['Fried egg',1.5]]}],
   ['corn_burger','Mexican corn burger',19.50,'veg','mexican corn burger|corn burger|veggie burger|vega burger|vegetarian burger|mais burger',{opts:['bread'],has:['gluten','lactose'],w:['patty','cheese','jalapeños','sauce'],x:[['Extra cheese',1.5]]}],
   ['panang','Vega panang curry',19.50,'vegan','vega panang curry|panang curry|panang|vegetarian curry|curry',{has:['nuts','soy'],w:['peanuts','coriander','rice'],x:[['Extra spicy',0],['Add chicken',3.5]]}],
   ['pasta','Pasta al tartufo',21.00,'veg','pasta al tartufo|truffle pasta|truffel pasta|pasta tartufo|pasta',{has:['gluten','lactose','egg'],w:['parmesan'],x:[['Extra truffle',3.5]]}]],
@@ -4528,6 +4536,11 @@ const SOUND_R3={pornstar:'cornstar martini|cornstar martinis|cornstar martinez|c
  reypenaer:'old cheese mama|old cheese reipenaar|old cheese rypenaer',
  kids_kroket:'kids croquette|kids kroket'};
 for(const [k,v] of Object.entries(SOUND_R3))SOUND[k]=SOUND[k]?SOUND[k]+'|'+v:v;
+/* R3.3 accents: how guests with a French, Spanish, Italian or Dutch accent are often written down */
+const SOUND_R33={cola:'coca|un coca|coka|koka',ijwit:'ei wit|eiwit|ay wit|eye wit|ij wit|ice white',cappuccino:'kapuchino|capuchino|kapoetsjino|cappuchino|capucino',
+  espresso:'expresso|ekspresso',latte:'late makiato|latte makiato|latte macchiatto|lat macchiato',aperol:'aperol sprits|aperol spriz|aperol spritsch|aperol sprit',
+  mojito:'mohito|mojitos|mohitos',flat_white:'flat wite|flat wait|flatwhite'};
+for(const [k,v] of Object.entries(SOUND_R33))SOUND[k]=SOUND[k]?SOUND[k]+'|'+v:v;
 for(const w of WINES){if(SOUND[w[0]])w[5]+='|'+SOUND[w[0]];}
 const MENU=[];const BYID={};
 function addItem(cat,sub,[id,n,p,grp,a,x]){const it=Object.assign({id,n,p,grp,cat,sub:sub||null,a:a?a.split('|'):[],opts:[],has:[],w:[],x:[]},x||{});MENU.push(it);BYID[id]=it;return it;}
@@ -4611,6 +4624,8 @@ function optLabel(gk,cid){const c=optChoice(gk,cid);return c?c[1]:cid;}
 const C=s=>s.split('|').map(p=>p.trim().split(' ').map(norm).filter(Boolean)).filter(a=>a.length);
 const S=s=>new Set(s.split(/\s+/).map(norm).filter(Boolean));
 const NUMW={a:1,an:1,one:1,een:1,two:2,twee:2,three:3,drie:3,four:4,vier:4,five:5,vijf:5,six:6,zes:6,seven:7,zeven:7,eight:8,acht:8,nine:9,negen:9,ten:10,tien:10,eleven:11,elf:11,twelve:12,twaalf:12,another:1,both:2,un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,sept:7,huit:8,neuf:9,dix:10,douze:12,ein:1,eine:1,einen:1,einem:1,zwei:2,drei:3,funf:5,sechs:6,sieben:7,neun:9,zehn:10,zwolf:12,couple:2};
+/* R3.3 accents: three said as "tree"/"sree", five as "fife", six as "seex" (only words that mean nothing else at a table) */
+Object.assign(NUMW,{tree:3,sree:3,tri:3,srie:3,fife:5,fief:5,faif:5,tu:2,sixs:6,seex:6,siks:6,eit:8,sevven:7});
 const SOFTNUM=S('a an another both een un une ein eine einen einem couple');
 function numOf(w,strict){if(!w)return null;if(/^\d{1,3}$/.test(w))return +w;const m=w.match(/^(\d{1,2})x$/)||w.match(/^x(\d{1,2})$/);if(m)return +m[1];if(strict&&SOFTNUM.has(w))return null;return NUMW[w]!==undefined?NUMW[w]:null;}
 const ARTICLES=S('a an the de het een le la les l un une des du d der die das den dem ein eine einen einem some wat');
@@ -4761,12 +4776,15 @@ function tokenize(text){
 }
 const hasC=(s,list)=>list.some(c=>s.includes(' '+c.join(' ')+' '));
 const startsC=(s,list)=>list.some(c=>s.startsWith(' '+c.join(' ')+' '));
-function guessSpeaker(toks,text,rms,t){
+function guessSpeaker(toks,text,rms,t,vf){
   const s=' '+toks.map(x=>x.n).filter(Boolean).join(' ')+' ';
   let w=0,g=0;let s2=s;for(const c of OFFER.concat(WGREET))s2=s2.split(' '+c.join(' ')+' ').join(' # ');
   if(hasC(s,OFFER))w+=2;if(hasC(s,WGREET))w+=2;if(hasC(s,LISTING)&&!hasC(s2,DECIDE))w+=2;if(hasC(s,SOLDOUT))w+=1.5;if(startsC(s,READBACK))w+=1;
   if(hasC(s2,DECIDE))g+=2;if(hasC(s2,DELIB))g+=1;if(hasC(s,INHERENTQ))g+=1.5;
+  const tm=w-g;
   if(rms!=null&&t){const prior=t.turns.filter(x=>x.rms!=null).slice(-12).map(x=>x.rms).sort((a,b)=>a-b);if(prior.length>=2){const med=prior[Math.floor(prior.length/2)];if(rms>med+5)w+=1.5;else if(rms<med-5)g+=1.5;}}
+  if(vf&&G.EUVoiceScore){const v=G.EUVoiceScore(vf,t);if(v>0)w+=v;else g-=v;}
+  guessSpeaker.last={tm};
   return w>g?'W':'G';
 }
 const NULLSINK=()=>({allergy:0,change:0,blocked:0,choice:0,offmenu:0,ask:0,events:[]});
@@ -4786,9 +4804,11 @@ function processTurn(t,text,o){
   const rbStrong=!!o.rbForce||(!rbDecide&&(startsC(rbHead,RB_STRONG)||hasC(' '+rbHead.trim().split(' ').slice(0,6).join(' ')+' ',RB_STRONG)));
   const rbWin=!rbStrong&&o.spk!=='G'&&!!t.recapUntil&&rbTime<=t.recapUntil&&!rbDecide&&!hasC(rbAll,CORR)&&!hasC(rbAll,NEGATE)&&!hasC(rbAll,ASK);
   const rbSoft=startsC(rbHead,READBACK);
-  const spk=o.spk||((rbStrong||rbWin)?'W':guessSpeaker(toks,text,o.rms,t));
+  guessSpeaker.last=null;
+  const spk=o.spk||((rbStrong||rbWin)?'W':guessSpeaker(toks,text,o.rms,t,o.vf));
+  const spkTM=o.spk?null:(rbStrong||rbWin)?3:(guessSpeaker.last?guessSpeaker.last.tm:0);
   const now=o.time||Date.now();
-  const turn={id:nid('u'),time:now,spk,spkAuto:!o.spk,lang,src:o.src||'voice',res:[],rms:o.rms==null?null:o.rms};
+  const turn={id:nid('u'),time:now,spk,spkAuto:!o.spk,spkTM,vf:o.vf||null,lang,src:o.src||'voice',res:[],rms:o.rms==null?null:o.rms};
   const lineSrc=o.src==='typed'?'typed':'voice';
   const pend=[];let prev=null;let gid=0;const turnAlg=[];let removed=false;const maybeMids=[];const askMids=[];const offerItems=[];let infoMid=null;
   const avail=i=>i>=0&&i<N&&!!toks[i].n&&!toks[i].c;
@@ -5385,7 +5405,7 @@ function fresh(){return {v:8,user:null,screen:'login',cur:null,tab:'transcript',
 let state=null;
 function load(){try{const s=JSON.parse(localStorage.getItem(STORE)||'null');if(s&&s.v===8&&s.tables)return s;}catch(e){}return null;}
 function save(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch(e){}}
-const ui={ticked:new Set(),changed:null,rbChange:null,pin:'',tableNo:'',view:null,viewBack:null,sel:{},selMode:null,reason:null,dial:'',dialMode:null,bill:null,pay:null,sheet:null,opt:false,flash:null,typeOpen:false,typeWho:'auto',search:'',resetArm:false,pending:[],live:'',scn:{i:0,step:1},dash:{view:null,example:false,period:'day'},inv:{sort:'net',dir:-1,cat:'all',all:false,q:''},showSent:false};
+const ui={ticked:new Set(),rejected:new Set(),changed:null,rbChange:null,pin:'',tableNo:'',view:null,viewBack:null,sel:{},selMode:null,reason:null,dial:'',dialMode:null,bill:null,pay:null,sheet:null,opt:false,flash:null,typeOpen:false,typeWho:'auto',search:'',resetArm:false,pending:[],live:'',scn:{i:0,step:1},dash:{view:null,example:false,period:'day'},inv:{sort:'net',dir:-1,cat:'all',all:false,q:''},showSent:false};
 const T=()=>state.cur?state.tables[state.cur]:null;
 const who=()=>state.user?state.user.name:'Waiter';
 function ensureTable(id){id=String(id);if(!state.tables[id]){state.tables[id]=EU.newTable(id);state.tables[id].touched=Date.now();hist(state.tables[id],'Table opened');}return state.tables[id];}
@@ -5507,9 +5527,9 @@ function renderFooter(){
   const t=T();const b=$('#confirmBtn');const dq=drafts(t).reduce((s,l)=>s+l.qty,0);const due=sentUnpaid(t).reduce((s,l)=>s+EU.lineTotal(l),0);
   b.classList.remove('pay');
   b.classList.remove('wait-ticks');
-  if(dq){b.disabled=false;b.dataset.act='confirm';const ds0=drafts(t);const tk=ds0.filter(l=>ui.ticked.has(l.id)).length;
-    b.classList.toggle('wait-ticks',state.checkMode==='item'&&!tk);
-    b.innerHTML=state.checkMode==='item'?(tk?`Send checked <span class="count tnum">${ds0.filter(l=>ui.ticked.has(l.id)).reduce((s1,l)=>s1+l.qty,0)}</span>`:'Tick what’s right'):`Confirm <span class="count tnum">${dq}</span>`;}
+  if(dq){b.disabled=false;b.dataset.act='confirm';const ds0=drafts(t);const okQ=ds0.filter(tickOk).reduce((s1,l)=>s1+l.qty,0);const rejN=ds0.filter(l=>needsTick(l)&&ui.rejected.has(l.id)).length;
+    b.classList.toggle('wait-ticks',state.checkMode==='item'&&!okQ&&!rejN);
+    b.innerHTML=state.checkMode==='item'?(okQ?`Confirm <span class="count tnum">${okQ}</span>`:rejN?'Take off ✕':'Tick what’s right'):`Confirm <span class="count tnum">${dq}</span>`;}
   else if(due>0){b.disabled=false;b.dataset.act='pay';b.classList.add('pay');b.innerHTML=`Pay <span class="tnum">${eur(due)}</span>`;}
   else{b.disabled=true;b.dataset.act='confirm';b.textContent='Confirm';}
   const held=FOOD_ORDER.some(c=>t.cs[c]&&t.cs[c].st==='hold');$('#nextBtn').classList.toggle('dim',!held);
@@ -5591,7 +5611,7 @@ function trackTurn(t,fn){if(!t)return fn();const before=lineSnap(t);const copy=J
     else if(b.lab!==a.lab&&labDropped(b.lab,a.lab)){ch.push({k:'lab',x:n+': '+(a.lab||'plain')});ids.push(id);}}
   for(const [id,b] of Object.entries(before))if(!after[id])ch.push({k:'rm',x:'− '+(BYID[b.mid].short||BYID[b.mid].n)});
   for(const tu of t.turns.slice(nT))for(const r of (tu.res||[]))if(r.k==='swap'&&!ch.some(c=>c.x===r.x)){const from=String(r.x).split(' → ')[0];for(let i=ch.length-1;i>=0;i--)if(ch[i].k==='rm'&&ch[i].x==='− '+from)ch.splice(i,1);ch.push({k:'swap',x:r.x});}
-  if(ch.length){ui.changed={table:t.id,ids,time:Date.now()};for(const id of ids)ui.ticked.delete(id);ui.rbChange={table:t.id,ch,snap:copy,time:Date.now()};}
+  if(ch.length){ui.changed={table:t.id,ids,time:Date.now()};for(const id of ids){ui.ticked.delete(id);ui.rejected.delete(id);}ui.rbChange={table:t.id,ch,snap:copy,time:Date.now()};}
   return res;}
 function renderHeard(t){const el=$('#heardTiles');if(!el)return;const ds=drafts(t);if(!ds.length){el.hidden=true;el.innerHTML='';return;}el.hidden=false;
   el.innerHTML=`<div class="hd-h"><b>Heard</b><span>tap a tile to change it</span></div><div class="hd-row">${ds.map(l=>{const it=BYID[l.mid];const conf=EU.conflicts(l,t).length&&!l.ack;const need=EU.issuesOf(l,t).some(x=>x.type==='need');const ch=isChanged(t,l);
@@ -5600,8 +5620,12 @@ function renderHeard(t){const el=$('#heardTiles');if(!el)return;const ds=drafts(
 function rbBanner(t){const c=ui.rbChange;if(!c||c.table!==t.id||Date.now()-c.time>10*60e3)return '';
   return `<div class="rb-note"><span class="rb-i">↺</span><span class="rb-t">Changed: ${c.ch.map(x=>esc(x.x)).join(' · ')}</span><button type="button" data-act="rb-undo">Undo</button><button type="button" class="x" data-act="rb-ok" aria-label="Hide">✕</button></div>`;}
 function isChanged(t,l){return ui.changed&&ui.changed.table===t.id&&ui.changed.ids.includes(l.id)&&Date.now()-ui.changed.time<10*60e3;}
-function tickHTML(l,opts){if(opts.scenario||l.st!=='draft'||l.paidAt||state.checkMode!=='item')return '';const on=ui.ticked.has(l.id);
-  return `<button type="button" class="tick${on?' on':''}" data-act="tick" data-id="${l.id}" aria-pressed="${on}" aria-label="${on?'Checked':'Check'} ${esc(BYID[l.mid].n)}">${on?'✓':''}</button>`;}
+/* R3.3 (Kik): what was heard gets a green tick (send it) and a red cross (don't send it). Only ticked items go with Confirm.
+   Items tapped in by hand need no tick: the waiter put them there, and takes them off with the bin. */
+const needsTick=l=>l.src!=='manual';
+const tickOk=l=>!needsTick(l)||ui.ticked.has(l.id);
+function tickHTML(l,opts){if(opts.scenario||l.st!=='draft'||l.paidAt||state.checkMode!=='item'||!needsTick(l))return '';const on=ui.ticked.has(l.id),no=ui.rejected.has(l.id);const n=esc(BYID[l.mid].n);
+  return `<span class="tick-pair"><button type="button" class="tick ok${on?' on':''}" data-act="tick" data-id="${l.id}" aria-pressed="${on}" aria-label="Send ${n}">✓</button><button type="button" class="tick no${no?' on':''}" data-act="untick" data-id="${l.id}" aria-pressed="${no}" aria-label="Don’t send ${n}">✕</button></span>`;}
 function checkModeHTML(){const m=state.checkMode==='item'?'item':'all';
   return `<div class="ck-mode" role="group" aria-label="How do you check?"><span>Check</span><button type="button" data-act="check-mode" data-v="all" aria-pressed="${m==='all'}">Whole receipt</button><button type="button" data-act="check-mode" data-v="item" aria-pressed="${m==='item'}">Item by item</button></div>`;}
 
@@ -5651,7 +5675,7 @@ function lineHTML(l,opts){
     `<div class="ln-price tnum">${eur(EU.lineTotal(l))}</div>`;
   const meta=opts.scenario?'':`<div class="ln-meta">${srcChip(l)}${status}${l.paidAt?'':`<button type="button" class="edit-link" data-act="edit" data-id="${l.id}">${l.st==='sent'?'Change':'Edit'}</button>`}</div>`;
   const info=!opts.scenario&&ui.algInfo===l.id&&tri?`<div class="alg-note">${I.tri} Contains ${conf.map(c=>A_LABEL[c.a].toLowerCase()).join(' and ')}. ${l.ack?'Kept for the table: the kitchen makes it as normal.':'There is an allergy at this table.'}</div>`:'';
-  return `<div class="line ${l.paidAt?'paid':l.st}${iss.some(x=>x.block)?' blocked':''}${openAlg?' alg-line':''}${ui.flashLine===l.id?' flash':''}${!opts.scenario&&l.st==='draft'&&isChanged(t,l)?' changed':''}${tickHTML(l,opts)?' has-tick':''}${ui.ticked.has(l.id)?' ticked':''}" id="line-${l.id}">${tickHTML(l,opts)}<div class="ln-main"><div class="ln-name">${l.st==='sent'||l.paidAt?`<span class="q tnum">${l.qty}×</span>`:''}${esc(it.n)}${tri}</div>${tags?`<div class="ln-tags">${tags}</div>`:''}${info}${meta}</div><div class="ln-side">${side}</div>${!opts.scenario&&(iss.length||openAlg)?`<div class="ln-full">${iss.map(x=>issueHTML(x,l,t)).join('')}${openAlg?algBox(l,t,conf):''}</div>`:''}</div>`;
+  return `<div class="line ${l.paidAt?'paid':l.st}${iss.some(x=>x.block)?' blocked':''}${openAlg?' alg-line':''}${ui.flashLine===l.id?' flash':''}${!opts.scenario&&l.st==='draft'&&isChanged(t,l)?' changed':''}${tickHTML(l,opts)?' has-tick':''}${ui.ticked.has(l.id)?' ticked':''}${ui.rejected.has(l.id)?' rejected':''}" id="line-${l.id}">${tickHTML(l,opts)}<div class="ln-main"><div class="ln-name">${l.st==='sent'||l.paidAt?`<span class="q tnum">${l.qty}×</span>`:''}${esc(it.n)}${tri}</div>${tags?`<div class="ln-tags">${tags}</div>`:''}${info}${meta}</div><div class="ln-side">${side}</div>${!opts.scenario&&(iss.length||openAlg)?`<div class="ln-full">${iss.map(x=>issueHTML(x,l,t)).join('')}${openAlg?algBox(l,t,conf):''}</div>`:''}</div>`;
 }
 function courseStatus(t,c,sent){
   if(!sent.length)return '';
@@ -5741,13 +5765,19 @@ function tableFavs(t){
   return [...m.values()].sort((a,b)=>b.last-a.last||b.n-a.n);
 }
 function lastRound(t){const ls=t.lines.filter(l=>l.st!=='draft'&&EU.station(l)==='bar');if(!ls.length)return [];const k=Math.max(...ls.map(l=>l.sentAt||0));return ls.filter(l=>l.sentAt===k);}
+/* R3.3 (Kik): Favourites opens on the drinks that sell most, so the big ones (cola, cappuccino, house beer…) are one tap away.
+   Tonight's sales lead; the house list fills the rest. */
+const TOP_DEFAULT=['cola','cappuccino','peroni','aperol','cola_zero','verdejo_g','tempranillo_g','latte','water','ijwit','fanta','espresso'];
+function topSellers(n){const c={};for(const x of state.shift.sold||[]){const it=BYID[x.mid];if(it&&EU.station({mid:x.mid})==='bar')c[x.mid]=(c[x.mid]||0)+x.q;}
+  const live=Object.keys(c).sort((a,b)=>c[b]-c[a]);const ids=EU.uniq(live.concat(TOP_DEFAULT)).filter(id=>BYID[id]);return ids.slice(0,n||12).map(id=>BYID[id]);}
+function topHTML(counts){return `<div class="sub-h">Top sellers</div><div class="grid">${topSellers(12).map(it=>tileHTML(it,counts)).join('')}</div>`;}
 function favHTML(t,counts){
   const fs=tableFavs(t);
-  if(!fs.length)return `<div class="fav-empty"><b>No drinks at this table yet</b></div>`;
+  if(!fs.length)return topHTML(counts);
   const lr=lastRound(t);const dcount={};drafts(t).forEach(l=>{const k=favKey(l);dcount[k]=(dcount[k]||0)+l.qty;});
   return `<button type="button" class="fav-round" data-act="fav-round">${I.plus}<span><b>Same round again</b><small>${esc(lr.map(l=>l.qty+'× '+(BYID[l.mid].short||BYID[l.mid].n)).join(', '))}</small></span></button>
     <div class="sub-h">Had at this table</div><div class="grid">${fs.map(f=>{const it=BYID[f.l.mid];const lt=EU.labelText(f.l);const col=GRP[it.grp]?GRP[it.grp][1]:'--line';const n=dcount[f.k]||0;
-      return `<button type="button" class="tile${n?' has-dot':''}" style="--c:var(${col})" data-act="fav-add" data-k="${esc(f.k)}"><span class="t-name">${esc(it.short||it.n)}${lt?`<small class="t-sub">${esc(lt)}</small>`:''}</span><span class="t-foot"><span class="t-price tnum">${EU.unitPrice(f.l).toFixed(2)}</span><span class="t-had">had ${f.n}×</span></span>${n?`<span class="t-dot tnum">${n}</span>`:''}</button>`;}).join('')}</div>`;
+      return `<button type="button" class="tile${n?' has-dot':''}" style="--c:var(${col})" data-act="fav-add" data-k="${esc(f.k)}"><span class="t-name">${esc(it.short||it.n)}${lt?`<small class="t-sub">${esc(lt)}</small>`:''}</span><span class="t-foot"><span class="t-price tnum">${EU.unitPrice(f.l).toFixed(2)}</span><span class="t-had">had ${f.n}×</span></span>${n?`<span class="t-dot tnum">${n}</span>`:''}</button>`;}).join('')}</div>`+topHTML(counts);
 }
 function addLike(src,qty){
   const t=T();const l=EU.newLine(BYID[src.mid],qty||1,'manual');l.opts=JSON.parse(JSON.stringify(src.opts||{}));l.mods=JSON.parse(JSON.stringify(src.mods||[]));l.note=src.note||'';l.course=src.course;
@@ -5763,8 +5793,15 @@ function addManual(mid,choices){
   const conf=EU.conflicts(target||l,t);const lt=EU.labelText(l);
   if(conf.length&&!target){state.shift.caught.blocked++;logEv('conflict',it.n+' contains '+conf.map(c=>A_LABEL[c.a].toLowerCase()).join(' and ')+', allergy at this table',t.id);}
 }
-function holdItem(mid){const t=T();if(!t)return;touch(t);const it=BYID[mid];const l=EU.newLine(it,1,'manual');t.lines.push(l);
-  render();ui.sheet={kind:'edit',id:l.id,temp:null};renderSheet();try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}}
+/* R3.3 (Kik): holding opens the item with its choices, but nothing goes on the order until "Add to order".
+   Letting go, Cancel or tapping beside the sheet adds nothing. */
+function holdItem(mid){const t=T();if(!t)return;const it=BYID[mid];const l=EU.newLine(it,1,'manual');
+  ui.sheet={kind:'edit',id:l.id,temp:l,fresh:true};ui.sheetAt=Date.now();renderSheet();try{navigator.vibrate&&navigator.vibrate(12);}catch(e){}}
+function addHeld(){const t=T();const s=ui.sheet;if(!t||!s||!s.fresh)return;const l=s.temp;const it=BYID[l.mid];
+  const miss=it.opts.filter(g=>OPT[g].req&&!l.opts[g]);if(miss.length){toast('Choose '+OPT[miss[0]].label.toLowerCase()+' first');return;}
+  touch(t);const target=t.lines.find(x=>x.st==='draft'&&EU.sig(x)===EU.sig(l));if(target)target.qty+=l.qty;else t.lines.push(l);
+  const conf=EU.conflicts(target||l,t);if(conf.length&&!target){state.shift.caught.blocked++;logEv('conflict',it.n+' contains '+conf.map(c=>A_LABEL[c.a].toLowerCase()).join(' and ')+', allergy at this table',t.id);}
+  ui.sheet=null;render();toast('Added · '+(it.short||it.n));}
 function tapItem(mid){
   const it=BYID[mid];const req=it.opts.filter(g=>OPT[g].req);
   if(req.length){ui.sheet={kind:'opts',mid,choices:{}};renderSheet();return;}
@@ -5774,11 +5811,18 @@ function findLine(id){const t=T();return t?t.lines.find(l=>l.id===id):null;}
 function confirmOrder(){
   const t=T();const ds=drafts(t);if(!ds.length){toast('Nothing new to send');return false;}
   /* R3.1: item by item = send only what is ticked; the rest stays on the receipt to fix */
+  /* R3.3: item by item = send what has a green tick (and what was tapped in by hand); a red cross takes it off;
+     anything without a tick is not sent and stays on the receipt */
   let parked=[];
-  if(state.checkMode==='item'){const ok=ds.filter(l=>ui.ticked.has(l.id));if(!ok.length){state.tab='receipt';render();toast('Tick the items that are right, then send');return false;}
-    parked=ds.filter(l=>!ui.ticked.has(l.id));for(const l of parked)l.st='parked';}
+  if(state.checkMode==='item'){
+    const rej=ds.filter(l=>needsTick(l)&&ui.rejected.has(l.id));
+    for(const l of rej){t.lines.splice(t.lines.indexOf(l),1);ui.rejected.delete(l.id);state.shift.caught.change++;logEv('change','Removed '+l.qty+'× '+BYID[l.mid].n+' before sending',t.id);}
+    if(rej.length){touch(t);hist(t,'Not sent: '+rej.map(l=>l.qty+'× '+BYID[l.mid].n).join(', '));}
+    const left=drafts(t);const ok=left.filter(tickOk);
+    if(!ok.length){state.tab='receipt';render();toast(rej.length?(pl(rej.length,'item','items')+' taken off'+(left.length?' · tick what’s right, then send':'')):'Tick the items that are right, then send');return false;}
+    parked=left.filter(l=>!tickOk(l));for(const l of parked)l.st='parked';}
   let sent=false;try{sent=confirmOrder0(t);}finally{for(const l of parked)if(l.st==='parked')l.st='draft';}
-  if(sent){ui.ticked.clear();ui.rbChange=null;ui.changed=null;if(parked.length)toast(parked.length+' left on the receipt to fix');}
+  if(sent){ui.ticked.clear();ui.rejected.clear();ui.rbChange=null;ui.changed=null;if(parked.length)toast(pl(parked.length,'item','items')+' without a tick: not sent, still on the receipt');}
   render();return sent;
 }
 function confirmOrder0(t){const ds=drafts(t);
@@ -6047,7 +6091,7 @@ function renderSheet(){
     for(const g of req){const G2=OPT[g];h+=`<h4>${esc(G2.label)}<span class="req">required</span></h4><div class="opts">${G2.ch.filter(c=>c[0]!=='reg').map(c=>{const d=EU.optDelta(it,g,c[0]);return `<button type="button" class="opt big ${g==='cook'?'cook cook-'+c[0]:''}" data-act="pick-opt" data-g="${g}" data-v="${c[0]}" aria-pressed="${s.choices[g]===c[0]}">${esc(c[1])}${d?' +'+d.toFixed(2):''}</button>`;}).join('')}</div>`;}
     h+=`<div class="sheet-actions"><button type="button" class="secondary" data-act="close-sheet">Cancel</button></div>`;
   }else if(s.kind==='edit'){
-    const live=t.lines.find(x=>x.id===s.id);if(!live){ui.sheet=null;wrap.hidden=true;return;}
+    const live=s.fresh?s.temp:t.lines.find(x=>x.id===s.id);if(!live){ui.sheet=null;wrap.hidden=true;return;}
     const l=live.st==='sent'?s.temp:live;const it=BYID[l.mid];const food=CAT[it.cat].st==='kitchen';
     const hasMod=lbl=>l.mods.some(m=>m.l===lbl);
     const modBtn=(lbl,p)=>`<button type="button" class="opt" data-act="tog-mod" data-l="${esc(lbl)}" data-p="${p||0}" aria-pressed="${hasMod(lbl)}">${esc(lbl)}${p?' +'+p.toFixed(2):''}</button>`;
@@ -6062,6 +6106,7 @@ function renderSheet(){
     if(food)h+=`<h4>Course</h4><div class="opts">${FOOD_ORDER.map(c=>`<button type="button" class="opt course" data-act="ed-course" data-v="${c}" aria-pressed="${l.course===c}">${CO[c].label}</button>`).join('')}</div>`;
     h+=`<h4>Anything else? Type it for the ${food?'kitchen':'bar'}</h4><input class="note" id="noteInput" type="text" value="${esc(l.note)}" placeholder="" aria-label="Anything else for the ${food?'kitchen':'bar'}">`;
     h+=live.st==='sent'?`<div class="sheet-actions"><button type="button" class="secondary" data-act="close-sheet">Cancel</button><button type="button" class="primary" data-act="ed-save">Save & send update</button></div>`
+      :s.fresh?`<div class="sheet-actions"><button type="button" class="secondary" data-act="close-sheet">Cancel</button><button type="button" class="primary" data-act="add-held">Add to order · ${eur(EU.unitPrice(l))}</button></div>`
       :`<div class="sheet-actions"><button type="button" class="secondary" data-act="remove" data-id="${live.id}">Take off order</button><button type="button" class="primary" data-act="close-sheet">Done</button></div>`;
   }else if(s.kind==='name'){
     h=`<h3>Name this table</h3><input class="note" id="nameInput" type="text" value="${esc(t.name)}" placeholder="e.g. Jansen · birthday" aria-label="Table name"><div class="sheet-actions"><button type="button" class="secondary" data-act="close-sheet">Cancel</button><button type="button" class="primary" data-act="name-save">Save</button></div>`;
@@ -6727,7 +6772,7 @@ async function gen(inputs,lang,pre){const lp=new LP(lang==='en'?'en':null,pre.le
 const nz=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 async function run(audio,lang,prompt){const inputs=await processor(audio);
   /* R3: the menu's hardest words go in as Whisper's "previous text", so "Pornstar martini" is written as on the menu */
-  if(prompt&&ids.prev!=null){try{const enc=tokenizer.encode(' '+prompt.trim(),{add_special_tokens:false});const pt=Array.from(enc.input_ids||enc).map(Number).slice(-120);
+  if(prompt&&ids.prev!=null){try{const enc=tokenizer.encode(' '+prompt.trim(),{add_special_tokens:false});const pt=Array.from(enc.input_ids||enc).map(Number).slice(-220);
       if(pt.length){const r=await gen(inputs,lang,[ids.prev].concat(pt,[ids.sot]));const t=nz(r.text);
         if(t&&!(t.length>12&&nz(prompt).includes(t)))return r;}}catch(e){}}
   return gen(inputs,lang,[ids.sot]);}
@@ -6769,9 +6814,9 @@ function aiFailed(msg){aiMark(false);const a=V.ai;a.st='error';a.err=/fetch|impo
   if(n||V.listening)toast('Voice AI could not load'+(n?'. '+pl(n,'recording was','recordings were')+' lost':'')+(SR?'. The mic now uses browser speech.':'.'));
 }
 function vlog(x){V.log=(V.log||[]);V.log.push(hm(Date.now())+' '+x);if(V.log.length>14)V.log.shift();const el=document.getElementById('voiceLog');if(el)el.textContent=V.log.join('\n');}
-function submitSegment(audio,rms){vlog('heard a part · '+(audio.length/16000).toFixed(1)+' s');
+function submitSegment(audio,rms,vf){vlog('heard a part · '+(audio.length/16000).toFixed(1)+' s');
   const id=V.ai.nextId++;const tableId=state.cur;const cloud=V.mode==='cloud';
-  V.ai.queue.push({id,audio,rms,tableId,time:Date.now(),cloud});
+  V.ai.queue.push({id,audio,rms,vf:vf||null,dur:audio.length/16000,tableId,time:Date.now(),cloud});
   ui.pending.push({id,table:tableId,st:cloud||V.ai.st==='ready'?'queued':'wait'});
   if(state.screen==='table'){renderTranscript();scrollTranscript();}
   if(!cloud&&V.ai.st==='idle')ensureAI();
@@ -6788,7 +6833,8 @@ function pump(){
   if(job.cloud){cloudRun(job).then(r=>onAIResult(Object.assign({id:job.id},r))).catch(err=>onAIResult({id:job.id,error:String(err&&err.message||err)}));return;}
   if(V.mock){Promise.resolve(V.mock(job.audio,job)).then(r=>onAIResult(Object.assign({id:job.id},r||{text:''}))).catch(err=>onAIResult({id:job.id,error:String(err)}));return;}
   const lang=state.lang==='en'?'en':'auto';
-  if(a.where==='main')a.send({type:'run',id:job.id,audio:job.audio,lang,prompt:asrHint()});else a.send({type:'run',id:job.id,audio:job.audio,lang,prompt:asrHint()},[job.audio.buffer]);
+  const prompt=asrPrompt(job.tableId);
+  if(a.where==='main')a.send({type:'run',id:job.id,audio:job.audio,lang,prompt});else a.send({type:'run',id:job.id,audio:job.audio,lang,prompt},[job.audio.buffer]);
 }
 function jobStuck(id){const a=V.ai;if(!a.busy)return;const job=a.queue.find(j=>j.id===id);if(!job)return;vlog('writing down took too long');
   if(job.cloud||V.mock){onAIResult({id,error:'it took too long'});return;}
@@ -6798,16 +6844,25 @@ function jobStuck(id){const a=V.ai;if(!a.busy)return;const job=a.queue.find(j=>j
 function onAIResult(m){
   const a=V.ai;a.busy=false;clearTimeout(a.jobT);if(!m.error)a.restarts=0;vlog(m.error?'could not write down: '+m.error:'written down: “'+String(m.text||'').slice(0,40)+'”');const qi=a.queue.findIndex(j=>j.id===m.id);const job=qi>=0?a.queue.splice(qi,1)[0]:null;
   ui.pending=ui.pending.filter(p=>p.id!==m.id);
-  if(job&&!m.error)handleVoiceTurn(job.tableId,m.text||'',m.lang||null,job.rms,job.time);
+  if(job&&!m.error)handleVoiceTurn(job.tableId,m.text||'',m.lang||null,job.rms,job.time,job.vf,job.dur);
   else if(m.error)toast('Could not write that down: '+m.error);
   if(state.screen==='table')renderTranscript();
   pump();
 }
-function handleVoiceTurn(tableId,text,lang,rms,time){
-  const clean=String(text||'').replace(/\s+/g,' ').trim();const low=EU.norm(clean.replace(/\s+/g,'_')).replace(/_/g,' ');
+/* R3.3: Whisper sometimes gets stuck and repeats itself ("two cola two cola two cola…") or writes far more words than
+   anyone could say in that time. A run said three times or more is kept once; impossible text is dropped. */
+function deloop(text){const w=String(text).split(/\s+/).filter(Boolean);const k=x=>String(x).toLowerCase().replace(/[^a-z0-9à-ÿ]/g,'');
+  const same=(a,b,n)=>{for(let j=0;j<n;j++)if(k(w[a+j])!==k(w[b+j]))return false;return true;};
+  for(let n=1;n<=6;n++){let i=0;while(i+3*n<=w.length){if(same(i,i+n,n)&&same(i,i+2*n,n)){let e=i+2*n;while(e+n<=w.length&&same(i,e,n))e+=n;w.splice(i+n,e-(i+n));}i++;}}
+  return w.join(' ');}
+function handleVoiceTurn(tableId,text,lang,rms,time,vf,dur){
+  let clean=deloop(String(text||'').replace(/\s+/g,' ').trim());
+  if(dur&&clean.split(' ').length>8&&clean.split(' ').length/Math.max(dur,0.5)>7.5){vlog('dropped: too many words for '+dur.toFixed(1)+' s');clean='';}
   if(clean.length<2||!/[A-Za-zÀ-ÿ]/.test(clean)||HALLU.some(h=>clean.toLowerCase().includes(h))){if(state.screen==='table')renderTranscript();return;}
-  const t=state.tables[tableId]||T();if(!t)return;
-  touch(t);trackTurn(t,()=>EU.processTurn(t,clean,{lang:lang||null,rms:rms==null?null:rms,src:'voice',time:time||Date.now(),sink:state.shift.caught,by:who()}));
+  const t=state.tables[tableId]||T();if(!t)return;const nT=t.turns.length;
+  touch(t);trackTurn(t,()=>EU.processTurn(t,clean,{lang:lang||null,rms:rms==null?null:rms,vf:vf||null,src:'voice',time:time||Date.now(),sink:state.shift.caught,by:who()}));
+  /* learn the waiter's voice from turns the words make clear ("what can I get you" / "I'll have…") */
+  for(const tu of t.turns.slice(nT))if(tu.vf&&tu.spkAuto&&Math.abs(tu.spkTM||0)>=2)voiceLearn(tu.vf,tu.spk,1);
   if(state.screen==='table'&&T()===t){renderTable();scrollTranscript();}
   renderKitchen();renderStats();save();
 }
@@ -6822,17 +6877,30 @@ function micOpen(){
   if(c0)micRelease();
   /* the audio context is made inside the tap, so iOS lets it run */
   const AC=window.AudioContext||window.webkitAudioContext;const ctx=new AC();try{ctx.resume();}catch(e){}
-  V.capP=navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}}).then(stream=>{
-    const src=ctx.createMediaStreamSource(stream);const node=ctx.createScriptProcessor(2048,1,1);
-    const c={stream,ctx,src,node,sr:ctx.sampleRate,on:false,noise:0.004,inSpeech:false,run:0,silence:0,seg:[],pre:[],loudSum:0,loudN:0,frames:0};
-    node.onaudioprocess=e=>{if(c.on)onFrame(c,e.inputBuffer.getChannelData(0));};
-    src.connect(node);node.connect(ctx.destination);
-    stream.getAudioTracks().forEach(t=>t.addEventListener('ended',()=>{if(V.cap===c){if(V.listening&&V.mode!=='browser')micStop();V.cap=null;try{ctx.close();}catch(e){}}}));
-    try{ctx.resume();}catch(e){}
-    V.cap=c;V.capP=null;return c;
-  },err=>{V.capP=null;try{ctx.close();}catch(e){}throw err;});
+  V.capP=navigator.mediaDevices.getUserMedia({audio:MIC_C}).then(stream=>{
+    const c={stream,ctx,src:null,node:null,sr:ctx.sampleRate,on:false,noise:0.004,inSpeech:false,run:0,silence:0,seg:[],pre:[],loudSum:0,loudN:0,frames:0};
+    stream.getAudioTracks().forEach(t=>t.addEventListener('ended',()=>{if(V.cap===c&&c.stream===stream){if(V.listening&&V.mode!=='browser')micStop();V.cap=null;try{ctx.close();}catch(e){}}}));
+    return wireCap(c,stream).then(()=>{try{ctx.resume();}catch(e){}V.cap=c;V.capP=null;return c;},err=>{stream.getTracks().forEach(t=>t.stop());throw err;});
+  }).catch(err=>{V.capP=null;try{ctx.close();}catch(e){}throw err;});
   return V.capP;
 }
+/* R3.3 (Kik: "while it is writing down, it misses what is said"): the old capture ran on the page's main thread, so every
+   time the page was busy (writing down, drawing the receipt) pieces of sound were dropped. The sound is now collected on the
+   audio thread (AudioWorklet) and queued, so nothing is lost; old browsers keep the previous way. */
+const MIC_C={echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1};
+const WORKLET_SRC=`class EUCap extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(2048);this.n=0;}
+process(ins){const ch=ins[0]&&ins[0][0];if(ch){for(let i=0;i<ch.length;i++){this.b[this.n++]=ch[i];if(this.n===2048){this.port.postMessage(this.b,[this.b.buffer]);this.b=new Float32Array(2048);this.n=0;}}}return true;}}
+registerProcessor('eu-cap',EUCap);`;
+async function wireCap(c,stream){
+  const ctx=c.ctx;const src=ctx.createMediaStreamSource(stream);let node=null;
+  if(ctx.audioWorklet&&window.AudioWorkletNode){
+    try{if(!ctx._euWk)ctx._euWk=ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET_SRC],{type:'text/javascript'})));await ctx._euWk;
+      node=new AudioWorkletNode(ctx,'eu-cap',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});node.port.onmessage=e=>{if(c.on)onFrame(c,e.data);};c.wk=true;}
+    catch(e){node=null;V.wkErr=String(e&&e.message||e);vlog('audio worklet not available · older capture');}}
+  if(!node){node=ctx.createScriptProcessor(2048,1,1);node.onaudioprocess=e=>{if(c.on)onFrame(c,e.inputBuffer.getChannelData(0));};c.wk=false;}
+  src.connect(node);node.connect(ctx.destination);
+  Object.assign(c,{stream,src,node});return c;}
+function unwire(c){try{if(c.node.port)c.node.port.onmessage=null;c.node.onaudioprocess=null;c.node.disconnect();c.src.disconnect();}catch(e){}}
 function capReset(c){Object.assign(c,{noise:0.004,inSpeech:false,run:0,silence:0,seg:[],pre:[],loudSum:0,loudN:0,frames:0});}
 async function capStart(retry){
   let c=await micOpen();
@@ -6841,16 +6909,21 @@ async function capStart(retry){
   if(c.ctx.state!=='running'){micRelease();c=await micOpen();try{await c.ctx.resume();}catch(e){}}
   else if(muted){try{await micReopen(c);}catch(e){}}
   capReset(c);c.on=true;
-  /* watchdog: no audio frames at all → the microphone is stuck; open the stream again on the same audio context */
+  /* watchdog: no audio frames at all → the microphone is stuck; open the stream again on the same audio context.
+     R3.3 (Kik: "on my phone it only works the first time"): if that does not help either, let the microphone go completely,
+     so the next tap starts it fresh (a new tap is what iPhone needs to start sound again) and say so, instead of staying silent. */
   const seen=c;setTimeout(()=>{if(!V.listening||V.cap!==seen||!seen.on||seen.frames>0||retry)return;
-    vlog('no sound from the microphone · reopening it');micReopen(seen).then(()=>{capReset(seen);seen.on=true;}).catch(()=>{});},1200);
+    vlog('no sound from the microphone · reopening it');try{seen.ctx.resume();}catch(e){}micReopen(seen).then(()=>{capReset(seen);seen.on=true;}).catch(()=>{});},900);
+  setTimeout(()=>{if(!V.listening||V.cap!==seen||!seen.on||seen.frames>0)return;
+    vlog('still no sound · microphone released');micRelease();setListening(false);micMsg('nosound');},3200);
 }
-function micReopen(c){try{c.node.disconnect();c.src.disconnect();}catch(e){}c.stream.getTracks().forEach(t=>t.stop());
-  return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}}).then(stream=>{
-    const src=c.ctx.createMediaStreamSource(stream);const node=c.ctx.createScriptProcessor(2048,1,1);
-    node.onaudioprocess=e=>{if(c.on)onFrame(c,e.inputBuffer.getChannelData(0));};src.connect(node);node.connect(c.ctx.destination);
-    Object.assign(c,{stream,src,node});try{c.ctx.resume();}catch(e){}return c;});}
-function micRelease(){const c=V.cap;V.cap=null;if(!c)return;c.on=false;try{c.node.disconnect();c.src.disconnect();}catch(e){}c.stream.getTracks().forEach(tr=>tr.stop());try{c.ctx.close();}catch(e){}}
+function micReopen(c){unwire(c);c.stream.getTracks().forEach(t=>t.stop());
+  return navigator.mediaDevices.getUserMedia({audio:MIC_C}).then(stream=>wireCap(c,stream)).then(()=>{try{c.ctx.resume();}catch(e){}return c;});}
+function micRelease(){const c=V.cap;V.cap=null;if(!c)return;c.on=false;unwire(c);c.stream.getTracks().forEach(tr=>tr.stop());try{c.ctx.close();}catch(e){}}
+/* iPhone only lets sound start again from a real tap (touchend/click), not from the first touch: every tap on the page
+   wakes a sleeping or interrupted audio context, and the mic button itself now works on the tap */
+['touchend','click'].forEach(ev=>document.addEventListener(ev,()=>{const c=V.cap;if(c&&c.ctx&&c.ctx.state!=='running'&&c.ctx.state!=='closed'){try{c.ctx.resume();}catch(e){}}},true));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&V.listening&&V.mode!=='browser'){vlog('app in background · stopped listening');micStop();}});
 /* after log-in: ask for the microphone now, once, and start loading the voice AI */
 function hhPrime(){
   if(state.engine==='ai'&&!inFrame&&V.ai.st==='idle')ensureAI();
@@ -6870,9 +6943,49 @@ function endSegment(c){
   if(!c.inSpeech)return;const seg=c.seg;c.inSpeech=false;c.seg=[];c.run=0;
   if(c.loudN<4)return;
   let len=0;seg.forEach(x=>len+=x.length);const pcm=new Float32Array(len);let o=0;seg.forEach(x=>{pcm.set(x,o);o+=x.length;});
-  const a16=resample(pcm,c.sr,16000);const rmsDb=20*Math.log10(c.loudSum/c.loudN);
-  submitSegment(a16,rmsDb);
+  const rmsDb=20*Math.log10(c.loudSum/c.loudN);
+  const a16=prepAudio(pcm,c.sr);const vf=voiceFeat(a16);
+  submitSegment(normLevel(a16),rmsDb,vf);
 }
+/* R3.3 sound for Whisper: (1) proper down-sampling (the old straight line between samples folded the high sounds, the
+   s, f and t that tell "six" from "fix", back into the speech band), (2) the low hum of fridges and air-con taken out,
+   (3) quiet guests brought up to a normal level. */
+function resampleHQ(x,from,to){if(from===to)return x;const r=from/to;if(r<1)return resample(x,from,to);
+  const fc=0.92/r,Z=6,W=Math.ceil(Z/fc),OS=32,tab=new Float32Array(W*OS+2);
+  for(let i=0;i<tab.length;i++){const d=i/OS;if(d>=W)break;const a=Math.PI*d*fc;tab[i]=fc*(d===0?1:Math.sin(a)/a)*(0.42+0.5*Math.cos(Math.PI*d/W)+0.08*Math.cos(2*Math.PI*d/W));}
+  const n=Math.floor(x.length/r),y=new Float32Array(n),L=x.length;
+  for(let i=0;i<n;i++){const p=i*r,c0=Math.floor(p);let acc=0;const k0=Math.max(0,c0-W+1),k1=Math.min(L-1,c0+W);
+    for(let k=k0;k<=k1;k++){const d=Math.abs(p-k)*OS;const j=d|0;if(j>=tab.length-1)continue;acc+=x[k]*(tab[j]+(tab[j+1]-tab[j])*(d-j));}y[i]=acc;}
+  return y;}
+function highpass(x,sr,f){const w=2*Math.PI*f/sr,cs=Math.cos(w),al=Math.sin(w)/(2*Math.SQRT1_2);const a0=1+al;
+  const b0=(1+cs)/2/a0,b1=-(1+cs)/a0,b2=b0,a1=-2*cs/a0,a2=(1-al)/a0;const y=new Float32Array(x.length);let x1=0,x2=0,y1=0,y2=0;
+  for(let i=0;i<x.length;i++){const v=x[i];const o=b0*v+b1*x1+b2*x2-a1*y1-a2*y2;x2=x1;x1=v;y2=y1;y1=o;y[i]=o;}return y;}
+function prepAudio(pcm,sr){return highpass(resampleHQ(pcm,sr,16000),16000,85);}
+function normLevel(x){let pk=0,s=0,n=0;const fr=320;const es=[];for(let i=0;i+fr<=x.length;i+=fr){let e=0;for(let j=i;j<i+fr;j++){const v=x[j];e+=v*v;const a=v<0?-v:v;if(a>pk)pk=a;}es.push(e/fr);}
+  if(!es.length||!pk)return x;const srt=es.slice().sort((a,b)=>a-b);const top=srt.slice(Math.floor(srt.length*0.6));const rms=Math.sqrt(top.reduce((a,b)=>a+b,0)/top.length);
+  const g=Math.min(8,0.08/Math.max(rms,1e-5),0.92/pk);if(g<=1.05&&g>=0.95)return x;const y=new Float32Array(x.length);for(let i=0;i<x.length;i++)y[i]=x[i]*g;return y;}
+/* R3.3 who is speaking: a short voice print per piece of speech (pitch and how bright the voice sounds). The waiter
+   holds the handheld, so the app learns the waiter's voice during the shift and tells it apart from the guests'. */
+function voiceFeat(a){const F=512,H=256;const fr=[];for(let i=0;i+F<=a.length;i+=H){let e=0;for(let j=i;j<i+F;j++)e+=a[j]*a[j];fr.push([i,e]);}
+  if(fr.length<8)return null;const mx=Math.max(...fr.map(f=>f[1]));let pick=fr.filter(f=>f[1]>=mx*0.25);if(pick.length>48){const st=pick.length/48;pick=Array.from({length:48},(_,k)=>pick[Math.floor(k*st)]);}
+  const f0s=[],brs=[];const buf=new Float32Array(F);
+  for(const [i] of pick){let m=0;for(let j=0;j<F;j++)m+=a[i+j];m/=F;let e0=0,ed=0;for(let j=0;j<F;j++){buf[j]=a[i+j]-m;e0+=buf[j]*buf[j];if(j)ed+=(buf[j]-buf[j-1])**2;}
+    if(e0<=1e-9)continue;brs.push(Math.sqrt(ed/e0));
+    let best=0,bl=0;for(let l=32;l<=267;l++){let r=0;for(let j=0;j+l<F;j++)r+=buf[j]*buf[j+l];r/=e0*(F-l)/F;if(r>best){best=r;bl=l;}}
+    if(best>0.45&&bl){/* octave check: a strong peak at half the lag is the real pitch */const h=Math.round(bl/2);if(h>=32){let r=0;for(let j=0;j+h<F;j++)r+=buf[j]*buf[j+h];r/=e0*(F-h)/F;if(r>best*0.85)bl=h;}f0s.push(16000/bl);}}
+  if(f0s.length<5)return null;const med=v=>{const s=v.slice().sort((x,y)=>x-y);return s[Math.floor(s.length/2)];};
+  return {lf0:+Math.log2(med(f0s)).toFixed(3),br:+med(brs).toFixed(3),n:f0s.length};}
+const VDIMS=[['lf0',0.12],['br',0.035]];
+function vNew(){return {n:0,m:{lf0:0,br:0},q:{lf0:0,br:0}};}
+function vAdd(P,vf,w){for(let k=0;k<(w||1);k++){P.n++;for(const [d] of VDIMS){const x=vf[d];const dm=x-P.m[d];P.m[d]+=dm/P.n;P.q[d]+=dm*(x-P.m[d]);}}if(P.n>60){const f=60/P.n;P.n=60;for(const [d] of VDIMS)P.q[d]*=f;}}
+function vDist(P,vf){let s=0;for(const [d,fl] of VDIMS){const sd=Math.max(fl,Math.sqrt(P.q[d]/Math.max(1,P.n-1)));s+=((vf[d]-P.m[d])/sd)**2;}return Math.sqrt(s/VDIMS.length);}
+function vStore(){if(!V.vp){try{V.vp=JSON.parse(localStorage.getItem('eu-voice')||'null');}catch(e){}if(!V.vp||typeof V.vp!=='object')V.vp={W:{}};V.vG=vNew();}return V.vp;}
+function vMine(){const S=vStore();const k=state.user?state.user.name:'Waiter';return S.W[k]||(S.W[k]=vNew());}
+function voiceLearn(vf,spk,w){if(!vf||vf.lf0==null)return;if(spk==='W')vAdd(vMine(),vf,w);else{vStore();vAdd(V.vG,vf,w);}try{localStorage.setItem('eu-voice',JSON.stringify(V.vp));}catch(e){}}
+/* score for "this is the waiter": + is waiter, − is guest, 0 until the app has heard the waiter a few times */
+function voiceScore(vf){if(!vf||vf.lf0==null)return 0;const P=vMine();if(P.n<3)return 0;const d=vDist(P,vf);
+  let s=d<1?1.5:d<1.7?0.8:d>3.2?-1.5:d>2.4?-0.8:0;const G=V.vG;if(G&&G.n>=3)s+=Math.max(-1,Math.min(1,(vDist(G,vf)-d)*0.5));return Math.max(-2,Math.min(2,s));}
+window.EUVoiceScore=voiceScore;
 function resample(x,from,to){if(from===to)return x;const ratio=from/to;const n=Math.floor(x.length/ratio);const y=new Float32Array(n);for(let i=0;i<n;i++){const p=i*ratio;const i0=Math.floor(p);const fr=p-i0;y[i]=(x[i0]||0)*(1-fr)+(x[i0+1]||0)*fr;}return y;}
 function capStop(){const c=V.cap;if(!c)return;c.on=false;endSegment(c);const mic=$('#mic');if(mic)mic.style.setProperty('--lvl','0');}
 /* cloud Whisper (OpenAI-compatible): the speaker's own key, kept in this browser only; the menu goes along as a spelling hint */
@@ -6888,6 +7001,9 @@ let asrHintS=null;function asrHint(){if(state.menuHint===false)return '';if(asrH
   const score=it=>(['cocktail','beer','white','red','rose','bubbles'].includes(it.grp)?2:0)+(/\s/.test(it.n)?1:0)+(/[^\x00-\x7f]/.test(it.n)?1:0);
   for(const it of MENU.slice().sort((a,b)=>score(b)-score(a))){if(it.isBottle)continue;const n=String(it.short||it.n).replace(/\s*\(.*?\)/g,'').split(' · ')[0].trim();if(n&&!seen.has(n.toLowerCase())){seen.add(n.toLowerCase());names.push(n);}}
   let x='Order at the table: ';for(const n of names){if((x+n).length>380)break;x+=n+', ';}return asrHintS=x.replace(/, $/,'.');}
+/* R3.3: after the menu words, the last thing said at this table, so Whisper keeps the thread ("…and one more of those") */
+function tableContext(tid){const t=state.tables[tid];if(!t)return '';const tu=t.turns[t.turns.length-1];if(!tu||!tu.toks||Date.now()-tu.time>5*60e3)return '';return tu.toks.map(x=>x.r).join(' ').slice(-160);}
+function asrPrompt(tid){const h=asrHint();if(!h)return '';const c=tableContext(tid);return c?h+' '+c:h;}
 function sttPrompt(){if(sttHint)return sttHint;const seen=new Set();const names=[];
   for(const m of MENU){const n=String(m.n||'').trim();if(n&&!seen.has(n)){seen.add(n);names.push(n);}}
   let s='Restaurant order at the table, Dutch or English. Menu: ';for(const n of names){if((s+n).length>700)break;s+=n+', ';}
@@ -6898,7 +7014,7 @@ function wav16(f32){const n=f32.length;const b=new ArrayBuffer(44+n*2);const d=n
 async function cloudRun(job){
   const c=sttCfg();const P=STT[c.prov]||STT.groq;if(!c.key)throw new Error('no API key');
   const fd=new FormData();fd.append('file',new Blob([wav16(job.audio)],{type:'audio/wav'}),'turn.wav');fd.append('model',P.model);fd.append('response_format','verbose_json');fd.append('temperature','0');
-  if(state.lang==='en')fd.append('language','en');fd.append('prompt',sttPrompt());
+  if(state.lang==='en')fd.append('language','en');{const c=tableContext(job.tableId);fd.append('prompt',(c?sttPrompt()+' '+c:sttPrompt()).slice(-900));}
   let r;try{r=await fetch(P.url,{method:'POST',headers:{Authorization:'Bearer '+c.key},body:fd});}catch(e){throw new Error(P.name+' can’t be reached (network or blocked in this view)');}
   if(!r.ok){let m='';try{const j=await r.json();m=(j.error&&j.error.message)||'';}catch(e){}throw new Error(r.status===401?'the API key was refused':(P.name+' error '+r.status+(m?': '+m.slice(0,80):'')));}
   const j=await r.json();return {text:j.text||'',lang:LNAME[String(j.language||'').toLowerCase()]||null};
@@ -6925,7 +7041,7 @@ function setListening(on){V.listening=on;if(!on){V.latched=false;V.mode=null;}$(
 let hintTimer=null,hintMsg=null;
 function micMsg(code){
   const blocked=inFrame?'The microphone is blocked in this view. Open the handheld file from an https link, or type below.':'The microphone is blocked. Allow it in the browser’s site settings, or type the order.';
-  const M={frame:blocked,'not-allowed':blocked,'service-not-allowed':blocked,blocked,NotAllowedError:blocked,'audio-capture':'No microphone found on this device.',NotFoundError:'No microphone found on this device.',network:'The speech service can’t be reached. Check the connection, or type the order.',nosr:'This browser has no speech recognition. Use Chrome, Edge or Safari, or switch to on-device AI.','language-not-supported':'This language is not supported by browser speech.',nokey:'Cloud Whisper needs an API key. Add it under Demo page › Demo controls, or type the order.'};
+  const M={frame:blocked,'not-allowed':blocked,'service-not-allowed':blocked,blocked,NotAllowedError:blocked,'audio-capture':'No microphone found on this device.',NotFoundError:'No microphone found on this device.',network:'The speech service can’t be reached. Check the connection, or type the order.',nosr:'This browser has no speech recognition. Use Chrome, Edge or Safari, or switch to on-device AI.','language-not-supported':'This language is not supported by browser speech.',nokey:'Cloud Whisper needs an API key. Add it under Demo page › Demo controls, or type the order.',nosound:'The microphone did not start. Tap the mic again.'};
   hintMsg=M[code]||('Voice stopped ('+code+'). Try again or type the order.');setHint();clearTimeout(hintTimer);hintTimer=setTimeout(()=>{hintMsg=null;setHint();},8000);
   if(!ui.typeOpen&&code!=='network'){ui.typeOpen=true;renderDock();}
 }
@@ -6965,7 +7081,9 @@ async function micStart(){
 function micStop(){
   if(!V.listening)return;V.userStop=true;vlog('stop');
   if(V.mode==='ai'||V.mode==='cloud'){capStop();setListening(false);}
-  else if(V.rec){try{V.rec.stop();}catch(e){setListening(false);}}
+  else if(V.rec){const r=V.rec;try{r.stop();}catch(e){}
+    /* iPhone sometimes never says that browser speech ended: the button then stayed on "listening" and the next tap did nothing */
+    setListening(false);setTimeout(()=>{if(V.rec===r){try{r.onend=null;r.abort();}catch(e){}V.rec=null;}},1500);}
   else setListening(false);
 }
 
@@ -7051,7 +7169,7 @@ function scnPlay(){
 }
 
 /* ===================== events ===================== */
-function editTarget(){const s=ui.sheet;const live=findLine(s.id);return {s,live,l:live&&live.st==='sent'?s.temp:live};}
+function editTarget(){const s=ui.sheet;const live=s.fresh?s.temp:findLine(s.id);return {s,live,l:live&&live.st==='sent'?s.temp:live};}
 function applyCustomTotal(){
   const t=T();const p=ui.pay;if(!t||!p)return;const total=billTotal(t);const inp=$('#payCustom');if(inp)p.custom=inp.value;
   const v=parseMoney(p.custom);
@@ -7137,7 +7255,8 @@ document.addEventListener('click',e=>{
     case 'pay-finish':finishPayment(v);break;
     /* order */
     case 'confirm':confirmOrder();break;
-    case 'tick':{if(ui.ticked.has(id))ui.ticked.delete(id);else ui.ticked.add(id);renderReceipt();renderFooter();break;}
+    case 'tick':{if(ui.ticked.has(id))ui.ticked.delete(id);else{ui.ticked.add(id);ui.rejected.delete(id);}renderReceipt();renderFooter();break;}
+    case 'untick':{if(ui.rejected.has(id))ui.rejected.delete(id);else{ui.rejected.add(id);ui.ticked.delete(id);}renderReceipt();renderFooter();break;}
     case 'check-mode':{state.checkMode=v==='item'?'item':'all';save();renderReceipt();renderFooter();break;}
     case 'rb-undo':{const c=ui.rbChange;if(c&&c.table===t.id){t.lines=c.snap.concat(t.lines.filter(l=>l.st!=='draft'&&!c.snap.some(x=>x.id===l.id)));hist(t,'Undid the last change');touch(t);ui.rbChange=null;ui.changed=null;render();save();toast('Change undone');}break;}
     case 'rb-ok':{ui.rbChange=null;renderReceipt();break;}
@@ -7173,9 +7292,11 @@ document.addEventListener('click',e=>{
       if(live.course!==before.course&&live.course!=='drinks'&&!t.cs[live.course])t.cs[live.course]={st:'hold',at:Date.now()};
       ui.sheet=null;render();break;}
     case 'name-save':{const i=$('#nameInput');t.name=(i?i.value:'').trim().slice(0,40);hist(t,t.name?'Named “'+t.name+'”':'Name removed');ui.sheet=null;render();break;}
-    case 'close-sheet':ui.sheet=null;renderSheet();break;
+    case 'close-sheet':if(ui.sheet&&ui.sheet.fresh&&!b.closest('.sheet-actions')&&Date.now()-(ui.sheetAt||0)<700)break; /* the finger lifting after a hold is not a tap beside the sheet */
+      ui.sheet=null;renderSheet();break;
+    case 'add-held':addHeld();break;
     case 'goto':{state.tab='transcript';ui.flash={turn:b.dataset.turn,g:b.dataset.g===''?null:+b.dataset.g};render();break;}
-    case 'flip-spk':{const tu2=t.turns.find(x=>x.id===b.dataset.turn);if(tu2){tu2.spk=tu2.spk==='W'?'G':'W';tu2.spkAuto=false;renderTranscript();save();}break;}
+    case 'flip-spk':{const tu2=t.turns.find(x=>x.id===b.dataset.turn);if(tu2){tu2.spk=tu2.spk==='W'?'G':'W';tu2.spkAuto=false;if(tu2.vf)voiceLearn(tu2.vf,tu2.spk,2);renderTranscript();save();}break;}
     case 'quick-add':{const mid=b.dataset.mid;const tu=t.turns.find(x=>x.id===b.dataset.turn);const it=BYID[mid];const l=EU.newLine(it,1,'voice');l.turnId=b.dataset.turn;t.lines.push(l);
       if(tu)for(const r of tu.res){if(((r.k==='maybe'||r.k==='ask')&&r.mids&&r.mids.includes(mid))||(r.k==='unk'&&r.sug===mid)){r.k='done';r.x='Added: '+it.n;delete r.mids;delete r.sug;}}
       render();break;}
@@ -7241,7 +7362,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{
   const id=e.target.id;
   if(id==='search'){ui.search=e.target.value.trim();renderOrder();}
-  if(id==='noteInput'&&ui.sheet&&ui.sheet.kind==='edit'){const live=findLine(ui.sheet.id);if(live&&live.st!=='sent'){live.note=e.target.value.slice(0,80);renderReceipt();save();}}
+  if(id==='noteInput'&&ui.sheet&&ui.sheet.kind==='edit'){const live=ui.sheet.fresh?ui.sheet.temp:findLine(ui.sheet.id);if(live&&live.st!=='sent'){live.note=e.target.value.slice(0,80);renderReceipt();save();}}
   if(id==='payCustom'&&ui.pay)ui.pay.custom=e.target.value;
   if(id==='cashIn'&&ui.pay){ui.pay.cash=e.target.value;updateCash();}
   if(id==='emailIn'&&ui.pay)ui.pay.email=e.target.value;
@@ -7275,9 +7396,11 @@ $('#typeForm').addEventListener('submit',e=>{e.preventDefault();const val=$('#ty
 const micBtn=$('#mic');
 /* R3 · desirability round 1: 6 of 10 staff want one tap on, one tap off (holding was the main complaint) */
 const micToggle=()=>{if(V.listening){micStop();return;}V.pressT=Date.now();V.latched=true;Promise.resolve(micStart()).then(()=>{V.latched=true;setHint();});};
-micBtn.addEventListener('pointerdown',e=>{e.preventDefault();micToggle();});
+/* R3.3: on the tap itself (click also covers Enter and Space). iPhone only starts sound from a finished tap, so a toggle
+   on the first touch worked once (the mic opened at log-in) and then stayed silent. */
+let micTapAt=0;
+micBtn.addEventListener('click',e=>{e.preventDefault();const n=Date.now();if(n-micTapAt<350)return;micTapAt=n;micToggle();});
 micBtn.addEventListener('contextmenu',e=>e.preventDefault());
-micBtn.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();micToggle();}});
 
 /* ===================== Eyes Up Restaurant OS: the links between front of house and back office =====================
    One browser, one set of data:
