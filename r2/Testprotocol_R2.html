@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><title>Testprotocol R2 · Eyes Up</title>
+<style>
+@page{size:A4;margin:12mm 13mm}
+body{font:10.2pt/1.36 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:#14202B;margin:0}
+h1{font-size:17pt;margin:0}h2{font-size:11pt;margin:9px 0 3px;color:#0B6BCB;text-transform:uppercase;letter-spacing:.04em}
+.sub{color:#46525D;margin:2px 0 6px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+ul,ol{margin:2px 0;padding-left:17px}li{margin:1px 0}
+.box{border:1.5px solid #0B6BCB;border-radius:8px;padding:6px 9px;margin:4px 0;background:#F3F7FB}
+.say{font-style:italic}
+table{border-collapse:collapse;width:100%;font-size:9.4pt}td,th{border:1px solid #C9D3DD;padding:2px 5px;text-align:left;vertical-align:top}th{background:#E9EEF3}
+.foot{margin-top:6px;font-size:8.6pt;color:#46525D}
+</style></head><body>
+<h1>Testprotocol R2 · Eyes Up handheld</h1>
+<p class="sub">Desirability ronde 2 · begeleide test met ±5 kelners (niet van Ubuntu) · ±15 min per persoon · Kik = gast en testleider</p>
+
+<div class="cols">
+<div>
+<h2>Klaarzetten (5 min, vooraf)</h2>
+<ul>
+<li>Telefoon kelner: <b>…/eyes-up-handheld.html?test=r2</b>, opgeladen, geluid aan, scherm-slaap uit. Microfoon 1× toestaan.</li>
+<li>Eyes Up Cloud werkt? Demo controls: "Eyes Up Cloud · set up". Wifi of 4G aan.</li>
+<li>Tweede scherm of print voor Kik: <b>?test=r2&amp;rol=kik</b> (5 rolkaarten).</li>
+<li>Rustige tafel met wat achtergrondgeluid; jij zit tegenover de kelner als gast.</li>
+<li>Pen + dit blad voor observaties.</li>
+</ul>
+
+<h2>Wat Kik zegt (start)</h2>
+<div class="box say">"Dank je dat je meedoet. Jij bent de kelner, ik ben de gast. Je drukt één keer om te luisteren, neemt de bestelling op zoals je altijd doet, checkt met ✓ of ✗ en verstuurt. We doen vijf bestellingen. Er is geen goed of fout: we testen de app, niet jou. Je mag altijd stoppen. Hardop denken mag."</div>
+<ul>
+<li>Laat de kelner zelf het startscherm lezen, toestemming aanvinken en voornaam / zaak / jaren ervaring invullen.</li>
+<li>Geen uitleg over knoppen. Vraagt de kelner iets: "Wat zou je zelf proberen?" Pas na 30 s vastzitten: één hint, en noteer die.</li>
+</ul>
+
+<h2>De 5 bestellingen (makkelijk → moeilijk)</h2>
+<table>
+<tr><th>#</th><th>Tafel</th><th>Kik zegt (kaart)</th></tr>
+<tr><td>1</td><td>11</td><td>Cappuccino met havermelk</td></tr>
+<tr><td>2</td><td>12</td><td>Twee Peroni + nachos om te delen</td></tr>
+<tr><td>3</td><td>13</td><td>Bavette → (kelner vraagt) medium rare + friet</td></tr>
+<tr><td>4</td><td>14</td><td>Chardonnay… toch Pinot Grigio + fles bruiswater</td></tr>
+<tr><td>5</td><td>15</td><td>Notenallergie · tuna tartare (is op) → gyoza</td></tr>
+</table>
+<p class="foot">De app meet zelf: tijd start→versturen, aantal ✓ / ✗ / correcties, luister-drukken en fouten t.o.v. de kaart.</p>
+</div>
+
+<div>
+<h2>Wat je observeert (per bestelling)</h2>
+<table>
+<tr><th>Let op</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+<tr><td>Vond de luisterknop zonder hulp</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Kijkt naar gast of naar scherm?</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Snapt ✓ / ✗ meteen</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Ziet oranje "check" en reageert</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Ziet allergie (rood) · #5</td><td colspan="4" style="background:#eee"></td><td></td></tr>
+<tr><td>Typt / past handmatig aan</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Twijfel, frustratie, lach (citaat)</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Hint gegeven?</td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<h2>Na de 5 bestellingen (±5 min)</h2>
+<ul>
+<li>De kelner vult in de app in: SUS (10 vragen), "zou je dit in je eigen dienst gebruiken? (1–5)", "wat moet beter?", pilot / op de hoogte / nee.</li>
+<li>Kik vraagt mondeling door (noteer citaten):
+<ol>
+<li class="say">"Wat viel je het meest op?"</li>
+<li class="say">"Waar twijfelde je?" (wijs naar het moment)</li>
+<li class="say">"Wie zou dit nog meer moeten gebruiken in jouw zaak?"</li>
+<li class="say">"Wat zou je zaak hiervoor willen betalen, als het werkt?"</li>
+</ol></li>
+<li>Op het eindscherm: <b>WhatsApp naar Kik</b> (of Kopieer) + <b>Download JSON</b>. Daarna <b>Volgende deelnemer</b>.</li>
+</ul>
+
+<h2>Tijd per persoon (±15 min)</h2>
+<table>
+<tr><td>Uitleg + toestemming</td><td>2 min</td></tr>
+<tr><td>5 bestellingen</td><td>6–8 min</td></tr>
+<tr><td>Vragenlijst in de app</td><td>3 min</td></tr>
+<tr><td>Doorvragen</td><td>2–3 min</td></tr>
+</table>
+
+<h2>Ethiek</h2>
+<p>18+, vrijwillig, anoniem (alleen voornaam en zaak, niet in het verslag), stoppen mag altijd zonder reden. Geen geluidsopnames bewaard. Vragen: A. Duszczynska, a.duszczynska@hotelschool.nl.</p>
+</div>
+</div>
+<p class="foot">Eyes Up · R4 branch r4-cloud-listening · resultaten per deelnemer als JSON + samenvatting via WhatsApp/kopie · na 5 deelnemers: gemiddelde SUS, tijd per bestelling, fouten per kaart.</p>
+</body></html>
