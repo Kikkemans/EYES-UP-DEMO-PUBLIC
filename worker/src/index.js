@@ -1,9 +1,10 @@
 /* Eyes Up Cloud (R4) · Cloudflare Worker
-   POST /transcribe  audio (wav / webm / m4a / ogg / mp3) → Groq Whisper large v3 turbo, menu names as prompt
+   POST /transcribe  audio (wav / webm / m4a / ogg / mp3) → Cloudflare Workers AI Whisper large v3 turbo, menu names as prompt
                      → { text, language, duration, words:[{word,start,end}] }
    POST /parse       { transcript:[{spreker,tekst}] | "text", menu:[{id,name,…}], allergens:[…] }
                      → { items:[{item_id, aantal, keuzes[], uitzonderingen[], allergieën[], spreker, zekerheid}] }
-   The Groq key is a Worker secret (GROQ_API_KEY). Audio is never stored. The only log line: path, time, length. */
+   Everything runs on Cloudflare Workers AI (binding "AI" in wrangler.toml): no API key, no other service.
+   Audio is never stored. The only log line: path, time, length. */
 import { MENU_NAMES } from './menu-names.js';
 
 const MAX_AUDIO_S = 60;              // seconds per request
@@ -59,18 +60,21 @@ async function transcribe(req, env) {
   const secs = audioSeconds(buf, type);
   if (secs > MAX_AUDIO_S) return [413, { error: 'max ' + MAX_AUDIO_S + ' s of audio per request' }];
   const lang = new URL(req.url).searchParams.get('lang');
-  const fd = new FormData();
-  fd.append('file', new Blob([buf], { type: req.headers.get('Content-Type') }), 'turn.' + type);
-  fd.append('model', env.STT_MODEL || 'whisper-large-v3-turbo');
-  fd.append('response_format', 'verbose_json');
-  fd.append('timestamp_granularities[]', 'word');
-  fd.append('temperature', '0');
-  fd.append('prompt', menuPrompt(MENU_NAMES));
-  if (lang && /^[a-z]{2}$/.test(lang)) fd.append('language', lang);
-  const r = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: 'Bearer ' + env.GROQ_API_KEY }, body: fd });
-  if (!r.ok) return [502, { error: 'speech service ' + r.status }];
-  const j = await r.json();
-  return [200, { text: j.text || '', language: j.language || null, duration: j.duration != null ? j.duration : secs, words: (j.words || []).map(w => ({ word: w.word, start: w.start, end: w.end })) }, secs];
+  const input = { audio: toBase64(buf), task: 'transcribe', vad_filter: true, initial_prompt: menuPrompt(MENU_NAMES) };
+  if (lang && /^[a-z]{2}$/.test(lang)) input.language = lang;
+  let j;
+  try { j = await env.AI.run(env.STT_MODEL || '@cf/openai/whisper-large-v3-turbo', input); }
+  catch (e) { return [502, { error: 'speech service failed' }]; }
+  const info = (j && j.transcription_info) || {};
+  const words = [];
+  for (const sg of (j && j.segments) || []) for (const w of sg.words || []) words.push({ word: w.word, start: w.start, end: w.end });
+  return [200, { text: (j && j.text || '').trim(), language: info.language || null, duration: info.duration != null ? info.duration : secs, words }, secs];
+}
+
+export function toBase64(buf) {
+  const b = new Uint8Array(buf); let s = '';
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return btoa(s);
 }
 
 export const SYSTEM_PROMPT = `Je zet een gesprek aan tafel in een restaurant om in bon-items. Antwoord ALLEEN met JSON:
@@ -110,13 +114,13 @@ async function parse(req, env) {
   if (!tr.trim()) return [200, { items: [] }];
   if (tr.length > 12000) return [413, { error: 'transcript too long' }];
   const user = 'MENU (JSON):\n' + JSON.stringify(menu) + '\n\nALLERGENEN: ' + JSON.stringify(body.allergens || []) + '\n\nGESPREK (spreker is een gok van de app):\n' + tr;
-  const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-    method: 'POST', headers: { Authorization: 'Bearer ' + env.GROQ_API_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model: env.PARSE_MODEL || 'llama-3.3-70b-versatile', temperature: 0, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: SYSTEM_PROMPT }, { role: 'user', content: user }] })
-  });
-  if (!r.ok) return [502, { error: 'language model ' + r.status }];
-  const j = await r.json();
-  let raw = null; try { raw = JSON.parse(j.choices[0].message.content); } catch (e) { return [502, { error: 'no JSON from the language model' }]; }
+  let j;
+  try { j = await env.AI.run(env.PARSE_MODEL || '@cf/meta/llama-3.3-70b-instruct-fp8-fast', { temperature: 0, max_tokens: 2048, response_format: { type: 'json_object' }, messages: [{ role: 'system', content: SYSTEM_PROMPT }, { role: 'user', content: user }] }); }
+  catch (e) { return [502, { error: 'language model failed' }]; }
+  const out = j && j.response;
+  let raw = null;
+  if (out && typeof out === 'object') raw = out;
+  else { try { const t = String(out || ''); raw = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch (e) { return [502, { error: 'no JSON from the language model' }]; } }
   return [200, { items: cleanItems(raw, menu, body.allergens) }];
 }
 
@@ -128,7 +132,7 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { status: originOK(origin, env) ? 204 : 403, headers: h });
     if (req.method !== 'POST' || !['/transcribe', '/parse'].includes(path)) return json({ error: 'not found' }, 404, h);
     if (origin && !originOK(origin, env)) return json({ error: 'origin not allowed' }, 403, h);
-    if (!env.GROQ_API_KEY) return json({ error: 'GROQ_API_KEY is not set on the Worker' }, 500, h);
+    if (!env.AI) return json({ error: 'Workers AI binding "AI" is missing (see wrangler.toml)' }, 500, h);
     if (!rateOK(Date.now())) return json({ error: 'too many requests, try again in a minute' }, 429, Object.assign({ 'Retry-After': '60' }, h));
     const t0 = Date.now();
     let res;

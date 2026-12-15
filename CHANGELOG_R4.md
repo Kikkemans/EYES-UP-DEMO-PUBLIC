@@ -52,3 +52,10 @@ Per opname: bron (cloud / browser / whisper), ruwe tekst, AI-JSON, de bon daarna
 | `tests/r4_run.cjs --mock` (zelftest script) | werkt |
 
 **Nog niet gedaan:** de echte R4-meting. Daarvoor zijn de 37 opnames nodig (staan in geen enkele repo) en een online Worker met sleutel. Zie `worker/README.md`.
+
+
+## Update 15-12-2026 · alleen Cloudflare
+| Wat | Waarom |
+|---|---|
+| De Worker gebruikt nu Cloudflare Workers AI (`@cf/openai/whisper-large-v3-turbo` voor spraak, `@cf/meta/llama-3.3-70b-instruct-fp8-fast` voor de bon) in plaats van Groq. Geen `GROQ_API_KEY` meer, geen secret-stap. | Aanmelden bij Groq werd geblokkeerd. Met alleen Cloudflare is er één account, geen sleutel, en gaat het geluid naar geen extra partij. |
+| `worker/test/worker.test.mjs` werkt met een nep-Workers AI. | 14/14 |
