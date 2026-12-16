@@ -10,6 +10,8 @@
             --only 1,5,10            (only these orders)
 
    Recordings: one file per order, the order number in the file name ("01.m4a", "Bestelling 1.wav", "opname_1.webm"…).
+   File names without the order number ("Villa Park 10.m4a")? Add --match: every recording is written out first and
+   then matched to the answer-key order it sounds most like (same word-overlap method as score-audio-R3.js).
    Longer than 55 s: cut into 55 s pieces with ffmpeg (needed on this computer), because the Worker takes max 60 s per request.
    The receipt is made exactly like the app does it (same menu list, same AI → receipt step, same allergy safety net).
    Scoring = R3 (score.js): items, missed, too many, choices, allergies, false allergies, fully correct orders.
@@ -20,6 +22,7 @@ const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ?
 const WORKER = arg('worker', null), AUDIO = arg('audio', null), TEXT = !!arg('text', false), MOCK = !!arg('mock', false);
 const KEYF = arg('key', path.join(__dirname, 'r3', 'Antwoordsleutel_37_bestellingen.json'));
 const OUT = arg('out', path.join(ROOT, 'Testing', '2. Feasibility', 'Ronde 4'));
+const MATCH = !!arg('match', false);
 const ONLY = arg('only', null) ? String(arg('only')).split(',').map(Number) : null;
 const R3 = { items_ok: 81, items_exp: 114, label: 'R3 (37 recordings, live in the restaurant): 81/114 items = 71%' };
 const OPEN_Q = { 10: 'test 10: Peroni (in the key? the guest may have said it, the answer key is not sure)', 13: 'test 13: curry (curry mussels or a curry dish: the key is not sure)' };
@@ -56,6 +59,21 @@ function findAudio(n) {
   return files.map(f => path.join(AUDIO, f)).find(f => { const m = path.basename(f).match(/\d+/g); return m && m.map(Number).includes(n) && Number(m[m.length - 1]) === n || (m && m.length === 1 && Number(m[0]) === n); });
 }
 
+const words = s => new Set(String(s).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 2));
+function overlap(a, b) { const A = words(a), B = words(b); if (!A.size || !B.size) return 0; let n = 0; for (const w of A) if (B.has(w)) n++; return n / Math.max(A.size, B.size); }
+async function hear(f) { let ms = 0; const parts = []; for (const [buf, type] of pieces(f)) { const [j, t] = await post('/transcribe', buf, type); parts.push(j.text || ''); ms += t; } return [parts.join(' ').trim(), ms]; }
+async function matchAll(KEY) {   // write out every recording, then pair recordings and orders, best match first
+  const files = fs.readdirSync(AUDIO).filter(f => MIME[path.extname(f).toLowerCase()]).sort();
+  const heard = [];
+  for (const f of files) { try { const [text, ms] = await hear(path.join(AUDIO, f)); heard.push({ file: f, text, ms }); process.stdout.write('heard ' + f + '\n'); } catch (e) { heard.push({ file: f, text: '', ms: 0, error: String(e.message || e) }); process.stdout.write('ERROR ' + f + ' ' + e.message + '\n'); } }
+  const pairs = [];
+  for (const h of heard) for (const k of KEY) pairs.push([overlap(h.text, k.turns.map(x => x[1]).join(' ')), h, k]);
+  pairs.sort((a, b) => b[0] - a[0]);
+  const byN = {}, usedF = new Set();
+  for (const [sc, h, k] of pairs) { if (sc < 0.08 || byN[k.n] || usedF.has(h.file)) continue; byN[k.n] = Object.assign({ match: Math.round(sc * 100) / 100 }, h); usedF.add(h.file); }
+  return { byN, unmatched: heard.filter(h => !usedF.has(h.file)) };
+}
+
 /* ---------- scoring, as score.js (R3) ---------- */
 function scoreOne(k, t) {
   const exp = {}; for (const b of k.bon) exp[b[1]] = (exp[b[1]] || 0) + b[0];
@@ -75,11 +93,16 @@ function scoreOne(k, t) {
   const KEY = JSON.parse(fs.readFileSync(KEYF, 'utf8')).filter(k => !ONLY || ONLY.includes(k.n));
   const mode = MOCK ? 'mock' : TEXT ? 'text' : 'audio';
   const rows = [];
+  const M0 = mode === 'audio' && MATCH ? await matchAll(KEY) : null;
   for (const k of KEY) {
     const row = { n: k.n, mode, error: null };
     try {
       let text;
-      if (mode === 'audio') {
+      if (M0) {
+        const h = M0.byN[k.n]; if (!h) throw new Error('no recording matched this order');
+        if (h.error) throw new Error(h.error);
+        row.file = h.file; row.match = h.match; row.ms_transcribe = h.ms; text = h.text;
+      } else if (mode === 'audio') {
         const f = findAudio(k.n); if (!f) throw new Error('no recording found for order ' + k.n);
         row.file = path.basename(f); row.ms_transcribe = 0; const parts = [];
         for (const [buf, type] of pieces(f)) { const [j, ms] = await post('/transcribe', buf, type); parts.push(j.text || ''); row.ms_transcribe += ms; }
@@ -114,7 +137,8 @@ function scoreOne(k, t) {
     `| Fully correct orders | | ${A.perfect}/${A.n} | ${M.perfect}/${M.n} |`, '',
     `Average time per order: transcribe ${avg('ms_transcribe') ?? '–'} ms · read (AI) ${avg('ms_parse') ?? '–'} ms`, '', `R3 reference: ${R3.label}.`, '',
     '## Open questions in the answer key (reported apart)', ...open.map(r => `- ${OPEN_Q[r.n]} → R4 got: ${r.receipt ? r.receipt.join(' | ') : r.error}`), '',
-    '## Per order', ...rows.map(r => `### #${r.n}${r.file ? ' · ' + r.file : ''}${r.score.perfect ? ' ✓' : ''}\n- score: ${r.score.ok}/${r.score.exp} · missed ${r.score.miss} · too many ${r.score.extra} · choices ${r.score.modok}/${r.score.mod} · allergies ${r.score.algok}/${r.score.alg}${r.score.falseA.length ? ' · FALSE ' + r.score.falseA : ''}${r.error ? '\n- ERROR: ' + r.error : ''}\n- heard: ${r.raw || '–'}\n- receipt: ${(r.receipt || []).join(' | ')}\n- key: ${KEY.find(k => k.n === r.n).bon.map(b => b[0] + '× ' + b[3]).join(' | ')}`)].join('\n');
+    ...(M0 ? ['## Matching (--match)', 'Recordings were paired with orders by word overlap with the answer key. Unmatched recordings: ' + (M0.unmatched.map(h => h.file + (h.text ? ' (heard: ' + h.text.slice(0, 120) + ')' : '')).join('; ') || 'none') + '.', ''] : []),
+    '## Per order', ...rows.map(r => `### #${r.n}${r.file ? ' · ' + r.file : ''}${r.match != null ? ' (match ' + r.match + ')' : ''}${r.score.perfect ? ' ✓' : ''}\n- score: ${r.score.ok}/${r.score.exp} · missed ${r.score.miss} · too many ${r.score.extra} · choices ${r.score.modok}/${r.score.mod} · allergies ${r.score.algok}/${r.score.alg}${r.score.falseA.length ? ' · FALSE ' + r.score.falseA : ''}${r.error ? '\n- ERROR: ' + r.error : ''}\n- heard: ${r.raw || '–'}\n- receipt: ${(r.receipt || []).join(' | ')}\n- key: ${KEY.find(k => k.n === r.n).bon.map(b => b[0] + '× ' + b[3]).join(' | ')}`)].join('\n');
   fs.writeFileSync(base + '.md', md, { flag: 'wx' });
   fs.writeFileSync(base + '.json', JSON.stringify({ mode, worker: MOCK ? null : WORKER, time: new Date().toISOString(), r3: R3, all: A, without_open_questions: M, open_questions: OPEN_Q, rows }, null, 2), { flag: 'wx' });
   console.log(`\nItems ${A.ok}/${A.exp} (${pct(A.ok, A.exp)}) · without 10+13: ${M.ok}/${M.exp} (${pct(M.ok, M.exp)}) · fully correct ${A.perfect}/${A.n} · R3 was 81/114 (71%)\nWritten: ${base}.md + .json`);

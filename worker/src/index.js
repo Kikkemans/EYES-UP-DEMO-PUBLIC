@@ -18,7 +18,7 @@ function rateOK(now) { if (now - win.start >= 60000) win = { start: now, n: 0 };
 
 function originOK(origin, env) {
   if (!origin) return false;
-  const list = String(env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
+  const list = String(env.ALLOWED_ORIGINS || 'https://kikkemans.github.io,http://localhost,http://127.0.0.1').split(',').map(s => s.trim()).filter(Boolean);
   return list.some(a => origin === a || ((a === 'http://localhost' || a === 'http://127.0.0.1') && (origin === a || origin.startsWith(a + ':'))));
 }
 function cors(origin, env) {
