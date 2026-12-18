@@ -7042,7 +7042,7 @@ function wav16(f32){const n=f32.length;const b=new ArrayBuffer(44+n*2);const d=n
    The phone sends each spoken turn to our own Worker (the key lives there, never in the browser):
    /transcribe = Whisper large v3 turbo with the menu names as a hint · /parse = a language model reads the whole
    conversation at this table and returns the receipt. No internet or a Worker error → the phone writes it down itself. */
-const EU_CLOUD_URL='';   /* after "wrangler deploy": the address of the Worker, e.g. https://eyes-up-listen.<name>.workers.dev */
+const EU_CLOUD_URL='https://hello-world-misty-wildflower-7ed9.kik5blom.workers.dev';   /* after "wrangler deploy": the address of the Worker, e.g. https://eyes-up-listen.<name>.workers.dev */
 function cloudURL(){try{const q=new URLSearchParams(location.search).get('cloud');if(q&&/^https:\/\//.test(q))localStorage.setItem('eu-cloud-url',q);}catch(e){}
   return (EU_CLOUD_URL||localStorage.getItem('eu-cloud-url')||'').replace(/\/+$/,'');}
 const cloudOK=()=>!!cloudURL();
