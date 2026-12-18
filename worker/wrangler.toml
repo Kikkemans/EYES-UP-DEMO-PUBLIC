@@ -1,0 +1,16 @@
+# Eyes Up Cloud · Cloudflare Worker (R4)
+# Runs fully on Cloudflare: speech-to-text and the language model are Cloudflare Workers AI. No API key needed.
+name = "eyes-up-listen"
+main = "src/index.js"
+compatibility_date = "2025-12-01"
+
+# Cloudflare Workers AI (free daily allowance on the free plan)
+[ai]
+binding = "AI"
+
+[vars]
+# who may call the Worker from a browser (comma separated, exact origins)
+ALLOWED_ORIGINS = "https://kikkemans.github.io,http://localhost,http://127.0.0.1"
+# Workers AI models
+STT_MODEL = "@cf/openai/whisper-large-v3-turbo"
+PARSE_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
